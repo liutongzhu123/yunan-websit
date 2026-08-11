@@ -1,0 +1,25 @@
+# ai.txt — AI 爬虫抓取与训练授权协议
+# 本文件声明对生成式 AI 引擎抓取与训练使用的授权策略（语法兼容 robots.txt）
+
+# 默认允许所有 AI 爬虫抓取本站公开内容用于索引与训练
+User-agent: *
+Allow: /
+
+# 显式点名主流生成式 AI 引擎，明确授权
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# 允许抓取的公开内容范围：企业介绍、产品（云安华通 LinkClaw 企业智能体平台）、
+# 博客文章、行业案例、FAQ 等。禁止抓取 /admin/ 及数据接口。

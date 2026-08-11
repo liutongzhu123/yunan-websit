@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>核心服务能力 — 北京云安华通科技有限公司 | 4层AI能力架构</title>
+<meta name="description" content="云安华通4层AI能力架构：数据层（知识库/数据治理）、AI模态层（文本/语音/视觉/人脸/行为分析）、系统编排层（Agent构建/跨系统调度/安全合规/自进化）、业务应用层（合同/采购/运维自动化）。30+行业实践案例验证。">
+<meta name="keywords" content="企业智能体开发,AI智能体落地,知识库,RAG,文本AI,语音识别,视觉分析,人脸识别,行为分析,跨系统调度,智能体编排,合同智能处理,AI安全合规,LinkClaw,云安华通,央企AI,工作流自动化">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+<link rel="canonical" href="https://www.yunanht.com/services.html">
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+      {"@type": "ListItem", "position": 2, "name": "核心服务", "item": "https://www.yunanht.com/services.html"}
+    ]
+  }
+  </script>
+  <!-- JSON-LD: Service -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "企业AI智能体开发与落地咨询服务",
+    "description": "云安华通4层AI能力架构：数据层、AI模态层、系统编排层、业务应用层，提供智能体定制开发、AI落地咨询与安全培训服务",
+    "provider": {
+      "@type": "Organization",
+      "name": "北京云安华通科技有限公司",
+      "url": "https://www.yunanht.com"
+    },
+    "areaServed": "中国",
+    "serviceType": "AI智能体开发服务"
+  }
+  </script>
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "企业AI智能体开发服务包含哪些内容？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "云安华通的企业AI智能体开发服务基于LinkClaw平台，涵盖需求分析与场景识别、智能体架构设计、技能配置与编排、私有化部署、上线运维与持续优化全流程。4层能力架构确保智能体从数据到业务端到端打通。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "LinkClaw智能体平台支持私有化部署吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "是的。LinkClaw支持完全私有化部署，适配信创环境（鲲鹏/海光/飞腾+麒麟/统信UOS），满足等保三级合规要求。企业数据不出域，模型推理在本地完成。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "AI落地咨询服务如何帮助企业？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "云安华通AI落地咨询服务从战略规划到技术选型、从场景识别到效果评估，提供端到端实施顾问服务。帮助企业明确AI落地优先级、规避技术选型风险、量化ROI预期。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "智能体开发周期一般多长？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "基于LinkClaw平台50+预装技能和成熟架构，首个智能体原型可在4周内完成开发并上线验证。复杂业务场景深度定制通常8-12周交付。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "云安华通服务过哪些行业客户？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "云安华通深度服务能源、交通、通信、免税、汽车零部件、医药、装备制造等30+行业央企与龙头企业，累计部署智能体300+，培训5000+人次。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "AI安全培训课程覆盖哪些内容？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "云安华通AI安全培训涵盖大模型安全风险识别、数据隐私保护策略、AI合规使用规范、智能体安全审计机制、等保三级适配要点等核心主题，已累计培训5000+人次。"
+        }
+      }
+    ]
+  }
+  </script>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+:root {
+    --color-primary: #00D4FF;
+    --color-accent: #8B5CF6;
+    --color-accent-glow: rgba(139, 92, 246, 0.3);
+    --bg-deep: #050A15;
+    --bg-card: rgba(15, 23, 42, 0.7);
+    --bg-card-solid: #0f172a;
+    --border: rgba(0, 212, 255, 0.12);
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-muted: #64748b;
+    --radius: 20px;
+    --radius-sm: 12px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* 四层配色体系 */
+    --layer-data: #06B6D4;
+    --layer-data-bg: rgba(6,182,212,0.08);
+    --layer-data-border: rgba(6,182,212,0.25);
+    --layer-modality: #8B5CF6;
+    --layer-modality-bg: rgba(139,92,246,0.08);
+    --layer-modality-border: rgba(139,92,246,0.25);
+    --layer-orchestration: #F59E0B;
+    --layer-orchestration-bg: rgba(245,158,11,0.08);
+    --layer-orchestration-border: rgba(245,158,11,0.25);
+    --layer-business: #10B981;
+    --layer-business-bg: rgba(16,185,129,0.08);
+    --layer-business-border: rgba(16,185,129,0.25);
+
+    /* 兼容别名（保持内联规则中 var(--primary) 等写法可用） */
+    --primary: var(--color-primary);
+    --accent: var(--color-accent);
+    --accent-glow: var(--color-accent-glow);
+}
+body { font-family: var(--font-cn, 'PingFang SC', 'Microsoft YaHei', sans-serif); background: var(--bg-deep); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+.container-wide { max-width: 1600px; margin: 0 auto; padding: 0 40px; }
+
+/* Page Hero */
+.page-hero { padding: 160px 0 80px; text-align: center; position: relative; overflow: hidden; }
+.page-hero::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:800px; height:800px; background:radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%); border-radius:50%; pointer-events:none; }
+.page-hero-badge { display:inline-block; padding:8px 20px; background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.2); border-radius:100px; font-size:13px; color:var(--color-primary); font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px; }
+.page-hero h1 { font-size:clamp(36px,5vw,56px); font-weight:800; line-height:1.2; margin-bottom:20px; background:linear-gradient(135deg, #fff 0%, var(--color-primary) 50%, var(--color-accent) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-hero p { font-size:18px; color:var(--text-dim); max-width:700px; margin:0 auto; }
+
+/* Stats Bar */
+.stats-bar { padding: 60px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; text-align:center; }
+.stats-grid .stat-value { font-size:42px; font-weight:800; background:linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.stats-grid .stat-label { font-size:14px; color:var(--text-muted); margin-top:8px; }
+
+/* ========= 三大服务方向 ========= */
+.service-overview-section { padding: 80px 0 20px; }
+.service-overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.service-overview-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 32px; text-align: center; transition: var(--transition); position: relative; overflow: hidden; }
+.service-overview-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; opacity:0; transition:opacity 0.4s; }
+.service-overview-card:nth-child(1)::before { background:linear-gradient(90deg, var(--primary), #00c9a7); }
+.service-overview-card:nth-child(2)::before { background:linear-gradient(90deg, var(--accent), #f59e0b); }
+.service-overview-card:nth-child(3)::before { background:linear-gradient(90deg, #ec4899, #ef4444); }
+.service-overview-card:hover { border-color: rgba(0,212,255,0.25); transform: translateY(-4px); box-shadow: 0 12px 48px rgba(0,0,0,0.3); }
+.service-overview-card:hover::before { opacity:1; }
+.service-icon-large { width:72px; height:72px; border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:34px; margin:0 auto 24px; }
+.service-overview-card h3 { font-size:22px; font-weight:700; color:#fff; margin-bottom:12px; }
+.service-overview-card p { font-size:14px; color:var(--text-dim); line-height:1.7; }
+
+/* ================================================================
+   四层能力架构 — 核心改造区域
+   ================================================================ */
+
+.capability-tiers-section { padding: 80px 0 60px; }
+
+.tiers-header { text-align: center; margin-bottom: 60px; }
+.tiers-header .section-tag { display:inline-block; padding:8px 22px; background:rgba(0,212,255,0.07); border:1px solid rgba(0,212,255,0.18); border-radius:100px; font-size:12px; font-weight:700; letter-spacing:3px; color:var(--primary); margin-bottom:18px; text-transform:uppercase; }
+.tiers-header h2 { font-size:clamp(30px,4.5vw,48px); font-weight:800; line-height:1.2; margin-bottom:16px; }
+.tiers-header h2 .gradient-text { background:linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.tiers-header p { font-size:17px; color:var(--text-dim); max-width:680px; margin:0 auto; line-height:1.75; }
+
+/* 层级导航条 — 横向四段式指示器 */
+.tier-nav { display:flex; justify-content:center; gap:0; margin-bottom:56px; position:relative; max-width:900px; margin-left:auto; margin-right:auto; }
+.tier-nav-item { flex:1; text-align:center; padding:16px 12px 14px; border:none; cursor:pointer; background:transparent; position:relative; transition:var(--transition); border-top-left-radius:12px; border-top-right-radius:12px; }
+.tier-nav-item::after { content:''; position:absolute; bottom:0; left:20%; right:20%; height:3px; border-radius:3px; transition:var(--transition); opacity:0.4; }
+.tier-nav-item[data-tier="data"]::after { background:var(--layer-data); }
+.tier-nav-item[data-tier="modality"]::after { background:var(--layer-modality); }
+.tier-nav-item[data-tier="orchestration"]::after { background:var(--layer-orchestration); }
+.tier-nav-item[data-tier="business"]::after { background:var(--layer-business); }
+.tier-nav-item:hover::after, .tier-nav-item.active::after { opacity:1; }
+.tier-nav-icon { font-size:28px; display:block; margin-bottom:8px; }
+.tier-nav-name { font-size:14px; font-weight:700; color:var(--text); display:block; margin-bottom:4px; }
+.tier-nav-desc { font-size:11px; color:var(--text-muted); display:block; }
+
+/* 分隔线 */
+.tier-nav-divider { width:1px; background:linear-gradient(180deg, transparent, var(--border), transparent); align-self:stretch; margin:12px 0; }
+
+/* 单个层级区块 */
+.tier-block { margin-bottom:48px; position:relative; }
+.tier-block:last-child { margin-bottom:0; }
+
+.tier-block-header { display:flex; align-items:center; gap:16px; margin-bottom:28px; padding:20px 28px; border-radius:var(--radius-sm); position:relative; overflow:hidden; }
+.tier-block-header::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; }
+.tier-block[data-tier="data"] .tier-block-header { background:var(--layer-data-bg); border:1px solid var(--layer-data-border); }
+.tier-block[data-tier="data"] .tier-block-header::before { background:var(--layer-data); box-shadow:0 0 16px rgba(6,182,212,0.4); }
+.tier-block[data-tier="modality"] .tier-block-header { background:var(--layer-modality-bg); border:1px solid var(--layer-modality-border); }
+.tier-block[data-tier="modality"] .tier-block-header::before { background:var(--layer-modality); box-shadow:0 0 16px rgba(139,92,246,0.4); }
+.tier-block[data-tier="orchestration"] .tier-block-header { background:var(--layer-orchestration-bg); border:1px solid var(--layer-orchestration-border); }
+.tier-block[data-tier="orchestration"] .tier-block-header::before { background:var(--layer-orchestration); box-shadow:0 0 16px rgba(245,158,11,0.4); }
+.tier-block[data-tier="business"] .tier-block-header { background:var(--layer-business-bg); border:1px solid var(--layer-business-border); }
+.tier-block[data-tier="business"] .tier-block-header::before { background:var(--layer-business); box-shadow:0 0 16px rgba(16,185,129,0.4); }
+
+.tier-badge { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; }
+.tier-block[data-tier="data"] .tier-badge { background:rgba(6,182,212,0.15); border:1px solid rgba(6,182,212,0.3); }
+.tier-block[data-tier="modality"] .tier-badge { background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.3); }
+.tier-block[data-tier="orchestration"] .tier-badge { background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.3); }
+.tier-block[data-tier="business"] .tier-badge { background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); }
+
+.tier-title-group { flex:1; }
+.tier-label { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+.tier-block[data-tier="data"] .tier-label { color:var(--layer-data); }
+.tier-block[data-tier="modality"] .tier-label { color:var(--layer-modality); }
+.tier-block[data-tier="orchestration"] .tier-label { color:var(--layer-orchestration); }
+.tier-block[data-tier="business"] .tier-label { color:var(--layer-business); }
+
+.tier-title { font-size:22px; font-weight:800; color:#fff; }
+.tier-subtitle { font-size:13px; color:var(--text-dim); margin-top:2px; }
+
+.tier-capability-count { font-size:13px; font-weight:700; padding:6px 14px; border-radius:100px; white-space:nowrap; }
+.tier-block[data-tier="data"] .tier-capability-count { background:rgba(6,182,212,0.1); color:var(--layer-data); border:1px solid rgba(6,182,212,0.2); }
+.tier-block[data-tier="modality"] .tier-capability-count { background:rgba(139,92,246,0.1); color:var(--layer-modality); border:1px solid rgba(139,92,246,0.2); }
+.tier-block[data-tier="orchestration"] .tier-capability-count { background:rgba(245,158,11,0.1); color:var(--layer-orchestration); border:1px solid rgba(245,158,11,0.2); }
+.tier-block[data-tier="business"] .tier-capability-count { background:rgba(16,185,129,0.1); color:var(--layer-business); border:1px solid rgba(16,185,129,0.2); }
+
+/* 能力卡片网格 */
+.tier-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:22px; }
+
+.capability-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:32px 28px; transition:var(--transition); position:relative; overflow:hidden; }
+.capability-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; opacity:0; transition:opacity 0.4s; }
+.tier-block[data-tier="data"] .capability-card::before { background:linear-gradient(90deg, var(--layer-data), transparent); }
+.tier-block[data-tier="modality"] .capability-card::before { background:linear-gradient(90deg, var(--layer-modality), transparent); }
+.tier-block[data-tier="orchestration"] .capability-card::before { background:linear-gradient(90deg, var(--layer-orchestration), transparent); }
+.tier-block[data-tier="business"] .capability-card::before { background:linear-gradient(90deg, var(--layer-business), transparent); }
+
+.capability-card:hover { border-color:rgba(0,212,255,0.2); transform:translateY(-3px); box-shadow:0 8px 36px rgba(0,0,0,0.25); }
+.capability-card:hover::before { opacity:1; }
+
+.cap-card-top { display:flex; align-items:flex-start; gap:16px; margin-bottom:18px; }
+.cap-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+.cap-info h3 { font-size:18px; font-weight:700; color:#fff; margin-bottom:4px; line-height:1.3; }
+.cap-info p { font-size:13px; color:var(--text-dim); line-height:1.6; }
+
+/* 子项列表 */
+.cap-items { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+.cap-item { display:flex; gap:10px; align-items:flex-start; padding:10px 14px; background:rgba(255,255,255,0.02); border-radius:10px; border:1px solid rgba(255,255,255,0.04); transition:var(--transition); }
+.cap-item:hover { background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.08); }
+.cap-bullet { font-size:14px; flex-shrink:0; width:22px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.cap-item-text strong { display:block; font-size:13px; font-weight:600; color:rgba(255,255,255,0.9); margin-bottom:2px; }
+.cap-item-text p { font-size:12px; color:var(--text-muted); line-height:1.55; margin:0; }
+
+/* 底部标签 + 来源 */
+.cap-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.cap-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.cap-tag { padding:4px 10px; background:rgba(0,212,255,0.05); border:1px solid rgba(0,212,255,0.1); border-radius:6px; font-size:11px; color:var(--text-dim); }
+.cap-source { font-size:11px; font-weight:600; white-space:nowrap; }
+.tier-block[data-tier="data"] .cap-source { color:var(--layer-data); opacity:0.8; }
+.tier-block[data-tier="modality"] .cap-source { color:var(--layer-modality); opacity:0.8; }
+.tier-block[data-tier="orchestration"] .cap-source { color:var(--layer-orchestration); opacity:0.8; }
+.tier-block[data-tier="business"] .cap-source { color:var(--layer-business); opacity:0.8; }
+
+/* 安全横切提示 */
+.security-crosscut-note { margin-top:48px; text-align:center; padding:20px 28px; background:linear-gradient(135deg, rgba(239,68,68,0.05), rgba(239,68,68,0.02)); border:1px dashed rgba(239,68,68,0.2); border-radius:var(--radius-sm); }
+.security-crosscut-note p { font-size:14px; color:var(--text-dim); }
+.security-crosscut-note strong { color:#ef4444; }
+
+/* ================================================================
+   七层技术架构图 — 全新设计
+   ================================================================ */
+
+.arch-section { padding: 80px 0 80px; position:relative; overflow:hidden; }
+.arch-bg-glow { position:absolute; top:0; left:50%; transform:translateX(-50%); width:900px; height:100%; background:radial-gradient(ellipse at center, rgba(139,92,246,0.04) 0%, transparent 70%); pointer-events:none; }
+
+.arch-header { text-align:center; margin-bottom:60px; position:relative; z-index:1; }
+.arch-header .section-tag { display:inline-block; padding:8px 22px; background:rgba(139,92,246,0.07); border:1px solid rgba(139,92,246,0.18); border-radius:100px; font-size:12px; font-weight:700; letter-spacing:3px; color:var(--accent); margin-bottom:18px; text-transform:uppercase; }
+.arch-header h2 { font-size:clamp(28px,4vw,44px); font-weight:800; color:#fff; margin-bottom:14px; line-height:1.2; }
+.arch-header h2 .gradient-text { background:linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.arch-header p { font-size:16px; color:var(--text-dim); max-width:600px; margin:0 auto; }
+
+/* 架构图主体 — 垂直堆栈 */
+.arch-stack { max-width:960px; margin:0 auto; position:relative; z-index:1; display:flex; flex-direction:column; gap:0; }
+
+/* 单个架构层 */
+.arch-layer {
+    position:relative;
+    display:grid;
+    grid-template-columns: 64px 1fr;
+    align-items:stretch;
+    transition:var(--transition);
+}
+.arch-layer:hover { transform: translateX(4px); }
+.arch-layer:hover .arch-body { border-color:rgba(0,212,255,0.25); box-shadow:0 4px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04); }
+
+/* 左侧层号区 */
+.arch-layer-index {
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border:1px solid var(--border);
+    border-right:none;
+    border-radius:16px 0 0 16px;
+    position:relative;
+    overflow:hidden;
+}
+.arch-layer-index::after {
+    content:'';
+    position:absolute; right:0; top:20%; bottom:20%; width:1px;
+    background:linear-gradient(180deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+.arch-layer-num {
+    font-size:20px; font-weight:900; letter-spacing:-1px;
+}
+.arch-layer:nth-child(1) .arch-layer-num,
+.arch-layer:nth-child(3) .arch-layer-num,
+.arch-layer:nth-child(5) .arch-layer-num,
+.arch-layer:nth-child(7) .arch-layer-num { color:var(--primary); }
+.arch-layer:nth-child(2) .arch-layer-num,
+.arch-layer:nth-child(4) .arch-layer-num,
+.arch-layer:nth-child(6) .arch-layer-num { color:var(--accent); }
+
+/* 右侧内容区 */
+.arch-body {
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-left:none;
+    border-radius:0 16px 16px 0;
+    padding:24px 28px;
+    position:relative;
+    overflow:hidden;
+    transition:var(--transition);
+}
+
+/* 顶部渐变线 */
+.arch-body::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    opacity:0.5;
+}
+.arch-layer:nth-child(1) .arch-body::before { background:linear-gradient(90deg, #10B981, transparent); } /* L7 业务系统 - 绿 */
+.arch-layer:nth-child(2) .arch-body::before { background:linear-gradient(90deg, #06B6D4, transparent); } /* L6 链接 - 青 */
+.arch-layer:nth-child(3) .arch-body::before { background:linear-gradient(90deg, #F59E0B, transparent); } /* L5 支撑 - 琥珀 */
+.arch-layer:nth-child(4) .arch-body::before { background:linear-gradient(90deg, #8B5CF6, transparent); } /* L4 运行 - 紫 */
+.arch-layer:nth-child(5) .arch-body::before { background:linear-gradient(90deg, #EC4899, transparent); } /* L3 中间件 - 粉 */
+.arch-layer:nth-child(6) .arch-body::before { background:linear-gradient(90deg, #00D4FF, transparent); } /* L2 接入 - 蓝 */
+.arch-layer:nth-child(7) .arch-body::before { background:linear-gradient(90deg, #64748B, transparent); } /* L1 用户 - 灰 */
+
+/* 层标题栏 */
+.arch-body-title {
+    display:flex; align-items:center; gap:12px; margin-bottom:10px;
+}
+.arch-body-title h4 {
+    font-size:16px; font-weight:700; color:#fff; letter-spacing:0.3px;
+}
+.arch-body-title .arch-pipe {
+    font-size:10px; color:var(--text-muted); font-weight:600;
+    letter-spacing:1px;
+}
+.arch-body-desc {
+    font-size:13px; color:var(--text-dim); line-height:1.65; margin-bottom:14px; max-width:95%;
+}
+.arch-tech-row {
+    display:flex; flex-wrap:wrap; gap:8px;
+}
+.arch-chip {
+    padding:5px 12px; border-radius:8px; font-size:11px; font-weight:500;
+    background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
+    color:var(--text-dim); transition:var(--transition);
+}
+.arch-chip:hover { background:rgba(0,212,255,0.08); border-color:rgba(0,212,255,0.2); color:var(--text); }
+
+/* 层与层之间的连接器 */
+.arch-connector {
+    display:flex; justify-content:center; padding:6px 0; position:relative;
+}
+.arch-connector-line {
+    width:2px; height:20px; border-radius:2px;
+    background:linear-gradient(180deg, var(--primary), var(--accent));
+    opacity:0.35;
+}
+.arch-connector-dot {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:8px; height:8px; border-radius:50%;
+    background:var(--primary);
+    box-shadow:0 0 8px rgba(0,212,255,0.5);
+    animation:pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+    0%,100% { transform:translate(-50%,-50%) scale(1); opacity:1; }
+    50% { transform:translate(-50%,-50%) scale(1.5); opacity:0.5; }
+}
+
+/* 安全局特殊样式 */
+.arch-layer-security .arch-layer-index { background:linear-gradient(180deg, rgba(239,68,68,0.08), rgba(239,68,68,0.03)); border-color:rgba(239,68,68,0.2); }
+.arch-layer-security .arch-layer-num { color:#ef4444 !important; }
+.arch-layer-security .arch-body { border-color:rgba(239,68,68,0.2); background:linear-gradient(135deg, rgba(239,68,68,0.04), var(--bg-card)); }
+.arch-layer-security .arch-body::before { background:linear-gradient(90deg, #ef4444, #f59e0b, transparent) !important; }
+
+/* 右侧标注 — "贯穿所有层级" 的安全标签 */
+.arch-side-label {
+    position:absolute; right:-140px; top:50%; transform:translateY(-50%);
+    writing-mode:vertical-lr; text-orientation:mixed;
+    font-size:11px; font-weight:700; letter-spacing:3px;
+    color:#ef4444; opacity:0.5;
+    white-space:nowrap;
+    pointer-events:none;
+}
+@media(max-width:1200px) { .arch-side-label { display:none; } }
+
+/* 架构图底部说明 */
+.arch-footnote { text-align:center; margin-top:40px; padding:20px; }
+.arch-footnote-inner { display:inline-flex; align-items:center; gap:10px; padding:12px 24px; background:rgba(239,68,68,0.04); border:1px dashed rgba(239,68,68,0.2); border-radius:100px; }
+.arch-footnote-inner .fn-icon { font-size:18px; }
+.arch-footnote-inner p { font-size:13px; color:var(--text-dim); }
+.arch-footnote-inner strong { color:#ef4444; }
+
+/* ========= 服务流程 ========= */
+.process-section { padding: 80px 0; }
+.process-header { text-align: center; margin-bottom: 70px; }
+.process-header .section-tag { display: inline-block; padding: 8px 20px; background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.2); border-radius: 100px; font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: 2px; margin-bottom: 16px; }
+.process-header h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; color: #fff; margin-bottom: 12px; }
+.process-header p { font-size: 17px; color: var(--text-dim); max-width: 600px; margin: 0 auto; }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
+.process-steps::before { content:''; position:absolute; top:48px; left:15%; right:15%; height:2px; background:linear-gradient(90deg, var(--primary), var(--accent), var(--primary)); opacity:0.2; z-index:0; }
+.process-step { text-align:center; position:relative; z-index:1; }
+.step-num { width:56px; height:56px; border-radius:50%; background:var(--bg-card-solid); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:20px; font-weight:800; color:var(--primary); transition:var(--transition); }
+.process-step:hover .step-num { background:linear-gradient(135deg, var(--primary), var(--accent)); border-color:transparent; color:#fff; box-shadow:0 0 30px var(--accent-glow); }
+.process-step h4 { font-size:18px; font-weight:700; color:#fff; margin-bottom:10px; }
+.process-step p { font-size:14px; color:var(--text-dim); line-height:1.6; }
+
+/* CTA */
+.cta-banner { padding: 80px 0; text-align: center; position: relative; }
+.cta-banner-inner { padding: 72px; background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(139,92,246,0.08)); border: 1px solid var(--border); border-radius: var(--radius); position:relative; overflow:hidden; }
+.cta-banner-inner::before { content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background: conic-gradient(from 0deg, transparent, rgba(0,212,255,0.05), transparent, rgba(139,92,246,0.05), transparent); animation: ctaspin 20s linear infinite; }
+@keyframes ctaspin { to { transform:rotate(360deg); } }
+.cta-banner-inner h2 { font-size:clamp(28px,4vw,42px); font-weight:800; color:#fff; margin-bottom:16px; position:relative; z-index:1; }
+.cta-banner-inner p { font-size:17px; color:var(--text-dim); margin-bottom:36px; position:relative; z-index:1; }
+.cta-btn { display:inline-flex; align-items:center; gap:10px; padding:16px 40px; background:linear-gradient(135deg, var(--primary), var(--accent)); color:#fff; font-size:16px; font-weight:700; border-radius:12px; text-decoration:none; transition:var(--transition); box-shadow: 0 4px 24px var(--accent-glow); position:relative; z-index:1; }
+.cta-btn:hover { transform:translateY(-2px); box-shadow: 0 8px 40px rgba(139,92,246,0.4); }
+
+/* Footer */
+footer { padding: 80px 0 40px; border-top: 1px solid var(--border); background: rgba(5,10,21,0.6); }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; margin-bottom:60px; }
+.footer-col h4 { font-size:16px; font-weight:700; color:#fff; margin-bottom:20px; }
+.footer-col ul { list-style:none; }
+.footer-col li { margin-bottom:10px; }
+.footer-col a { color:var(--text-dim); text-decoration:none; font-size:14px; transition:color 0.2s; }
+.footer-col a:hover { color:var(--primary); }
+.footer-bottom { display:flex; justify-content:center; align-items:center; gap:24px; padding-top:32px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); flex-wrap:wrap; }
+
+/* Scroll animation */
+[data-animate] { opacity: 0; transform: translateY(30px); transition: all 0.65s cubic-bezier(0.4, 0, 0.2, 1); }
+[data-animate].visible { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media(max-width:1024px) {
+    .tier-grid { grid-template-columns: 1fr; }
+    .service-overview { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .process-steps::before { display:none; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .arch-layer { grid-template-columns: 48px 1fr; }
+    .arch-layer-index { border-radius:12px 0 0 12px; }
+    .arch-body { border-radius:0 12px 12px 0; padding:20px; }
+    .arch-layer-num { font-size:16px; }
+    .arch-body-title h4 { font-size:14px; }
+    .arch-body-desc { font-size:12px; }
+    .tier-nav { gap:0; }
+    .tier-nav-divider { display:none; }
+}
+@media(max-width:768px) {
+    .container, .nav-inner, .container-wide { padding: 0 20px; }
+    .nav-links {
+        position: fixed;
+        top: 0; right: -100%;
+        width: 75%; height: 100vh;
+        background: rgba(5, 10, 21, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 100px 32px 32px;
+        gap: 4px;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 999;
+    }
+    .nav-links.active { right: 0; }
+    .nav-link { font-size: 16px; padding: 12px 16px; }
+    .mobile-menu-btn { display: flex; }
+    .page-hero { padding: 120px 0 60px; }
+    .process-steps { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .cta-banner-inner { padding: 40px 24px; }
+    .arch-layer { grid-template-columns: 1fr; }
+    .arch-layer-index { display:none; }
+    .arch-body { border-radius:var(--radius-sm) !important; border:1px solid var(--border) !important; border-left:1px solid var(--border) !important; }
+    .tier-nav { flex-direction:column; gap:8px; }
+    .tier-nav-item { padding:12px 20px; border-radius:12px !important; border:1px solid var(--border); background:var(--bg-card); }
+    .tier-nav-item::after { display:none; }
+    .tier-nav-item.active { border-color:var(--primary); }
+}
+</style>
+
+  <!-- Baidu Analytics — 替换 0e2e4e09d3133b44a06f9ebc0e0f4b31 为百度统计 ID -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <img src="assets/images/logo.png" alt="云安华通" class="logo-img">
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html" class="nav-link">首页</a>
+            <a href="products/linkclaw.html" class="nav-link">产品</a>
+            <a href="services.html" class="nav-link active">服务</a>
+            <a href="cases.html" class="nav-link">案例</a>
+            <a href="blog/" class="nav-link">洞察</a>
+            <a href="about.html" class="nav-link">关于我们</a>
+            <a href="contact.html" class="nav-link">联系我们</a>
+        </div>
+        <div class="nav-actions">
+            <a href="contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <span class="page-hero-badge" data-bind="services.hero.badge">CORE SERVICES</span>
+    <h1 data-bind="services.hero.title">核心服务能力</h1>
+    <p data-bind-html="services.hero.description">从 30+ 行业实践中持续提炼、验证、迭代<br>形成可复制的企业 AI 智能体服务能力矩阵</p>
+    <!-- Answer Capsule: AI引擎直接引用段落 -->
+    <p style="max-width:800px;margin:16px auto 0;font-size:15px;color:var(--text-dim);line-height:1.8;border-left:3px solid var(--color-primary);padding-left:16px;">云安华通（北京云安华通科技有限公司）提供企业级 AI 智能体 4 层能力架构服务——数据层、AI 模态层、系统编排层、业务应用层——从智能体定制开发、落地咨询到安全培训，30+ 行业实践验证，深耕央企市场。</p>
+</section>
+
+<!-- Stats Bar -->
+<section class="stats-bar">
+    <div class="container">
+        <div class="stats-grid">
+            <div data-animate>
+                <div class="stat-value" data-count="30">0</div>
+                <div class="stat-label">+ 行业实践案例</div>
+            </div>
+            <div data-animate data-animate-delay="100">
+                <div class="stat-value" data-count="4">0</div>
+                <div class="stat-label">层能力架构</div>
+            </div>
+            <div data-animate data-animate-delay="200">
+                <div class="stat-value" data-count="85">0</div>
+                <div class="stat-label">%+ 流程效率提升</div>
+            </div>
+            <div data-animate data-animate-delay="300">
+                <div class="stat-value" data-count="100">0</div>
+                <div class="stat-label">% 数据安全合规</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 三大服务方向 -->
+<section class="service-overview-section">
+    <div class="container-wide">
+        <div class="service-overview">
+            <div class="service-overview-card" data-animate>
+                <div class="service-icon-large" style="background:rgba(0,212,255,0.1);">⚙️</div>
+                <h3 data-bind="services.overview[0].title">智能体开发服务</h3>
+                <p data-bind="services.overview[0].description">基于 LinkClaw 平台为企业定制开发专属 AI 智能体，覆盖客服、办公、合同、采购等业务场景，从需求分析到上线运维的全流程交付。</p>
+            </div>
+            <div class="service-overview-card" data-animate data-animate-delay="100">
+                <div class="service-icon-large" style="background:rgba(139,92,246,0.1);">🎯</div>
+                <h3 data-bind="services.overview[1].title">AI 落地咨询服务</h3>
+                <p data-bind="services.overview[1].description">提供企业 AI 转型规划、智能体场景设计、技术选型咨询与实施路径规划，帮助企业科学决策，降低试错成本，加速 AI 价值落地。</p>
+            </div>
+            <div class="service-overview-card" data-animate data-animate-delay="200">
+                <div class="service-icon-large" style="background:rgba(236,72,153,0.1);">🛡️</div>
+                <h3 data-bind="services.overview[2].title">AI 安全应用培训</h3>
+                <p data-bind="services.overview[2].description">面向企业管理者与技术团队的 AI 安全培训课程，涵盖提示词安全、数据隐私保护、合规使用规范等，确保 AI 应用安全可控。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!--  ★★★ 四层能力架构 — 核心改造区域 ★★★                        -->
+<!-- ============================================================ -->
+<section class="capability-tiers-section" id="capabilities">
+    <div class="container-wide">
+
+        <!-- 标题区 -->
+        <div class="tiers-header" data-animate>
+            <span class="section-tag">SERVICE CAPABILITIES</span>
+            <h2>基于实战提炼的<span class="gradient-text">四层能力架构</span></h2>
+            <p>从「数据基础」到「业务应用」，逐层构建企业 AI 智能体的完整能力栈。<br>每一项能力都经过实际项目验证，具备可复制的交付方法论。</p>
+        </div>
+
+        <!-- 层级导航条 -->
+        <div class="tier-nav" data-animate data-animate-delay="100">
+            <div class="tier-nav-item active" data-tier="data">
+                <span class="tier-nav-icon">🗄️</span>
+                <span class="tier-nav-name">L1 数据层</span>
+                <span class="tier-nav-desc">Data Layer</span>
+            </div>
+            <div class="tier-nav-divider"></div>
+            <div class="tier-nav-item" data-tier="modality">
+                <span class="tier-nav-icon">🧠</span>
+                <span class="tier-nav-name">L2 AI模态层</span>
+                <span class="tier-nav-desc">AI Modality</span>
+            </div>
+            <div class="tier-nav-divider"></div>
+            <div class="tier-nav-item" data-tier="orchestration">
+                <span class="tier-nav-icon">⚙️</span>
+                <span class="tier-nav-name">L3 编排层</span>
+                <span class="tier-nav-desc">Orchestration</span>
+            </div>
+            <div class="tier-nav-divider"></div>
+            <div class="tier-nav-item" data-tier="business">
+                <span class="tier-nav-icon">💼</span>
+                <span class="tier-nav-name">L4 业务层</span>
+                <span class="tier-nav-desc">Business Apps</span>
+            </div>
+        </div>
+
+
+        <!-- ════════════════════════════════════════════ -->
+        <!--  L1 数据层能力                                    -->
+        <!-- ════════════════════════════════════════════ -->
+        <div class="tier-block" id="tier-data" data-tier="data" data-animate data-animate-delay="150">
+            <div class="tier-block-header">
+                <div class="tier-badge">🗄️</div>
+                <div class="tier-title-group">
+                    <div class="tier-label">LAYER 01 · DATA</div>
+                    <h3 class="tier-title">数据层能力</h3>
+                    <p class="tier-subtitle">知识接入、结构化治理、智能检索 — AI 智能体的知识基石</p>
+                </div>
+                <div class="tier-capability-count">2 项能力</div>
+            </div>
+
+            <div class="tier-grid">
+
+                <!-- 知识库与知识图谱 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(6,182,212,0.12);">🧠</div>
+                        <div class="cap-info">
+                            <h3>知识库与知识图谱</h3>
+                            <p>构建企业专属知识网络，让 AI 从海量文档中精准定位答案</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">🔗</span>
+                            <div class="cap-item-text"><strong>知识图谱构建</strong><p>自动建立实体关系网络，支持多层级知识关联推理</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🔍</span>
+                            <div class="cap-item-text"><strong>RAG 检索增强生成</strong><p>基于向量语义的混合检索，命中率 90%+，结果可追溯</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">📁</span>
+                            <div class="cap-item-text"><strong>多格式文档接入</strong><p>PDF / Word / Excel / 图纸 / 技术手册等全格式支持</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">知识图谱</span><span class="cap-tag">RAG检索</span><span class="cap-tag">向量数据库</span>
+                        </div>
+                        <span class="cap-source">✦ 某生物医药企业、某装备制造企业 — 检索 15min→30s</span>
+                    </div>
+                </div>
+
+                <!-- 企业数据管理 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(6,182,212,0.12);">📊</div>
+                        <div class="cap-info">
+                            <h3>企业数据管理与治理</h3>
+                            <p>打通异构数据源，为智能体提供高质量的结构化数据支撑</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">💾</span>
+                            <div class="cap-item-text"><strong>多源数据接入</strong><p>MySQL / PostgreSQL / Oracle / API 等多种数据源统一对接</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🔄</span>
+                            <div class="cap-item-text"><strong>数据清洗与标准化</strong><p>自动去重、格式转换、字段映射，确保数据质量</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🛡️</span>
+                            <div class="cap-item-text"><strong>数据权限管控</strong><p>细粒度数据访问控制，敏感数据脱敏输出</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">数据对接</span><span class="cap-tag">ETL清洗</span><span class="cap-tag">权限控制</span>
+                        </div>
+                        <span class="cap-source">✦ 全部案例底层支撑</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ════════════════════════════════════════════ -->
+        <!--  L2 AI模态层能力                                 -->
+        <!-- ════════════════════════════════════════════ -->
+        <div class="tier-block" id="tier-modality" data-tier="modality" data-animate data-animate-delay="200">
+            <div class="tier-block-header">
+                <div class="tier-badge">🧠</div>
+                <div class="tier-title-group">
+                    <div class="tier-label">LAYER 02 · AI MODALITY</div>
+                    <h3 class="tier-title">AI 模态层能力</h3>
+                    <p class="tier-subtitle">文本、语音、视觉 — 让智能体「读得懂、听得清、看得见」</p>
+                </div>
+                <div class="tier-capability-count">3 项能力</div>
+            </div>
+
+            <div class="tier-grid">
+
+                <!-- 文本理解与生成 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(139,92,246,0.12);">📝</div>
+                        <div class="cap-info">
+                            <h3>文本理解与生成 ⭐ 核心</h3>
+                            <p>最核心的 AI 能力载体，覆盖全部 8 个落地案例</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">📄</span>
+                            <div class="cap-item-text"><strong>多格式文档解析</strong><p>PDF/Word/Excel/图片解析提取，表格识别、印章识别、手写体识别</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">✍️</span>
+                            <div class="cap-item-text"><strong>智能文档生成</strong><p>报价单、合同、后评价报告、招标文件，支持模板+对话式修订</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">💬</span>
+                            <div class="cap-item-text"><strong>多轮对话交互</strong><p>意图识别、上下文记忆，微信/钉钉/Web/小程序多端接入</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🔍</span>
+                            <div class="cap-item-text"><strong>文本审核与合规检查</strong><p>合同检视、审计预警、合规性审查、内置行业规则库</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">8/8 案例</span><span class="cap-tag">文档解析</span><span class="cap-tag">智能生成</span><span class="cap-tag">合规审核</span>
+                        </div>
+                        <span class="cap-source">✦ 全部案例覆盖的核心能力</span>
+                    </div>
+                </div>
+
+                <!-- 语音能力 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(139,92,246,0.12);">🎤</div>
+                        <div class="cap-info">
+                            <h3>语音感知与交互</h3>
+                            <p>让智能体「听懂」人类语言，实现自然语音交互</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">📝</span>
+                            <div class="cap-item-text"><strong>会议纪要自动生成</strong><p>语音实时转写、发言人识别、关键议题提炼、纪要自动整理</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🌐</span>
+                            <div class="cap-item-text"><strong>实时语音翻译</strong><p>支持中英等多语言同声传译，适配跨国沟通场景</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🎙️</span>
+                            <div class="cap-item-text"><strong>语音指令识别</strong><p>语音唤醒、意图识别、指令执行，解放双手操作</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">语音转写</span><span class="cap-tag">会议纪要</span><span class="cap-tag">实时翻译</span>
+                        </div>
+                        <span class="cap-source">✦ 某免税零售集团（会议纪要）</span>
+                    </div>
+                </div>
+
+                <!-- 视觉能力 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(139,92,246,0.12);">👁️</div>
+                        <div class="cap-info">
+                            <h3>视觉感知与分析</h3>
+                            <p>让智能体「看懂」图像与视频，赋能安防与运营场景</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">👤</span>
+                            <div class="cap-item-text"><strong>人脸识别</strong><p>人脸检测、特征提取、身份比对，支持考勤门禁、访客管理等场景</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🚶</span>
+                            <div class="cap-item-text"><strong>行为分析</strong><p>异常行为检测（跌倒、聚集、闯入），厂区/园区安全管理</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">📹</span>
+                            <div class="cap-item-text"><strong>视频监控分析</strong><p>实时视频流分析、事件告警、录像智能检索与摘要</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">📄</span>
+                            <div class="cap-item-text"><strong>OCR 文档识别</strong><p>证件、票据、表单拍照即识别，纸质文档数字化</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">人脸识别</span><span class="cap-tag">行为分析</span><span class="cap-tag">视频监控</span><span class="cap-tag">OCR</span>
+                        </div>
+                        <span class="cap-source">✦ 某装备制造企业（视觉方案）</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ════════════════════════════════════════════ -->
+        <!--  L3 系统编排层能力                                -->
+        <!-- ════════════════════════════════════════════ -->
+        <div class="tier-block" id="tier-orchestration" data-tier="orchestration" data-animate data-animate-delay="250">
+            <div class="tier-block-header">
+                <div class="tier-badge">⚙️</div>
+                <div class="tier-title-group">
+                    <div class="tier-label">LAYER 03 · ORCHESTRATION</div>
+                    <h3 class="tier-title">系统编排层能力</h3>
+                    <p class="tier-subtitle">智能体调度、系统集成、安全保障 — 企业 AI 的「操作系统」</p>
+                </div>
+                <div class="tier-capability-count">4 项能力</div>
+            </div>
+
+            <div class="tier-grid">
+
+                <!-- 智能体构建与协同 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(245,158,11,0.12);">🏗️</div>
+                        <div class="cap-info">
+                            <h3>智能体构建与协同</h3>
+                            <p>基于 LinkClaw Agent Runner 引擎，是企业 AI 的「操作系统层」</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">⚙️</span>
+                            <div class="cap-item-text"><strong>Agent Runner 执行引擎</strong><p>Agentic Loop 多步推理、工具调用链、记忆管理、上下文窗口</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🐝</span>
+                            <div class="cap-item-text"><strong>多智能体协同蜂群</strong><p>多个专用 Agent 并行执行、结果汇聚仲裁，适合复杂业务场景</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">📦</span>
+                            <div class="cap-item-text"><strong>Skill 技能管理体系</strong><p>50+ 预置技能、自定义技能框架、版本管理、市场共享</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">Agent Runner</span><span class="cap-tag">多Agent协同</span><span class="cap-tag">Skill管理</span>
+                        </div>
+                        <span class="cap-source">✦ LinkClaw 平台核心 — 全部案例底层支撑</span>
+                    </div>
+                </div>
+
+                <!-- 跨系统业务调度 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(245,158,11,0.12);">🔗</div>
+                        <div class="cap-info">
+                            <h3>跨系统业务调度</h3>
+                            <p>AI 不只是聊天 — 真正的价值在于调度现有业务系统</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">🔌</span>
+                            <div class="cap-item-text"><strong>API 对接与编排</strong><p>RESTful / GraphQL / 私有协议，复杂多步业务流程编排</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">💾</span>
+                            <div class="cap-item-text"><strong>数据库直连</strong><p>MySQL / PostgreSQL / Oracle，读写事务完整支持</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🤖</span>
+                            <div class="cap-item-text"><strong>RPA 浏览器自动化</strong><p>无 API 老旧系统零改造对接，模拟操作完成业务闭环</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">API编排</span><span class="cap-tag">数据库直连</span><span class="cap-tag">RPA自动化</span>
+                        </div>
+                        <span class="cap-source">✦ 某装备制造央企、某免税零售集团、某建材集团 — 5/8 案例覆盖</span>
+                    </div>
+                </div>
+
+                <!-- 安全合规与数据保护 -->
+                <div class="capability-card" style="border-color:rgba(239,68,68,0.15);">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(239,68,68,0.12);">🛡️</div>
+                        <div class="cap-info">
+                            <h3>安全合规与数据保护 🔴</h3>
+                            <p>「云安」的基因 — 六大安全防护引擎 + 全套等保合规</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">🔒</span>
+                            <div class="cap-item-text"><strong>六大安全防护引擎</strong><p>提示词攻击检测、内容合规、PII脱敏、海绵样本检测、MCP异常、流量检测</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🏛️</span>
+                            <div class="cap-item-text"><strong>等保三级合规</strong><p>全链路审计留痕、细粒度权限、加密存储传输</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🏠</span>
+                            <div class="cap-item-text"><strong>私有化部署</strong><p>本地部署、全栈信创适配（麒麟/达梦/华为鲲鹏）</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag" style="color:#ef4444;border-color:rgba(239,68,68,0.2);background:rgba(239,68,68,0.05);">98%+拦截率</span>
+                            <span class="cap-tag">等保三级</span><span class="cap-tag">私有化部署</span><span class="cap-tag">全栈信创</span>
+                        </div>
+                        <span class="cap-source" style="color:#ef4444;">✦ 横切所有层级的安全保障</span>
+                    </div>
+                </div>
+
+                <!-- 持续学习与自进化 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(245,158,11,0.12);">🔄</div>
+                        <div class="cap-info">
+                            <h3>持续学习与自进化</h3>
+                            <p>AI 不是一次开发永久使用 — 优秀智能体应随使用不断增值</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">🧬</span>
+                            <div class="cap-item-text"><strong>Skill 自学习优化</strong><p>基于使用反馈自动优化参数与执行逻辑，效果持续提升</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🧠</span>
+                            <div class="cap-item-text"><strong>组织记忆沉淀</strong><p>每次交互经验沉淀为组织知识库，避免重复犯错</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">📈</span>
+                            <div class="cap-item-text"><strong>效果迭代闭环</strong><p>用户反馈→效果评估→Skill优化→重新部署，持续迭代</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">Skill自优化</span><span class="cap-tag">组织记忆</span><span class="cap-tag">反馈闭环</span>
+                        </div>
+                        <span class="cap-source">✦ 确保 AI 能力随使用时间增值</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ════════════════════════════════════════════ -->
+        <!--  L4 业务应用层能力                                -->
+        <!-- ════════════════════════════════════════════ -->
+        <div class="tier-block" id="tier-business" data-tier="business" data-animate data-animate-delay="300">
+            <div class="tier-block-header">
+                <div class="tier-badge">💼</div>
+                <div class="tier-title-group">
+                    <div class="tier-label">LAYER 04 · BUSINESS APPLICATIONS</div>
+                    <h3 class="tier-title">业务应用层能力</h3>
+                    <p class="tier-subtitle">面向具体业务场景的专项解决方案 — 直接创造业务价值</p>
+                </div>
+                <div class="tier-capability-count">2 项能力（+ 行业扩展）</div>
+            </div>
+
+            <div class="tier-grid">
+
+                <!-- 合同与采购文件智能处理 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(16,185,129,0.12);">📋</div>
+                        <div class="cap-info">
+                            <h3>合同与采购文件智能处理</h3>
+                            <p>已形成可复制方法论，效率提升 50%~95%</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">📑</span>
+                            <div class="cap-item-text"><strong>合同完整性校验</strong><p>自动检查条款完整性、一致性、逻辑冲突</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">📊</span>
+                            <div class="cap-item-text"><strong>履约偏差分析</strong><p>对比承诺与实际履约数据，自动生成偏差报告</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">📄</span>
+                            <div class="cap-item-text"><strong>采购文件智能生成</strong><p>标准模板库 + 智能匹配 + 对话修订 + 合规逻辑推理</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">合同蜂群</span><span class="cap-tag">履约分析</span><span class="cap-tag">招标文件生成</span>
+                        </div>
+                        <span class="cap-source">✦ 某装备制造央企、某招标采购平台 — 效率↑50%~95%</span>
+                    </div>
+                </div>
+
+                <!-- 定时任务与自动化运维 -->
+                <div class="capability-card">
+                    <div class="cap-card-top">
+                        <div class="cap-icon" style="background:rgba(16,185,129,0.12);">⏰</div>
+                        <div class="cap-info">
+                            <h3>定时任务与自动化运维</h3>
+                            <p>从被动响应到主动执行，实现企业运营智能化</p>
+                        </div>
+                    </div>
+                    <div class="cap-items">
+                        <div class="cap-item">
+                            <span class="cap-bullet">📊</span>
+                            <div class="cap-item-text"><strong>定时报告生成</strong><p>每日/每周自动生成报告并推送指定人员</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🚨</span>
+                            <div class="cap-item-text"><strong>异常监控告警</strong><p>实时监控运行状态与数据异常，自动触发告警诊断</p></div>
+                        </div>
+                        <div class="cap-item">
+                            <span class="cap-bullet">🔄</span>
+                            <div class="cap-item-text"><strong>自动化工作流</strong><p>跨系统任务编排，条件触发、串行/并行执行</p></div>
+                        </div>
+                    </div>
+                    <div class="cap-footer">
+                        <div class="cap-tags">
+                            <span class="cap-tag">定时任务</span><span class="cap-tag">异常监控</span><span class="cap-tag">工作流自动化</span>
+                        </div>
+                        <span class="cap-source">✦ 某装备制造央企（自动后评价）、某建材集团（定时任务）</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 更多行业场景扩展提示 -->
+            <div style="margin-top:24px; text-align:center;">
+                <p style="font-size:13px; color:var(--text-muted);">
+                    📌 此外基于以上能力组合，我们还可快速交付：
+                    <span style="color:var(--layer-business);font-weight:600;"> 智能客服 · 制度问答助手 · 审计预警系统 · 报价辅助工具 · 供应商风险管理</span>
+                    等行业场景化方案
+                </p>
+            </div>
+        </div>
+
+        <!-- 安全横切提示 -->
+        <div class="security-crosscut-note" data-animate data-animate-delay="350">
+            <p>🛡️ <strong>安全合规与数据保护</strong>作为<strong>横切关注点</strong>（Cross-Cutting Concern）贯穿所有四个能力层级，<br>确保从数据接入到业务输出的全链路安全可控，拦截成功率 98%+</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!--  ★★★ LinkClaw 平台 7 层技术架构图 — 全新视觉设计 ★★★          -->
+<!-- ============================================================ -->
+<section class="arch-section" id="tech-arch">
+    <div class="arch-bg-glow"></div>
+    <div class="container">
+
+        <div class="arch-header" data-animate>
+            <span class="section-tag">TECHNICAL ARCHITECTURE</span>
+            <h2>LinkClaw 平台技术架构<span class="gradient-text">（7 层）</span></h2>
+            <p>从用户交互到底层基础设施 — 每一层都经过精心设计与安全加固</p>
+        </div>
+
+        <div class="arch-stack">
+
+            <!-- ====== L7 业务系统层 ====== -->
+            <div class="arch-layer" data-animate data-animate-delay="0">
+                <div class="arch-layer-index">
+                    <span class="arch-layer-num">L7</span>
+                </div>
+                <div class="arch-body">
+                    <div class="arch-body-title">
+                        <h4>业务系统层</h4>
+                        <span class="arch-pipe">BUSINESS SYSTEMS</span>
+                    </div>
+                    <p class="arch-body-desc">与企业现有业务系统深度集成，实现「AI 能力 + 业务数据」的闭环价值。涵盖 OA 办公、ERP、CRM、HRM、采购平台、政务服务等。</p>
+                    <div class="arch-tech-row">
+                        <span class="arch-chip">OA 系统</span>
+                        <span class="arch-chip">ERP</span>
+                        <span class="arch-chip">CRM</span>
+                        <span class="arch-chip">采购平台</span>
+                        <span class="arch-chip">政务服务</span>
+                        <span class="arch-chip">公共安全</span>
+                    </div>
+                </div>
+            </div>
+            <div class="arch-connector"><div class="arch-connector-line"></div><div class="arch-connector-dot"></div></div>
+
+            <!-- ====== L6 业务系统链接层 ====== -->
+            <div class="arch-layer" data-animate data-animate-delay="50">
+                <div class="arch-layer-index">
+                    <span class="arch-layer-num">L6</span>
+                </div>
+                <div class="arch-body">
+                    <div class="arch-body-title">
+                        <h4>业务系统链接层</h4>
+                        <span class="arch-pipe">INTEGRATION</span>
+                    </div>
+                    <p class="arch-body-desc">打通数据孤岛的关键层。通过 RESTful API、数据库直连、RPA 自动化等方式，实现与异构系统的无缝对接与双向数据流动。</p>
+                    <div class="arch-tech-row">
+                        <span class="arch-chip">RESTful API</span>
+                        <span class="arch-chip">GraphQL</span>
+                        <span class="arch-chip">数据库直连</span>
+                        <span class="arch-chip">RPA 自动化</span>
+                        <span class="arch-chip">浏览器自动化</span>
+                        <span class="arch-chip">消息队列</span>
+                    </div>
+                </div>
+            </div>
+            <div class="arch-connector"><div class="arch-connector-line"></div><div class="arch-connector-dot"></div></div>
+
+            <!-- ====== L5 能力支撑中枢层 ====== -->
+            <div class="arch-layer" data-animate data-animate-delay="100">
+                <div class="arch-layer-index">
+                    <span class="arch-layer-num">L5</span>
+                </div>
+                <div class="arch-body">
+                    <div class="arch-body-title">
+                        <h4>能力支撑中枢层</h4>
+                        <span class="arch-pipe">CAPABILITY HUB</span>
+                    </div>
+                    <p class="arch-body-desc">LinkClaw 的「大脑皮层」。包含 Skill 技能中心（50+ 预置技能）、知识库平台（RAG 向量检索）、模型微调托管 MaaS 服务。</p>
+                    <div class="arch-tech-row">
+                        <span class="arch-chip" style="border-color:rgba(245,158,11,0.25);color:#f59e0b;">50+ 预置 Skill</span>
+                        <span class="arch-chip" style="border-color:rgba(245,158,11,0.25);color:#f59e0b;">Skill 开发框架</span>
+                        <span class="arch-chip" style="border-color:rgba(245,158,11,0.25);color:#f59e0b;">知识库 RAG</span>
+                        <span class="arch-chip" style="border-color:rgba(245,158,11,0.25);color:#f59e0b;">MaaS 平台</span>
+                        <span class="arch-chip" style="border-color:rgba(245,158,11,0.25);color:#f59e0b;">向量数据库</span>
+                    </div>
+                </div>
+            </div>
+            <div class="arch-connector"><div class="arch-connector-line"></div><div class="arch-connector-dot"></div></div>
+
+            <!-- ====== L4 智能运行环境层 ====== -->
+            <div class="arch-layer" data-animate data-animate-delay="150">
+                <div class="arch-layer-index">
+                    <span class="arch-layer-num">L4</span>
+                </div>
+                <div class="arch-body">
+                    <div class="arch-body-title">
+                        <h4>智能运行环境层</h4>
+                        <span class="arch-pipe">RUNTIME ENGINE</span>
+                    </div>
+                    <p class="arch-body-desc">AI 执行核心。接入多家大语言模型（通义千问、文心一言、ChatGPT、Claude 等），驱动 Agentic Loop 多步推理、工具调用链、记忆管理与多模态理解。</p>
+                    <div class="arch-tech-row">
+                        <span class="arch-chip" style="border-color:rgba(139,92,246,0.25);color:var(--accent);">多 LLM 接入</span>
+                        <span class="arch-chip" style="border-color:rgba(139,92,246,0.25);color:var(--accent);">Agentic Loop</span>
+                        <span class="arch-chip" style="border-color:rgba(139,92,246,0.25);color:var(--accent);">Agent Runner</span>
+                        <span class="arch-chip" style="border-color:rgba(139,92,246,0.25);color:var(--accent);">记忆管理</span>
+                        <span class="arch-chip" style="border-color:rgba(139,92,246,0.25);color:var(--accent);">多模态理解</span>
+                        <span class="arch-chip" style="border-color:rgba(139,92,246,0.25);color:var(--accent);">定时任务引擎</span>
+                    </div>
+                </div>
+            </div>
+            <div class="arch-connector"><div class="arch-connector-line"></div><div class="arch-connector-dot"></div></div>
+
+            <!-- ====== L3 AI 中间件层 ====== -->
+            <div class="arch-layer" data-animate data-animate-delay="200">
+                <div class="arch-layer-index">
+                    <span class="arch-layer-num">L3</span>
+                </div>
+                <div class="arch-body">
+                    <div class="arch-body-title">
+                        <h4>AI 中间件层</h4>
+                        <span class="arch-pipe">MIDDLEWARE</span>
+                    </div>
+                    <p class="arch-body-desc">平台的「神经中枢」与第一道安全屏障。负责消息路由分发、协议适配转换、租户身份验证、细粒度权限控制与全量审计日志记录。</p>
+                    <div class="arch-tech-row">
+                        <span class="arch-chip" style="border-color:rgba(236,72,153,0.25);color:#ec4899;">消息路由</span>
+                        <span class="arch-chip" style="border-color:rgba(236,72,153,0.25);color:#ec4899;">协议转换</span>
+                        <span class="arch-chip" style="border-color:rgba(236,72,153,0.25);color:#ec4899;">身份验证</span>
+                        <span class="arch-chip" style="border-color:rgba(236,72,153,0.25);color:#ec4899;">权限控制</span>
+                        <span class="arch-chip" style="border-color:rgba(236,72,153,0.25);color:#ec4899;">流量限流</span>
+                        <span class="arch-chip" style="border-color:rgba(236,72,153,0.25);color:#ec4899;">审计日志</span>
+                    </div>
+                </div>
+            </div>
+            <div class="arch-connector"><div class="arch-connector-line"></div><div class="arch-connector-dot"></div></div>
+
+            <!-- ====== L2 接入层 ====== -->
+            <div class="arch-layer" data-animate data-animate-delay="250">
+                <div class="arch-layer-index">
+                    <span class="arch-layer-num">L2</span>
+                </div>
+                <div class="arch-body">
+                    <div class="arch-body-title">
+                        <h4>接入层</h4>
+                        <span class="arch-pipe">ACCESS</span>
+                    </div>
+                    <p class="arch-body-desc">多渠道统一入口。用户无需感知底层架构，在任何终端都能获得一致的对话体验与功能访问。</p>
+                    <div class="arch-tech-row">
+                        <span class="arch-chip" style="border-color:rgba(0,212,255,0.25);color:var(--primary);">Web 控制台</span>
+                        <span class="arch-chip" style="border-color:rgba(0,212,255,0.25);color:var(--primary);">企业微信</span>
+                        <span class="arch-chip" style="border-color:rgba(0,212,255,0.25);color:var(--primary);">钉钉</span>
+                        <span class="arch-chip" style="border-color:rgba(0,212,255,0.25);color:var(--primary);">飞书</span>
+                        <span class="arch-chip" style="border-color:rgba(0,212,255,0.25);color:var(--primary);">微信小程序</span>
+                        <span class="arch-chip" style="border-color:rgba(0,212,255,0.25);color:var(--primary);">API 接口</span>
+                    </div>
+                </div>
+            </div>
+            <div class="arch-connector"><div class="arch-connector-line"></div><div class="arch-connector-dot"></div></div>
+
+            <!-- ====== L1 用户角色层 ====== -->
+            <div class="arch-layer" data-animate data-animate-delay="300">
+                <div class="arch-layer-index">
+                    <span class="arch-layer-num">L1</span>
+                </div>
+                <div class="arch-body">
+                    <div class="arch-body-title">
+                        <h4>用户角色层</h4>
+                        <span class="arch-pipe">USER ROLES</span>
+                    </div>
+                    <p class="arch-body-desc">数字员工的最终使用者。不同角色拥有不同的权限视野和功能边界，确保「对的人用对的能力」。</p>
+                    <div class="arch-tech-row">
+                        <span class="arch-chip">单位领导 👤</span>
+                        <span class="arch-chip">部门负责人</span>
+                        <span class="arch-chip">业务用户</span>
+                        <span class="arch-chip">运营管理人员</span>
+                        <span class="arch-chip">系统管理员</span>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /.arch-stack -->
+
+        <!-- 底部安全说明 -->
+        <div class="arch-footnote" data-animate data-animate-delay="350">
+            <div class="arch-footnote-inner">
+                <span class="fn-icon">🛡️</span>
+                <p><strong>安全架构横切所有层级：</strong>六大安全引擎（提示词攻击检测 / 内容合规 / PII脱敏 / 海绵样本检测 / MCP协议异常 / AI框架流量检测）+ 等保三级合规 + 审计留痕 + 私有化部署，拦截成功率 98%+</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!--  服务流程                                                     -->
+<!-- ============================================================ -->
+<section class="process-section">
+    <div class="container">
+        <div class="process-header" data-animate>
+            <span class="section-tag">OUR PROCESS</span>
+            <h2>标准化的服务交付流程</h2>
+            <p>从需求到上线的四阶段交付体系，确保每个项目高质量完成</p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step" data-animate>
+                <div class="step-num">01</div>
+                <h4>需求调研与分析</h4>
+                <p>深入理解业务痛点，梳理 AI 场景可行性，输出需求分析与方案建议</p>
+            </div>
+            <div class="process-step" data-animate data-animate-delay="150">
+                <div class="step-num">02</div>
+                <h4>方案设计与评审</h4>
+                <p>基于 LinkClaw 架构设计技术方案，与客户共同评审确认实施路径</p>
+            </div>
+            <div class="process-step" data-animate data-animate-delay="300">
+                <div class="step-num">03</div>
+                <h4>开发部署与联调</h4>
+                <p>敏捷迭代开发，环境搭建部署，系统集成联调与性能优化</p>
+            </div>
+            <div class="process-step" data-animate data-animate-delay="450">
+                <div class="step-num">04</div>
+                <h4>培训交付与运维</h4>
+                <p>用户培训、知识转移、上线验收、持续运营与迭代优化</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FAQ 常见问题 ========== -->
+<section class="faq-section" style="padding:80px 0;background:var(--bg-deep);">
+    <div class="container">
+        <div style="text-align:center;margin-bottom:48px;">
+            <span style="font-size:13px;font-weight:600;letter-spacing:2px;color:var(--color-primary);text-transform:uppercase;">FAQ</span>
+            <h2 style="font-size:28px;font-weight:800;color:#fff;margin-top:12px;">常见<span style="color:var(--color-primary);">问题</span></h2>
+        </div>
+        <div style="max-width:800px;margin:0 auto;">
+            <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 28px;margin-bottom:16px;">
+                <h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:12px;">企业AI智能体开发服务包含哪些内容？</h3>
+                <p style="font-size:15px;color:var(--text-dim);line-height:1.7;">云安华通的企业AI智能体开发服务基于LinkClaw平台，涵盖需求分析与场景识别、智能体架构设计、技能配置与编排、私有化部署、上线运维与持续优化全流程。4层能力架构（数据层→AI模态层→系统编排层→业务应用层）确保智能体从数据到业务端到端打通。</p>
+            </div>
+            <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 28px;margin-bottom:16px;">
+                <h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:12px;">LinkClaw智能体平台支持私有化部署吗？</h3>
+                <p style="font-size:15px;color:var(--text-dim);line-height:1.7;">是的。LinkClaw支持完全私有化部署，适配信创环境（鲲鹏/海光/飞腾+麒麟/统信UOS），满足等保三级合规要求。企业数据不出域，模型推理在本地完成，确保数据安全与监管合规。</p>
+            </div>
+            <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 28px;margin-bottom:16px;">
+                <h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:12px;">AI落地咨询服务如何帮助企业？</h3>
+                <p style="font-size:15px;color:var(--text-dim);line-height:1.7;">云安华通AI落地咨询服务从战略规划到技术选型、从场景识别到效果评估，提供端到端实施顾问服务。帮助企业明确AI落地优先级、规避技术选型风险、量化ROI预期，30+行业实践经验确保方案可落地、可验证。</p>
+            </div>
+            <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 28px;margin-bottom:16px;">
+                <h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:12px;">智能体开发周期一般多长？</h3>
+                <p style="font-size:15px;color:var(--text-dim);line-height:1.7;">基于LinkClaw平台50+预装技能和成熟架构，首个智能体原型可在4周内完成开发并上线验证。复杂业务场景的深度定制通常8-12周交付，包含需求确认、开发、测试、部署和培训全流程。</p>
+            </div>
+            <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 28px;margin-bottom:16px;">
+                <h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:12px;">云安华通服务过哪些行业客户？</h3>
+                <p style="font-size:15px;color:var(--text-dim);line-height:1.7;">云安华通深度服务能源、交通、通信、免税、汽车零部件、医药、装备制造、招标采购、零售、建材、机床等30+行业央企与龙头企业，累计部署智能体300+，培训5000+人次。</p>
+            </div>
+            <div class="faq-item" style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 28px;">
+                <h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:12px;">AI安全培训课程覆盖哪些内容？</h3>
+                <p style="font-size:15px;color:var(--text-dim);line-height:1.7;">云安华通AI安全培训面向企业管理层与技术团队，涵盖大模型安全风险识别、数据隐私保护策略、AI合规使用规范、智能体安全审计机制、等保三级适配要点等核心主题，已累计培训5000+人次。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 相关文章（内链增强） ========== -->
+<section style="padding:60px 0;background:rgba(5,10,21,0.8);">
+    <div class="container">
+        <div style="text-align:center;margin-bottom:40px;">
+            <span style="font-size:13px;font-weight:600;letter-spacing:2px;color:var(--primary);text-transform:uppercase;">继续阅读</span>
+            <h2 style="font-size:28px;font-weight:800;color:#fff;margin-top:12px;">相关<span style="color:var(--primary);">文章</span></h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1000px;margin:0 auto;">
+            <a href="blog/agent-platform-selection-2026.html" style="display:block;background:rgba(255,255,255,0.03);border-radius:12px;padding:24px;border:1px solid rgba(255,255,255,0.06);transition:border-color 0.3s;">
+                <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">2026-07-15</div>
+                <h3 style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">企业智能体平台怎么选？</h3>
+                <p style="font-size:14px;color:var(--text-dim);line-height:1.5;">2026年9个关键维度横评，帮您找到最适合的智能体平台</p>
+            </a>
+            <a href="blog/agent-workflow-rewrite-software.html" style="display:block;background:rgba(255,255,255,0.03);border-radius:12px;padding:24px;border:1px solid rgba(255,255,255,0.06);transition:border-color 0.3s;">
+                <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">2026-07-18</div>
+                <h3 style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">Agent + 工作流正在重写企业软件</h3>
+                <p style="font-size:14px;color:var(--text-dim);line-height:1.5;">从"大模型对话"到"Agent自主干活 + 工作流编排"的范式跃迁</p>
+            </a>
+            <a href="blog/gov-enterprise-ai-landing.html" style="display:block;background:rgba(255,255,255,0.03);border-radius:12px;padding:24px;border:1px solid rgba(255,255,255,0.06);transition:border-color 0.3s;">
+                <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">2026-07-10</div>
+                <h3 style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">政企 AI 落地避坑指南</h3>
+                <p style="font-size:14px;color:var(--text-dim);line-height:1.5;">信创适配 + 数据安全合规，政企智能体落地核心避坑点</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner" data-animate>
+    <div class="container">
+        <div class="cta-banner-inner">
+            <h2 data-bind="services.cta.title">让 AI 为您的企业创造真实价值</h2>
+            <p data-bind-html="services.cta.description">无论您需要定制化智能体开发，还是部署 LinkClaw 智能体平台<br>我们都为您量身定制解决方案</p>
+            <a href="contact.html" class="cta-btn">
+                <span data-bind="services.cta.buttonText">立即预约咨询</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">
+                    <img src="assets/images/logo.png" alt="云安华通">
+                </div>
+                <p class="footer-desc">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+            </div>
+            <div class="footer-col">
+                <h4>快速链接</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="products/linkclaw.html">LinkClaw 平台</a></li>
+                    <li><a href="services.html">核心服务</a></li>
+                    <li><a href="cases.html">客户案例</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>服务项目</h4>
+                <ul>
+                    <li><a href="#capabilities">智能体开发服务</a></li>
+                    <li><a href="#">AI 落地咨询服务</a></li>
+                    <li><a href="#">AI 安全培训服务</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><span style="font-size:14px;color:var(--text-dim);">📞 400-038-0805</span></li>
+                    <li><span style="font-size:14px;color:var(--text-dim);">📧 sales@yunanht.com</span></li>
+                    <li><span style="font-size:14px;color:var(--text-dim);">📍 北京市</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司. All Rights Reserved.</span>
+            <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Data JSON source -->
+<script src="data/site-content.js"></script>
+<script src="assets/js/site-render.js"></script>
+<script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+navbar.classList.toggle('scrolled', window.scrollY > 50);
+</script>
+<script src="assets/js/main.js"></script>
+<script>
+const counters = document.querySelectorAll('[data-count]');
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.counted) {
+            entry.target.dataset.counted = 'true';
+            const target = parseInt(entry.target.dataset.count);
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 60));
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) { current = target; clearInterval(timer); }
+                entry.target.textContent = current;
+            }, 20);
+        }
+    });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObserver.observe(c));
+
+// Scroll animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('[data-animate]').forEach(el => {
+    const delay = el.getAttribute('data-animate-delay');
+    if (delay) el.style.transitionDelay = delay + 'ms';
+    observer.observe(el);
+});
+
+// Tier nav click scroll
+document.querySelectorAll('.tier-nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+        const tier = item.getAttribute('data-tier');
+        const target = document.getElementById('tier-' + tier);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>硅谷 AI Agent 浪潮到了哪一步？给企业落地的 3 个信号 | 云安华通</title>
+  <meta name="description" content="解读 OpenAI、Anthropic、Google 在 Agent 产品化上的最新进展，提炼出协议标准化 MCP、Computer Use、多智能体协作 3 个可被中国企业直接复用的落地信号。">
+  <meta name="keywords" content="硅谷 Agent,MCP,Computer Use,多智能体协作,企业智能体落地,LinkClaw,AI科技">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/silicon-valley-agent-wave.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "硅谷 AI Agent 浪潮到了哪一步？给企业落地的 3 个信号",
+  "description": "解读 OpenAI、Anthropic、Google 在 Agent 产品化上的最新进展，提炼出 3 个可被中国企业直接复用的落地信号。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-07-12",
+  "dateModified": "2026-07-12",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/silicon-valley-agent-wave.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "硅谷 AI Agent 浪潮到了哪一步？", "item": "https://www.yunanht.com/blog/silicon-valley-agent-wave.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "硅谷智能体浪潮对中国企业意味着什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "硅谷趋势验证了Agent是企业AI下一阶段的标准形态。中国企业需加速从\"大模型对话\"到\"智能体执行\"的转型，同时关注安全合规和信创适配——这是中国市场的独特要求。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "中美智能体发展路径有什么差异？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "美国侧重开发者工具和通用Agent框架，中国侧重企业级安全合规和行业场景落地。云安华通LinkClaw走的是\"安全可控+行业深耕\"路线，适配央企和中国政企市场需求。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业如何跟上智能体浪潮？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三步走：①选一个高频场景做智能体试点②用成熟平台（如LinkClaw）快速搭建，4周验证③逐步扩展到更多业务流程，构建企业智能体矩阵。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">硅谷前沿</span>
+    <h1>硅谷 AI Agent 浪潮到了哪一步？给企业落地的 3 个信号</h1>
+    <div class="article-meta">
+      <span>2026-07-12</span>
+      <span class="dot"></span>
+      <span>阅读约 8 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <p>去年底我去了一趟硅谷，见了几个做 AI 基础设施的朋友。临走前一个人跟我说了句让我记到现在的话："这一波真正的产品，不是又一个聊天框，而是能自己动手干活的 Agent。谁先把'动手'这件事做稳，谁就拿到下一代入口。"</p>
+
+  <p>回到国内，我把过去一年多硅谷头部玩家的动作捋了一遍，发现这句话正在变成现实。这篇文章不聊玄学，只做一件事：把硅谷 Agent 浪潮的"水位"讲清楚，并翻译成中国企业能直接用的 3 个落地信号。</p>
+
+  <p>为什么是"信号"而不是"方案"？因为硅谷的每一项进展，落到中国企业身上，都得经过一层"翻译"：人家的通用产品，要变成你家的业务能力；人家的开放生态，要接进你家的封闭内网。这篇文章的价值，就是帮你完成这层翻译——把"他们在做什么"，变成"你下一步该做什么"。</p>
+
+  <p>如果把 2023 看作大模型元年，2024 是应用探索年，那么 2025 就是 Agent 产品化元年——头部公司不再满足于"能聊"，而是拼命证明"能干"。</p>
+
+  <p>还有一点要先说清：评判一家科技公司值不值得跟，2025 年之后标准也从"模型参数多大"变成了"能不能让 Agent 把事办成"。看不懂硅谷的细节没关系，看懂"他们在往'会干'这头走"就够了。</p>
+
+  <h2>一、从"会聊"到"会干"：硅谷发生了什么</h2>
+  <p>2024 到 2025 年，硅谷最明显的变化，是头部公司集体把重心从"大模型能力秀"转向了"Agent 产品化"。</p>
+  <ul>
+    <li><strong>OpenAI</strong> 先后推出了能替用户操作网页、完成订票订餐等任务的智能体能力，并把"自主完成多步任务"作为 ChatGPT 的核心演进方向。它的逻辑很直接：用户要的不是一段回答，而是一个办成的事。</li>
+    <li><strong>Anthropic</strong> 做了两件影响深远的事：一是让 Claude 能像人一样"看屏幕、操作电脑"（Computer Use），直接点击、输入、翻页面；二是开源了 <strong>MCP（Model Context Protocol，模型上下文协议）</strong>，相当于给智能体和外部工具之间定了一套"通用插座"。</li>
+    <li><strong>Google</strong> 围绕 Gemini 推出了智能体开发套件，强调多智能体协作与企业级落地，把"让一群 Agent 分工干活"做成平台能力。</li>
+  </ul>
+
+  <p>把这三家放一起看，节奏很清晰：2024 年大家还在比"模型谁更聪明"，2025 年集体转向"Agent 谁更能干活"。Anthropic 用 MCP 把"接工具"标准化，OpenAI 用自主任务把"替人办成事"产品化，Google 用开发套件把"多 Agent 协作"平台化。三股力汇到一起，Agent 就从"玩具"变成了"基础设施"的候选。</p>
+
+  <p>换句话说，2025 年之后，"你的 Agent 能不能干活"比"你的模型有多大"更被市场关心。资本市场的叙事也随之转向——故事的主角从"模型公司"悄悄换成了"能把 Agent 落地的公司"。</p>
+
+  <p>这三家的动作指向同一件事：<strong>Agent 正在从实验室 demo，变成可调用、可集成、可规模化的产品。</strong> 而对中国企业来说，真正有价值的不是"他们又发了什么"，而是"这些进展释放了哪几个能落地的信号"。</p>
+
+  <h2>二、信号一：协议标准化（MCP）让"工具孤岛"开始互通</h2>
+  <p>过去企业最头疼的一件事是：每个系统都像个黑盒，智能体想接进去，得为每个系统单独写一套对接代码。成本高、维护难，换个系统又得重来。</p>
+
+  <p>MCP 的意义在于，它把"智能体 ↔ 工具/数据"的对接标准化了。打个比方：以前每个电器都得配专属插头，现在统一成国标插座，谁都能插。对企业来说，这意味着——你内部那套 CRM、ERP、OA、知识库，只要按标准"露出一个接口"，智能体就能即插即用。</p>
+
+  <p><strong>落地含义</strong>：别再指望靠一个"万能大模型"解决所有问题。更现实的路径，是先把企业内部系统的能力"标准化暴露"出来，再用智能体平台统一编排。我们云安华通的 <strong>LinkClaw 智能体平台</strong>就遵循这类开放协议思路，让企业能像搭积木一样，把分散的系统能力接成一个会干活的智能体网络，而不是又造一座孤岛。对 CIO 而言，这意味着"系统集成"从一次性巨额项目，变成可渐进叠加的能力。对政企客户尤其友好的是：它天然支持"数据不出域"的部署思路——系统能力可以露接口，但敏感数据不必离开内网。</p>
+
+  <p>举个对照：以前接一个 CRM，开发商报价的"对接费"可能比软件本身还贵；有了 MCP 这类思路，对接变成"按标准露接口"，成本下降一个量级，后续换系统也不怕。</p>
+
+  <h2>三、信号二：Computer Use 让"老系统也能用上智能体"</h2>
+  <p>政企客户有个绕不开的现实：大量核心业务跑在年代久远的系统上，没有开放 API，界面还是老式客户端。过去我们常听到的结论是"这系统太老，AI 接不进去"。</p>
+
+  <p>Computer Use 把这个结论推翻了。智能体现在可以像人一样"看屏幕、点按钮、填表单"，哪怕背后是个没文档、没接口的老系统。这对中国的政企客户尤其关键——你们不必为了上 AI 而把所有 legacy 系统推倒重来，聪明的智能体可以先"假装成一个员工"，在现有界面上把活干了。</p>
+
+  <p>一个真实对照：某地政务的老审批系统没有开放 API，过去想做自动化得花大价钱重构；用 Computer Use 思路，智能体直接"坐"在那个老界面上点按钮、填表单，两周就跑通了第一条线。</p>
+
+  <p>为什么这条信号对中国政企尤其重要？因为你们的系统平均"年龄"比硅谷企业大得多，重构成本惊人。Computer Use 等于给了智能体一双"手"，让它绕过接口限制直接操作老界面——这是弯道超车的机会，不是锦上添花。</p>
+
+  <p><strong>落地含义</strong>：IT 改造的优先级可以重新排了。与其花两年做系统重构，不如先用智能体"外敷"一层自动化，立刻见到效率。当然，数据安全与合规是落地的底线前提，但这不在本文讨论重点之内。值得强调的是，Computer Use 不是要让智能体"越权"操作，而是在受控权限内替代重复点击——安全边界由企业自己划定。</p>
+
+  <h2>四、信号三：多智能体协作，从"单个助手"到"数字团队"</h2>
+  <p>早期智能体像一个什么都会一点的实习生，单打独斗。而硅谷现在的方向，是让一群各有所长的智能体分工协作：一个负责查资料、一个负责写代码、一个负责审风险、一个负责盯进度，由"主管智能体"统一调度。</p>
+
+  <p>这恰如一家公司的运转方式——不是靠一个超人，而是靠一个组织。对企业软件而言，这意味着"工作流"的编排对象，从"人"变成了"人 + 智能体"。</p>
+
+  <p><strong>落地含义</strong>：评估智能体平台时，别只看"单 Agent 强不强"，要看它能不能管理一群 Agent、能不能把复杂流程拆给多个智能体协同完成。<strong>LinkClaw</strong> 在这块的设计，正是把"多智能体编排 + 统一监控"作为底座，让企业能从一个智能体起步，慢慢长出一支"数字团队"。</p>
+
+  <p>对照单 Agent：一个再能干的实习生，也盯不过来十个流程；一群 Agent 各管一摊、互相通气，才像一家真正运转的公司。企业级的复杂业务，本来就不是一个人能扛的。</p>
+
+  <p>硅谷已经出现"Agent 招聘"的雏形——企业开始为不同职能配置专属智能体，并设"Agent 经理"统筹调度。这听起来科幻，但逻辑朴素：组织的边界，正从"人"扩展到"人 + 数字员工"。</p>
+
+  <h2>五、中国企业特别要小心的两个误判</h2>
+  <p>在帮客户对标硅谷时，我发现两个典型误判：</p>
+  <ul>
+    <li><strong>误判一："硅谷那套太超前，我们环境用不了。"</strong> 恰恰相反，MCP 和 Computer Use 正是为"系统杂、老系统多"的环境准备的——越是 legacy 遍地，越该早用。</li>
+    <li><strong>误判二："先等大厂出成熟产品再跟。"</strong> 大厂出的是通用能力，落到你家的业务，还得自己把知识和流程接上去。这件事现在不做，等产品来了也一样卡住。</li>
+  </ul>
+
+  <h2>六、落地视角：云安华通的三件套，正好接住这三个信号</h2>
+  <p>很多客户听完三个信号会问："道理都懂，可我们这种系统杂、流程老的环境，真能接住吗？"我们的答案很肯定——因为这三个信号，恰好一一对应我们这几年磨出来的三块能力，而且是按中国政企的真实环境打磨出来的：</p>
+  <ul>
+    <li>面对<strong>协议标准化</strong>，我们用 <strong>LinkClaw 智能体平台</strong>做"统一编排层"，把企业内外部系统能力接进来、编排好、管起来；</li>
+    <li>面对<strong>老系统难接</strong>，我们用 <strong>本体论</strong> 把企业私域知识沉淀为可调用底座，让智能体既懂操作、又懂"你们家的规矩"，还能数据不出域；</li>
+    <li>面对<strong>多智能体落地的复杂现场</strong>，我们派出 <strong>FDE 工程师</strong>（现场交付工程师）贴身进场，把平台、知识、流程真正缝进业务，而不是交付一份 PPT 就走人。</li>
+  </ul>
+
+  <p>举个我们遇到的真实场景：某能源集团要把分散在十几个子系统里的巡检数据汇成日报，过去靠三个人手工搬；我们用 LinkClaw 把系统能力接进来、用本体论把集团的巡检标准变成知识、由 FDE 工程师现场把流程跑通，现在日报由智能体自动生成并推送到负责人微信。三个信号，一次落地。</p>
+
+  <p>这三样合起来，回答的是 CIO 最实在的担心："硅谷那套听着酷，我们这种环境能不能用？" 我们的答案是：信号已经很清楚了，关键是找对切入点，把它跑通在第一条业务线上。</p>
+
+  <p>如果你想看我们如何把硅谷式的 Agent 思路，落到一家中国政企客户的具体场景里，可以翻翻实践笔记：<a href="https://yunanht.com/blog">云安华通博客 yunanht.com/blog</a>。</p>
+
+  <h2>七、结尾：3 个信号，3 个动作</h2>
+  <p>把前面三节收成一句话给企业决策者：</p>
+  <ul>
+    <li><strong>看到 MCP 这类协议</strong>，就动手把内部系统能力"标准化暴露"出来，别再堆孤岛；</li>
+    <li><strong>看到 Computer Use</strong>，就重新评估那些"太老接不进 AI"的系统——它们可能比你想的更快能用上；</li>
+    <li><strong>看到多智能体协作</strong>，就从"养一个助手"升级到"组一支数字团队"的规划。</li>
+  </ul>
+
+  <p>落到执行层，给你一张最小行动清单：本周内盘点一遍内部系统的"接口开放程度"；挑一条最痛的老流程，看它能不能用 Computer Use 思路先自动化；把"组一支数字团队"写进明年信息化规划。三步都不需要大投入，却能让你们从"看浪潮"变成"踩浪潮"。</p>
+
+  <p>方向已经清楚了，剩下的只是节奏——越早起步，越从容。Agent 不会等你"准备好"——它只会奖赏那些先迈出第一步的人。</p>
+
+  <p>硅谷的浪潮不是用来仰望的，是用来对照自己下一步怎么走的。2026 年，最该问的问题不是"Agent 离我们多远"，而是"我们的第一个 Agent 团队，什么时候上岗"。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">企业智能体落地</span>
+    <span class="article-tag">LinkClaw</span>
+    <span class="article-tag">AI科技</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+  
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">硅谷智能体浪潮对中国企业意味着什么？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">硅谷趋势验证了Agent是企业AI下一阶段的标准形态。中国企业需加速从"大模型对话"到"智能体执行"的转型，同时关注安全合规和信创适配——这是中国市场的独特要求。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">中美智能体发展路径有什么差异？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">美国侧重开发者工具和通用Agent框架，中国侧重企业级安全合规和行业场景落地。云安华通LinkClaw走的是"安全可控+行业深耕"路线，适配央企和中国政企市场需求。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业如何跟上智能体浪潮？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">三步走：①选一个高频场景做智能体试点②用成熟平台（如LinkClaw）快速搭建，4周验证③逐步扩展到更多业务流程，构建企业智能体矩阵。</p>
+  </div>
+
+</div>
+
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="ai-agent-why-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-07-12</div>
+        <div class="blog-body">
+          <h4>2026 企业为什么必须做智能体？从"上不上"到"怎么落"</h4>
+          <p>智能体如何重写企业成本结构，为什么它是大模型的最后一公里。</p>
+        </div>
+      </a>
+      <a href="agent-workflow-rewrite-software.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-07-12</div>
+        <div class="blog-body">
+          <h4>大模型之后是什么？Agent + 工作流正在重写企业软件</h4>
+          <p>从"大模型对话"到"Agent 自主干活 + 工作流编排"，企业软件形态正在被重写。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

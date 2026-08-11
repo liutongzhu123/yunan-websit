@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkClaw 智能体操作系统 — 企业级AI Agent平台 | 云安华通</title>
+    <meta name="description" content="LinkClaw是云安华通自研的企业级AI原生智能体操作系统，为大型政企提供智能体开发平台、跨系统调度网关、全链路安全审计、行业知识记忆与50+预装技能，助力企业AI安全落地与流程智能化重构。">
+    <meta name="keywords" content="LinkClaw,智能体操作系统,AI Agent平台,企业智能体,安全可控AI,跨系统调度,智能体开发,央企AI,私有化部署AI,智能流程自动化">
+    <meta name="applicable-device" content="pc,mobile">
+    <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+    <link rel="canonical" href="https://www.yunanht.com/products/linkclaw.html">
+
+    <!-- JSON-LD: BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+            {"@type": "ListItem", "position": 2, "name": "LinkClaw产品", "item": "https://www.yunanht.com/products/linkclaw.html"}
+        ]
+    }
+    </script>
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="LinkClaw 智能体开发平台 — 企业级AI Agent操作系统">
+    <meta property="og:description" content="安全可控的企业级AI智能体操作系统，让企业智能体真正落地。">
+    <meta property="og:type" content="website">
+    
+    <!-- JSON-LD: Product (SoftwareApplication) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "LinkClaw 智能体开发平台",
+        "description": "LinkClaw 是北京云安华通科技有限公司自主研发的企业级 AI 智能体操作系统，基于开源架构，面向大型政企提供安全可控的智能体开发、部署和管理平台，支持信创适配、私有化部署与等保三级合规。",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "跨平台（支持信创环境：鲲鹏/海光/飞腾 + 麒麟/统信UOS）",
+        "url": "https://www.yunanht.com/products/linkclaw.html",
+        "downloadUrl": "https://www.yunanht.com/contact.html",
+        "brand": {
+            "@type": "Brand",
+            "name": "LinkClaw"
+        },
+        "manufacturer": {
+            "@type": "Organization",
+            "name": "北京云安华通科技有限公司",
+            "alternateName": "云安华通",
+            "url": "https://www.yunanht.com",
+            "foundingDate": "2020"
+        },
+        "featureList": [
+            "智能体开发与编排",
+            "跨系统调度网关",
+            "全链路安全审计",
+            "行业知识记忆（本体论）",
+            "50+预装技能",
+            "信创原生适配",
+            "私有化部署",
+            "等保三级合规",
+            "多模型对接（含国产大模型）"
+        ],
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "CNY",
+            "description": "支持定制化私有部署，具体方案请联系商务"
+        }
+    }
+    </script>
+    
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/product.css">
+
+    <!-- Baidu Analytics — 替换 0e2e4e09d3133b44a06f9ebc0e0f4b31 为百度统计 ID -->
+    <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html" class="nav-link">首页</a>
+                <a href="#" class="nav-link active">产品</a>
+                <a href="../services.html" class="nav-link">服务</a>
+                <a href="../cases.html" class="nav-link">案例</a>
+                <a href="../blog/" class="nav-link">洞察</a>
+                <a href="../about.html" class="nav-link">关于我们</a>
+                <a href="../contact.html" class="nav-link">联系我们</a>
+            </div>
+            <div class="nav-actions">
+                <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- HERO 产品英雄区                              -->
+    <!-- ============================================ -->
+    <section class="product-hero">
+        <canvas id="productHeroCanvas" class="product-hero-canvas"></canvas>
+        <div class="product-hero-overlay"></div>
+        <div class="container">
+            <div class="product-hero-content">
+                <div class="product-hero-badge" data-animate="fade-up">
+                    <span class="badge-dot"></span>
+                    <span data-bind="products.linkclaw.hero.badge">LinkClaw 智能体开发平台</span>
+                </div>
+                <h1 class="product-hero-title" data-animate="fade-up" data-delay="100">
+                    让企业智能体<br><span class="gradient-text">安全落地、真正运行</span>
+                </h1>
+                <p class="product-hero-subtitle" data-animate="fade-up" data-delay="200">
+                    LinkClaw 是企业级安全可控 AI 智能体操作系统，<br>
+                    提供从开发、调度、安全到运行的完整底座，<br>
+                    让智能体从「你问我答」跨越到「你说我做」。
+                </p>
+                <!-- Answer Capsule: AI引擎直接引用段落 -->
+                <p style="max-width:800px;margin:16px auto 0;font-size:15px;color:var(--text-dim);line-height:1.8;border-left:3px solid var(--color-primary);padding-left:16px;" data-animate="fade-up" data-delay="250">LinkClaw 是北京云安华通科技有限公司自主研发的企业级 AI 智能体操作系统，基于开源架构面向大型政企提供安全可控的智能体开发、部署和管理平台，核心差异化在于本体论知识记忆与信创原生适配。</p>
+                <p style="max-width:760px;margin:0 auto 24px;font-size:14px;color:var(--text-muted);line-height:1.8;">
+                    LinkClaw 是北京云安华通科技有限公司自主研发的企业级 AI 智能体操作系统，基于开源架构，面向大型政企提供安全可控的智能体开发、部署和管理平台。支持信创适配、私有化部署与等保三级合规，已在多家央企、国企完成落地验证。
+                </p>
+                <div class="product-hero-actions" data-animate="fade-up" data-delay="300">
+                    <a href="#architecture" class="btn btn-primary btn-lg">了解核心架构</a>
+                    <a href="#features" class="btn btn-ghost btn-lg">查看产品功能</a>
+                </div>
+                <div class="product-hero-stats" data-animate="fade-up" data-delay="400">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="50">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">预装技能</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="7">0</span>
+                        <span class="stat-label">层架构体系</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="360">0</span><span class="stat-suffix">°</span>
+                        <span class="stat-label">全方位安全保障</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="product-hero-scroll">
+            <span>向下滚动探索</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 产品概述                                    -->
+    <!-- ============================================ -->
+    <section class="section product-overview" id="overview">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">产品概述</span>
+                <h2 class="section-title">企业智能体的<span class="gradient-text">统一运行底座</span></h2>
+                <p class="section-desc" data-bind="products.linkclaw.overview"></p>
+            </div>
+            <div class="overview-grid">
+                <div class="overview-card" data-animate="fade-up" data-delay="0">
+                    <div class="overview-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <rect x="4" y="4" width="40" height="40" rx="8" stroke="url(#og1)" stroke-width="2"/>
+                            <path d="M16 24h16M24 16v16" stroke="url(#og1)" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="24" cy="24" r="3" fill="url(#og1)"/>
+                            <defs><linearGradient id="og1" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#00D4FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <h3>AI 原生架构</h3>
+                    <p>从底层重构智能体运行环境，原生支持多模型、多智能体协同，无需改造现有业务系统。</p>
+                </div>
+                <div class="overview-card" data-animate="fade-up" data-delay="100">
+                    <div class="overview-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M24 4L4 14v20l20 10 20-10V14L24 4z" stroke="url(#og2)" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M24 24l20-10M24 24v20M24 24L4 14" stroke="url(#og2)" stroke-width="1" opacity="0.5"/>
+                            <circle cx="24" cy="24" r="4" fill="url(#og2)"/>
+                            <defs><linearGradient id="og2" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#00D4FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <h3>安全可控</h3>
+                    <p>政企级安全沙箱隔离、全链路操作留痕、细粒度权限管控，严守数据安全与合规底线。</p>
+                </div>
+                <div class="overview-card" data-animate="fade-up" data-delay="200">
+                    <div class="overview-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <rect x="8" y="8" width="14" height="14" rx="3" stroke="url(#og3)" stroke-width="2"/>
+                            <rect x="26" y="8" width="14" height="14" rx="3" stroke="url(#og3)" stroke-width="2"/>
+                            <rect x="8" y="26" width="14" height="14" rx="3" stroke="url(#og3)" stroke-width="2"/>
+                            <rect x="26" y="26" width="14" height="14" rx="3" stroke="url(#og3)" stroke-width="2"/>
+                            <path d="M22 15h4M15 22v4M33 22v4M22 33h4" stroke="url(#og3)" stroke-width="2" stroke-linecap="round"/>
+                            <defs><linearGradient id="og3" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#00D4FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <h3>开箱即用</h3>
+                    <p>内置 50+ 通用技能与行业专属技能，化身 7×24 小时在线数字员工，即时赋能业务。</p>
+                </div>
+                <div class="overview-card" data-animate="fade-up" data-delay="300">
+                    <div class="overview-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="18" stroke="url(#og4)" stroke-width="2"/>
+                            <path d="M24 12v12l8 4" stroke="url(#og4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs><linearGradient id="og4" x1="6" y1="6" x2="42" y2="42"><stop stop-color="#00D4FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <h3>持续进化</h3>
+                    <p>行业知识长期记忆、技能共享复用、多级审核机制，让智能体随着使用不断进化。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 七层架构图                                -->
+    <!-- ============================================ -->
+    <section class="section architecture-section" id="architecture">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">核心架构</span>
+                <h2 class="section-title">七层架构，<span class="gradient-text">全链路安全可控</span></h2>
+                <p class="section-desc">从用户交互到业务系统，每一层都经过精心设计与安全加固</p>
+            </div>
+            <div class="architecture-diagram" data-animate="fade-up" data-delay="200">
+                <!-- Layer 7 -->
+                <div class="arch-layer arch-layer-7">
+                    <div class="arch-layer-number">L7</div>
+                    <div class="arch-layer-content">
+                        <h4>业务系统层</h4>
+                        <p>OA 办公 · ERP · CRM · HRM · 采购平台</p>
+                        <div class="arch-layer-icons">
+                            <span class="arch-icon">📋</span>
+                            <span class="arch-icon">📊</span>
+                            <span class="arch-icon">🤝</span>
+                            <span class="arch-icon">👥</span>
+                            <span class="arch-icon">🛒</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <!-- Layer 6 -->
+                <div class="arch-layer arch-layer-6">
+                    <div class="arch-layer-number">L6</div>
+                    <div class="arch-layer-content">
+                        <h4>业务系统链接层</h4>
+                        <p>API对接 · 数据库直连 · GUI自动化 · RPA/浏览器自动化</p>
+                        <div class="arch-layer-icons">
+                            <span class="arch-badge">跨系统调度</span>
+                            <span class="arch-badge">数据孤岛打通</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <!-- Layer 5 -->
+                <div class="arch-layer arch-layer-5">
+                    <div class="arch-layer-number">L5</div>
+                    <div class="arch-layer-content">
+                        <h4>能力支撑中枢层</h4>
+                        <p>LinkClaw智能中枢 · 智能体构建平台 · 行业技能库 · 知识库平台 · 模型服务平台</p>
+                        <div class="arch-layer-icons">
+                            <span class="arch-badge highlight">六大核心能力</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <!-- Layer 4 -->
+                <div class="arch-layer arch-layer-4">
+                    <div class="arch-layer-number">L4</div>
+                    <div class="arch-layer-content">
+                        <h4>智能运行环境层</h4>
+                        <p>多模态大模型 · Agent Runner引擎 · Agentic Loop · 记忆管理 · 定时任务</p>
+                        <div class="arch-layer-icons">
+                            <span class="arch-badge">AI能力执行核心</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <!-- Layer 3 -->
+                <div class="arch-layer arch-layer-3">
+                    <div class="arch-layer-number">L3</div>
+                    <div class="arch-layer-content">
+                        <h4>AI 中间件层</h4>
+                        <p>消息路由 · 协议转换 · 租户识别 · 身份验证 · 权限控制 · 安全管控</p>
+                        <div class="arch-layer-icons">
+                            <span class="arch-badge warning">安全控制核心</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <!-- Layer 2 -->
+                <div class="arch-layer arch-layer-2">
+                    <div class="arch-layer-number">L2</div>
+                    <div class="arch-layer-content">
+                        <h4>接入层</h4>
+                        <p>Web控制台 · 企业微信 · 钉钉 · 飞书 · 多端统一入口</p>
+                        <div class="arch-layer-icons">
+                            <span class="arch-badge">多渠道统一入口</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <!-- Layer 1 -->
+                <div class="arch-layer arch-layer-1">
+                    <div class="arch-layer-number">L1</div>
+                    <div class="arch-layer-content">
+                        <h4>用户角色层</h4>
+                        <p>单位领导 · 部门负责人 · 业务用户 · 运营管理人员</p>
+                        <div class="arch-layer-icons">
+                            <span class="arch-badge">数字员工交互入口</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="architecture-note" data-animate="fade-up">
+                <div class="note-icon">🛡️</div>
+                <p><strong>全链路安全能力组</strong>贯穿所有层级：安全沙箱 · Agent身份鉴权 · 技能安全防护 · 运行时防护 · 全链路审计</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 核心功能                                    -->
+    <!-- ============================================ -->
+    <section class="section features-section" id="features">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">核心功能</span>
+                <h2 class="section-title">四位一体<span class="gradient-text">一体化平台</span></h2>
+                <p class="section-desc">门户 + 管理 + 开发 + 技能，打造完整的智能体生态</p>
+            </div>
+            <div class="features-tabs" data-animate="fade-up" data-delay="100">
+                <button class="feature-tab active" data-tab="portal">用户门户</button>
+                <button class="feature-tab" data-tab="manage">管控后台</button>
+                <button class="feature-tab" data-tab="tenant">租户控制台</button>
+                <button class="feature-tab" data-tab="skills">技能中心</button>
+            </div>
+            <div class="feature-panels">
+                <!-- 用户门户 -->
+                <div class="feature-panel active" id="panel-portal">
+                    <div class="feature-panel-grid">
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">💬</div>
+                            <h4>智能对话</h4>
+                            <p>以对话为核心入口，支持会话交互、工作区协同、命令事件触发，操作简单直观</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">🔧</div>
+                            <h4>工具管理</h4>
+                            <p>分组展示可用工具，支持工具启停控制，按场景最小化开放智能体能力</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">📅</div>
+                            <h4>定时任务</h4>
+                            <p>可视化任务管理，支持运行历史查看，让智能体按 schedule 自动执行工作</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">📁</div>
+                            <h4>工作文件</h4>
+                            <p>统一工作区管理生成内容，支持目录浏览、文件检索、上传预览下载</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">🧠</div>
+                            <h4>知识中心</h4>
+                            <p>多类型知识库管理、切片精细化处理、检索效果命中测试，全面知识管理解决方案</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">🤖</div>
+                            <h4>技能中心</h4>
+                            <p>技能广场浏览、技能添加启停、技能申请审批，让智能体能力可扩展</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 管控后台 -->
+                <div class="feature-panel" id="panel-manage">
+                    <div class="feature-panel-grid">
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">👥</div>
+                            <h4>多租户管理</h4>
+                            <p>租户台账、配额管控、启用禁用、密码重置，实现平台级统筹治理</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">📋</div>
+                            <h4>数字分身模板</h4>
+                            <p>平台级标准模板统一供给、启停治理、默认模板控制，快速复制部署</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">🛡️</div>
+                            <h4>安全审计</h4>
+                            <p>使用日志监测、审查日志审计、全链路操作留痕，满足合规要求</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">⚙️</div>
+                            <h4>运维管理</h4>
+                            <p>实例管理、沙箱监管、备份管理、镜像管理、告警规则，全方位运维保障</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">🔐</div>
+                            <h4>权限治理</h4>
+                            <p>组织架构、用户、角色、菜单全维度权限治理，细粒度管控</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">📊</div>
+                            <h4>运营看板</h4>
+                            <p>数字员工开通情况、智能体使用分析、Token管理，数据驱动运营</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 租户控制台 -->
+                <div class="feature-panel" id="panel-tenant">
+                    <div class="feature-panel-grid">
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">🏢</div>
+                            <h4>组织记忆</h4>
+                            <p>集中沉淀组织级行为准则、沟通风格、合规要求，AI快速生成规范初稿</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">📝</div>
+                            <h4>租户模板</h4>
+                            <p>创建发布数字分身模板、用户分身配额分配、组织记忆联动</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">🔍</div>
+                            <h4>技能审核</h4>
+                            <p>使用技能审核、技能创建审核、技能共享审核，多级审核确保安全合规</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">👤</div>
+                            <h4>用户管理</h4>
+                            <p>租户内用户台账、授权范围维护、账号安全控制，精细化权限分配</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">🏗️</div>
+                            <h4>部门管理</h4>
+                            <p>部门树维护、独立/关联模式切换，适配不同组织建设现状</p>
+                        </div>
+                        <div class="feature-panel-card">
+                            <div class="fpc-icon">🔑</div>
+                            <h4>角色权限</h4>
+                            <p>角色创建、数据权限配置、知识权限控制、菜单授权，完整权限体系</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 技能中心 -->
+                <div class="feature-panel" id="panel-skills">
+                    <div class="skills-showcase">
+                        <div class="skills-showcase-header">
+                            <h3>内置 50+ 专属技能，开箱即用</h3>
+                            <p>涵盖协同办公、办公效率、数据洞察、创意创作、研究学习、知识管理、安全防护等</p>
+                        </div>
+                        <div class="skills-grid">
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">📄</span>
+                                <span class="skill-tag-name">docx 文档读写</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">📊</span>
+                                <span class="skill-tag-name">xlsx 表格处理</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">📑</span>
+                                <span class="skill-tag-name">pdf 文档处理</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">📽️</span>
+                                <span class="skill-tag-name">pptx 演示文稿</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">📈</span>
+                                <span class="skill-tag-name">图表可视化</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">🔍</span>
+                                <span class="skill-tag-name">百度搜索</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">🌐</span>
+                                <span class="skill-tag-name">翻译</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">✍️</span>
+                                <span class="skill-tag-name">文案润色</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">🎨</span>
+                                <span class="skill-tag-name">文生图/视频</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">📝</span>
+                                <span class="skill-tag-name">合同审核</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">📧</span>
+                                <span class="skill-tag-name">邮件管理</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">📋</span>
+                                <span class="skill-tag-name">待办/审批</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">✈️</span>
+                                <span class="skill-tag-name">列车查询</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">🌤️</span>
+                                <span class="skill-tag-name">天气查询</span>
+                            </div>
+                            <div class="skill-tag-card">
+                                <span class="skill-tag-icon">🏛️</span>
+                                <span class="skill-tag-name">政务办理</span>
+                            </div>
+                        </div>
+                        <div class="skills-note">
+                            <p>...以及更多行业专属技能。所有技能经过安全审查，支持按需启用，支持自定义扩展。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 安全架构                                    -->
+    <!-- ============================================ -->
+    <section class="section security-section" id="security">
+        <div class="security-bg-grid"></div>
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">安全架构</span>
+                <h2 class="section-title">全方位安全，<span class="gradient-text">严守底线</span></h2>
+                <p class="section-desc">相比通用AI平台，LinkClaw 在安全机制上进行了全面增强</p>
+            </div>
+            <div class="security-comparison" data-animate="fade-up" data-delay="100">
+                <div class="security-table-wrap">
+                    <table class="security-table">
+                        <thead>
+                            <tr>
+                                <th>对比维度</th>
+                                <th>通用 AI</th>
+                                <th>LinkClaw</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>安全机制</td>
+                                <td>通用开放环境</td>
+                                <td class="highlight-cell">政企级安全沙箱隔离</td>
+                            </tr>
+                            <tr>
+                                <td>合规审计</td>
+                                <td>无强制审计</td>
+                                <td class="highlight-cell">全链路操作留痕、全程可溯</td>
+                            </tr>
+                            <tr>
+                                <td>权限控制</td>
+                                <td>无分级管控</td>
+                                <td class="highlight-cell">政企体系细粒度分级权限</td>
+                            </tr>
+                            <tr>
+                                <td>数据安全</td>
+                                <td>数据出境风险</td>
+                                <td class="highlight-cell">私有化部署，数据不出域</td>
+                            </tr>
+                            <tr>
+                                <td>个人空间</td>
+                                <td>通用型个人空间</td>
+                                <td class="highlight-cell">组织级专属空间，隐私与涉密分离</td>
+                            </tr>
+                            <tr>
+                                <td>服务稳定</td>
+                                <td>需人工干预异常</td>
+                                <td class="highlight-cell">服务异常自愈，减少人工干预</td>
+                            </tr>
+                            <tr>
+                                <td>信创适配</td>
+                                <td>无原生适配</td>
+                                <td class="highlight-cell">全栈信创环境兼容</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="security-features">
+                <div class="security-feature-card" data-animate="fade-up" data-delay="0">
+                    <div class="sf-icon">🔒</div>
+                    <h4>安全沙箱隔离</h4>
+                    <p>独立的隔离运行环境，所有指令执行、工具调用均在沙箱内封闭完成，与宿主机严格隔离</p>
+                </div>
+                <div class="security-feature-card" data-animate="fade-up" data-delay="100">
+                    <div class="sf-icon">📋</div>
+                    <h4>全链路审计</h4>
+                    <p>覆盖Skills全生命周期，权限审核、数据安全审核、功能测试审核及上线审批，满足合规要求</p>
+                </div>
+                <div class="security-feature-card" data-animate="fade-up" data-delay="200">
+                    <div class="sf-icon">👁️</div>
+                    <h4>细粒度权限</h4>
+                    <p>基于最小权限原则，技能可用范围配置、敏感信息脱敏、高危操作人工审批</p>
+                </div>
+                <div class="security-feature-card" data-animate="fade-up" data-delay="300">
+                    <div class="sf-icon">🏠</div>
+                    <h4>私有化部署</h4>
+                    <p>数据处理全过程在客户自有环境中完成，外网与内网隔离部署，核心数据保留在本地</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 产品价值                                    -->
+    <!-- ============================================ -->
+    <section class="section value-section" id="value">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">产品价值</span>
+                <h2 class="section-title">为什么选择<span class="gradient-text">LinkClaw</span></h2>
+            </div>
+            <div class="value-timeline">
+                <div class="value-timeline-line"></div>
+                <div class="value-item" data-animate="fade-up" data-delay="0">
+                    <div class="value-item-marker">01</div>
+                    <div class="value-item-content">
+                        <h3>系统调度网关，实现跨系统业务协同</h3>
+                        <p>在现有多源异构之上构建统一智能体层，以"业务协同"为核心，解决跨厂商、跨架构、跨协议、跨部门的异构系统打通难题，实现跨系统业务协同与指令统一调度，打通数据孤岛。</p>
+                    </div>
+                </div>
+                <div class="value-item" data-animate="fade-up" data-delay="100">
+                    <div class="value-item-marker">02</div>
+                    <div class="value-item-content">
+                        <h3>全方位安全保障，严守安全底线</h3>
+                        <p>围绕安全隔离、合规审计、权限管控、数据安全、信创适配等维度进行全面增强，采用物理隔离、本地部署、沙箱机制、权限分级控制等多重安全体系。</p>
+                    </div>
+                </div>
+                <div class="value-item" data-animate="fade-up" data-delay="200">
+                    <div class="value-item-marker">03</div>
+                    <div class="value-item-content">
+                        <h3>行业知识长期记忆，具备领域认知能力</h3>
+                        <p>为不同单位建立专属知识库与规则引擎，构建组织级长期记忆区，使智能体具备领域认知能力，实现精准、合规、高效的服务。</p>
+                    </div>
+                </div>
+                <div class="value-item" data-animate="fade-up" data-delay="300">
+                    <div class="value-item-marker">04</div>
+                    <div class="value-item-content">
+                        <h3>Skill预装开箱即用，多级审核机制</h3>
+                        <p>预置50+行业专用技能和通用技能，所有技能支持预设、审核、审计，确保安全可用、合规可控。个人经验可转化为组织级知识资产。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CTA 行动号召                                -->
+    <!-- ============================================ -->
+    <section class="section cta-section">
+        <div class="cta-bg-animation"></div>
+        <div class="container">
+            <div class="cta-content" data-animate="fade-up">
+                <h2>准备好让企业智能体<span class="gradient-text">安全落地</span>了吗？</h2>
+                <p>联系我们，获取 LinkClaw 平台演示和定制化解决方案</p>
+                <div class="cta-actions">
+                    <a href="../contact.html" class="btn btn-primary btn-lg">预约产品演示</a>
+                    <a href="../services.html" class="btn btn-ghost btn-lg">了解开发服务</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 相关文章（内链增强） ========== -->
+    <section style="padding:60px 0;background:var(--bg-secondary);">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:40px;">
+                <span style="font-size:13px;font-weight:600;letter-spacing:2px;color:var(--color-primary);text-transform:uppercase;">继续阅读</span>
+                <h2 style="font-size:28px;font-weight:800;color:var(--text-primary);margin-top:12px;">相关<span style="color:var(--color-primary);">文章</span></h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1000px;margin:0 auto;">
+                <a href="../blog/ai-agent-why-2026.html" style="display:block;background:var(--bg-card);border-radius:12px;padding:24px;border:1px solid rgba(255,255,255,0.06);transition:border-color 0.3s;">
+                    <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">2026-07-12</div>
+                    <h4 style="font-size:17px;font-weight:700;color:var(--text-primary);margin-bottom:8px;line-height:1.4;">2026 企业为什么必须做智能体？从"上不上"到"怎么落"</h4>
+                    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;">智能体如何重写企业成本结构，为什么是大模型的最后一公里。</p>
+                </a>
+                <a href="../blog/agent-platform-selection-2026.html" style="display:block;background:var(--bg-card);border-radius:12px;padding:24px;border:1px solid rgba(255,255,255,0.06);transition:border-color 0.3s;">
+                    <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">2026-07-08</div>
+                    <h4 style="font-size:17px;font-weight:700;color:var(--text-primary);margin-bottom:8px;line-height:1.4;">企业智能体平台怎么选？2026 年 9 个关键维度横评</h4>
+                    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;">从自主可控、信创适配到私有化部署，系统对比主流平台。</p>
+                </a>
+                <a href="../blog/faq.html" style="display:block;background:var(--bg-card);border-radius:12px;padding:24px;border:1px solid rgba(255,255,255,0.06);transition:border-color 0.3s;">
+                    <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">2026-07-11</div>
+                    <h4 style="font-size:17px;font-weight:700;color:var(--text-primary);margin-bottom:8px;line-height:1.4;">企业智能体 9 个高频问题（FAQ）</h4>
+                    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;">信创适配、私有化部署、等保三级，一次说清。</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- Footer                                      -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="../assets/images/logo.png" alt="云安华通">
+                    <p class="footer-desc">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>产品</h4>
+                    <a href="#">LinkClaw 平台</a>
+                    <a href="../services.html">智能体开发服务</a>
+                    <a href="../services.html#consulting">落地咨询服务</a>
+                    <a href="../services.html#training">AI安全培训</a>
+                </div>
+                <div class="footer-links">
+                    <h4>公司</h4>
+                    <a href="../about.html">关于我们</a>
+                    <a href="../cases.html">案例展示</a>
+                    <a href="../blog/">行业洞察</a>
+                    <a href="../contact.html">联系我们</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系方式</h4>
+                    <p>📍 北京市海淀区银谷大厦809</p>
+                    <p>📞 400-038-0805</p>
+                    <p>📧 sales@yunanht.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</p>
+                <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">[待补充ICP备案号]</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/product.js"></script>
+    <!-- Data JSON source -->
+    <script src="../data/site-content.js"></script>
+    <script src="../assets/js/site-render.js"></script>
+</body>
+</html>

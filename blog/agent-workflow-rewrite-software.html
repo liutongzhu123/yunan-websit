@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大模型之后是什么？Agent + 工作流正在重写企业软件 | 云安华通</title>
+  <meta name="description" content="从“大模型对话”到“Agent 自主干活 + 工作流自动编排”，企业软件的底层逻辑正在被重写：界面在消失、流程在活过来、护城河从功能变成私域知识。">
+  <meta name="keywords" content="企业软件重写,智能体工作流,Agent编排,私域知识,本体论,LinkClaw,AI科技">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/agent-workflow-rewrite-software.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "大模型之后是什么？Agent + 工作流正在重写企业软件",
+  "description": "从“大模型对话”到“Agent 自主干活 + 工作流自动编排”，企业软件的底层逻辑正在被重写。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-07-12",
+  "dateModified": "2026-07-12",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/agent-workflow-rewrite-software.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "大模型之后是什么？", "item": "https://www.yunanht.com/blog/agent-workflow-rewrite-software.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Agent+工作流模式和传统企业软件有什么本质区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "传统软件是\"人操作软件完成任务\"，Agent+工作流是\"Agent自主调用系统完成任务\"。从被动工具变成主动执行者，从单点自动化变成全流程自动化，范式跃迁。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "工作流编排对智能体落地为什么重要？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "工作流编排让智能体从\"你问我答\"升级到\"你说我做\"——能把多个系统、多个步骤串联成完整的业务流程，实现跨系统调度、异常处理和人机协同。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业如何开始Agent+工作流实践？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "第一步选高频重复场景（如合同审查、采购合规）做试点；第二步用LinkClaw平台50+预装技能快速搭建原型；第三步4周内验证ROI后扩展到更多业务流程。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">技术趋势</span>
+    <h1>大模型之后是什么？Agent + 工作流正在重写企业软件</h1>
+    <div class="article-meta">
+      <span>2026-07-12</span>
+      <span class="dot"></span>
+      <span>阅读约 8 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <p>有一次，一家大型国企的信息化负责人问我："我们前几年刚上完 ERP、OA、CRM，花了几百万，现在是不是白干了？"</p>
+
+  <p>我告诉他：不是白干，是到了"该被重新组织"的时候了。</p>
+
+  <p>过去三十年，企业软件的底层逻辑一直没变：人，通过界面，操作软件，完成流程。你点一下"提交"，系统走一步；你填一张表，流程推一环。软件是"工具"，人是"操作员"。</p>
+
+  <p>而大模型之后的世界，逻辑正在翻转：<strong>人，通过一句话，指挥一群智能体，自动把流程跑完。</strong> 软件不再是你要去"操作"的界面，而是智能体背后那套会自己运转的"工厂"。这篇文章，我想把这场范式迁移讲清楚——它为什么发生，它会把企业软件改成什么样，以及你现在该做什么准备。</p>
+
+  <h2>一、界面正在"消失"：从 GUI 到意图</h2>
+  <p>最直观的变化，是"界面"在退场。</p>
+
+  <p>在传统企业软件里，80% 的培训成本，都是在教人"界面上这个按钮在哪、那个字段怎么填"。而当一个智能体接管了操作，这些按钮和字段就藏到了幕后——用户只说一句"把上个月的销售异常整理成报告发给我"，剩下的查数、制图、成稿、发送，智能体自己完成。</p>
+
+  <p>这不是"换个聊天框"那么简单。它意味着：<strong>软件的价值重心，从"界面设计"转移到了"意图理解 + 任务执行"</strong>。谁能更准确地听懂业务意图、更稳地把事办成，谁就掌握了下一代企业软件的入口。</p>
+
+  <p>再往深想一层：当"操作软件"被智能体接管，软件公司的竞争维度也变了。过去比谁界面好看、谁模块多；以后比谁的"意图理解"准、谁"办事"稳。界面设计从核心资产降级为背景板。未来招人，可能也要会写"给智能体的需求文档"——这会是新一代业务人员的硬技能。</p>
+
+  <p>一个直观的类比：传统软件像手动挡汽车，你得自己踩离合、换挡；意图式软件像自动驾驶，你只说目的地。手动挡不会消失，但绝大多数人会更愿意坐自动驾驶——尤其当路程还长、路况还复杂的时候。</p>
+
+  <p>当"会操作"变成默认能力，企业的竞争焦点会迅速回到最朴素的问题：你的业务，到底值不值得被高效地做。</p>
+
+  <p>一个常被忽略的账本是"培训成本"。传统软件上线，最大的隐性支出是全员培训——新员工要花几周才能熟练操作系统。而意图式交互几乎零学习曲线：会说话就会用。这对人员流动大、分支机构多的政企客户，价值尤其实在。</p>
+
+  <p>我见过一家制造企业，过去新员工上手 ERP 要培训三周；上了意图式智能体后，老师傅对着系统说"把上周的良品率异常拉个清单"，十秒出结果。那几千个人时的培训成本，直接归零。</p>
+
+  <p>对 CIO 来说，这是个好消息也是个挑战：好消息是，那些难用到劝退的老系统，终于不用逼着全员练手速了；挑战是，你得重新思考"我的系统到底该对外开放什么能力"，而不是"我的界面该长什么样"。</p>
+
+  <h2>二、工作流正在"活"过来：从固定流程图到动态编排</h2>
+  <p>传统工作流（BPM）的本质，是一张画死的流程图：A 审批完给 B，B 完给 C，分支条件提前写死。它稳定，但僵硬——真实业务里到处是"例外"，流程图永远追不上现实。</p>
+
+  <p>Agent + 工作流的不同在于：<strong>流程不再是写死的，而是由智能体根据目标和上下文动态生成、动态编排。</strong> 同样是"处理一个客户投诉"，智能体可能先判断严重程度，严重的自动升级给主管并拉群，轻微的自己按模板安抚并补偿——每一步都是它"现想现做"的，而不是从预设分支里挑一条。</p>
+
+  <p>这带来三个质变：</p>
+  <ul>
+    <li><strong>异常处理成本骤降</strong>：以前例外要靠人肉兜底，现在智能体能自己判断、自己调用对应能力；</li>
+    <li><strong>流程迭代周期从"月"变"天"</strong>：改流程不用再找厂商发版，业务方说一句"以后这类单子先给风控看"，智能体就能调整；</li>
+    <li><strong>跨系统协同变自然</strong>：智能体天生会"穿行"在多个系统之间，原来要靠人工在 A 系统导表、再贴到 B 系统的活，它一键串起来。</li>
+  </ul>
+
+  <p>举个具体对照。传统报销流程：员工填单→主管审→财务核→出纳付，任何一步卡住整条就停。Agent 工作流里：智能体自动收票、核对、按金额和类别分流——小额自动过、大额拉风控、异常单子直接回员工并说明原因。流程不再是"画死的线"，而是"会自己找路的网"。</p>
+
+  <p>有人担心：动态编排会不会"失控"？恰恰相反——因为每一步都由智能体实时决策并记录，异常反而比固定流程更容易被定位和追溯。固定流程的坑，往往藏在"没人走的分支"里；动态流程的每一步，都有日志。</p>
+
+  <p>这也是为什么那么多 BPM 项目"上线即过时"——流程图刚画完，业务就变了。智能体驱动的工作流则相反，它跟着业务一起长。</p>
+
+  <p>这也是为什么我们建议客户：别再花半年画一张"完美流程图"，而是先让智能体接管一条真实流程，让它边跑边学。</p>
+
+  <h2>三、企业软件的护城河在迁移：从"功能"到"知识 + 数据"</h2>
+  <p>顺着前两节往下想，会发现一个更深的趋势：企业软件过去的护城河是"功能多、流程全"——谁家的模块覆盖得广，谁赢。</p>
+
+  <p>但在 Agent 时代，功能可以被智能体随时"拼"出来。真正的护城河，变成了两样东西：<strong>一是企业独有的私域知识，二是企业沉淀的数据与业务上下文。</strong> 一个装了你们十年项目经验、懂你们客户脾气的智能体，比一个功能再全的通用软件值钱得多。</p>
+
+  <p>这也解释了为什么很多买了通用大模型却"用不起来"——它缺的正是你们家的"知识"和"上下文"。模型再强，不知道你们内部的"项目"指的是什么、不知道你们的审批潜规则，就只是个聪明的陌生人。</p>
+
+  <p>这也解释了为什么很多"AI 中台"项目雷声大雨点小——它们堆了模型、堆了算力，却唯独没把企业的私域知识真正接进去，智能体自然"空有大脑没有记忆"。</p>
+
+  <p>所以我说：<strong>大模型之后的企业软件，拼的不是谁模型大，而是谁先把"私域知识"和"真实工作流"喂给智能体。</strong> 谁的底座厚，谁的智能体就真；谁的智能体真，谁的效率差就拉开了。</p>
+
+  <p>这也解释了为什么"买一个通用智能体"解决不了企业问题。通用模型是公共大脑，你们的私域知识和数据才是私家资产。把私家资产接上去，公共大脑才变成"你们家的人"。未来企业软件公司的估值逻辑，很可能从"装机量"转向"被智能体调用的知识厚度与数据广度"。</p>
+
+  <p>这对 CIO 的战略含义很直接：别再把知识锁在人的脑子里、锁在散落的文档里。未来谁的知识能被智能体调用，谁就拥有别人抢不走的护城河。知识资产化，是从今天就要开始的动作。换句话说，企业比的不是"买了多贵的系统"，而是"养了多少懂自家业务的智能体"。</p>
+
+  <p>这也是为什么我们总说：智能体项目，七分在知识，三分在模型——把知识底座做实，模型的差距反而能被抹平。</p>
+
+  <h2>四、CIO 最常问的三个问题</h2>
+  <p>落地前，三位 CIO 问得最多：</p>
+  <ul>
+    <li><strong>Q：老系统要不要先重构？</strong> A：不用。让智能体先"外敷"一层自动化，重构可以往后排。</li>
+    <li><strong>Q：会不会失控？</strong> A：从低风险、可审计的场景起步，智能体的每一步都可追溯，比人更可控。</li>
+    <li><strong>Q：团队要扩招吗？</strong> A：更需要的是能把业务"翻译"给智能体的人——这正是 FDE 工程师的角色。</li>
+  </ul>
+
+  <h2>五、落地视角：云安华通如何帮企业"重写"软件</h2>
+  <p>讲趋势容易，落地难。我们云安华通在政企客户里做的事，本质上就是帮他们把"老软件"用智能体重写一遍——但不是推倒重来，而是"外敷 + 织网"：它不需要你换掉现有系统，而是让智能体"住"进系统之间，把原本断裂的能力缝成一张网。</p>
+  <ul>
+    <li><strong>LinkClaw 智能体平台</strong>是那张"织网"的底座。它不做又一个孤岛式软件，而是把企业已有的 ERP、OA、CRM 等系统的能力接进来，由智能体统一编排、动态调度，让"固定流程图"长出"自主干活"的能力。</li>
+    <li><strong>本体论</strong>是企业私域知识的"厚底座"。它把你们内部的制度、经验、行业 Know-how 做成本地化、可溯源的知识层，让智能体不仅"会操作"，更"懂你们"——而且数据始终不出域，知识握在自己手里。</li>
+    <li><strong>FDE 工程师</strong>（现场交付工程师）是那个把"重写"落进现实的人。他们到客户现场，和业务方一起把一条条真实工作流拆开、理顺、交给智能体接管，从最痛的那条线开始，跑通一条、复制一条。</li>
+  </ul>
+
+  <p>很多企业惊讶地发现，一旦第一条线跑通，业务方会主动排队"点单"——因为价值看得见、摸得着。</p>
+
+  <p>这三样合在一起，回答的就是开头那位负责人的问题："几百万的 ERP 是不是白干了？"——不是白干，是到了让智能体"接管操作、重组流程"的时候。你的系统资产不但没废，反而成了智能体最宝贵的"能力库"。</p>
+
+  <p>如果你想看我们怎么把一家企业的真实工作流，重组成由智能体驱动的新形态，可以翻翻我们的实践笔记：<a href="https://yunanht.com/blog">云安华通博客 yunanht.com/blog</a>。</p>
+
+  <h2>六、结尾升华：现在该做的三件事</h2>
+  <p>大模型之后的世界，企业软件不会消失，但会被"重写"。作为决策者，你现在最该做的不是再囤一套新系统，而是提前做三件事：</p>
+  <ul>
+    <li><strong>把业务"工作流化"</strong>：先把那些散在人心、微信、Excel 里的隐性流程，梳理成清晰的步骤——这是未来交给智能体的"说明书"。</li>
+    <li><strong>把知识"资产化"</strong>：趁早把制度、经验、案例沉淀成结构化知识，这是智能体区别于通用工具的真正壁垒。</li>
+    <li><strong>小步快跑跑通第一条线</strong>：别等"完美方案"，选一条高频痛点流程，用智能体先接管，拿到真效果再说。</li>
+  </ul>
+
+  <p>这三件事不必同时启动。最稳的节奏是：先做"工作流化"和"知识资产化"的梳理（几乎零成本），再选一条线跑通智能体。梳理本身就是价值——你会发现很多流程早该优化了，只是没人腾出手。</p>
+
+  <p>别被"重写"两个字吓到。它不是推倒重来，而是给现有系统接上"会干活的神经系统"。</p>
+
+  <p>软件的下半场，赢家不是拥有最多界面的公司，而是最早让智能体替自己把活干完的公司。2026，是这场重写的起点。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">企业智能体落地</span>
+    <span class="article-tag">LinkClaw</span>
+    <span class="article-tag">AI科技</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+  
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">Agent+工作流模式和传统企业软件有什么本质区别？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">传统软件是"人操作软件完成任务"，Agent+工作流是"Agent自主调用系统完成任务"。从被动工具变成主动执行者，从单点自动化变成全流程自动化，范式跃迁。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">工作流编排对智能体落地为什么重要？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">工作流编排让智能体从"你问我答"升级到"你说我做"——能把多个系统、多个步骤串联成完整的业务流程，实现跨系统调度、异常处理和人机协同。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业如何开始Agent+工作流实践？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">第一步选高频重复场景（如合同审查、采购合规）做试点；第二步用LinkClaw平台50+预装技能快速搭建原型；第三步4周内验证ROI后扩展到更多业务流程。</p>
+  </div>
+
+</div>
+
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="ai-agent-why-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-07-12</div>
+        <div class="blog-body">
+          <h4>2026 企业为什么必须做智能体？从"上不上"到"怎么落"</h4>
+          <p>智能体如何重写企业成本结构，为什么它是大模型的最后一公里。</p>
+        </div>
+      </a>
+      <a href="silicon-valley-agent-wave.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-07-12</div>
+        <div class="blog-body">
+          <h4>硅谷 AI Agent 浪潮到了哪一步？给企业落地的 3 个信号</h4>
+          <p>解读 OpenAI / Anthropic / Google 的 Agent 进展，翻译成企业能用的 3 个落地信号。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

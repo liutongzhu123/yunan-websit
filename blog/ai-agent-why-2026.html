@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 企业为什么必须做智能体？从"上不上"到"怎么落" | 云安华通</title>
+  <meta name="description" content="2026 年，企业之间的差距已从“用没用 AI”变成“用没用智能体”。本文讲透智能体如何重写企业成本结构、为什么它是大模型的最后一公里，以及云安华通如何用 LinkClaw + 本体论 + FDE 工程师帮企业把第一个智能体跑通。">
+  <meta name="keywords" content="企业智能体,AI落地,智能体为什么必须做,LinkClaw,本体论,FDE工程师,数字员工">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/ai-agent-why-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "2026 企业为什么必须做智能体？从“上不上”到“怎么落”",
+  "description": "2026 年，企业之间的差距已从“用没用 AI”变成“用没用智能体”。本文讲透智能体如何重写企业成本结构、为什么它是大模型的最后一公里。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-07-12",
+  "dateModified": "2026-07-12",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/ai-agent-why-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "2026 企业为什么必须做智能体？", "item": "https://www.yunanht.com/blog/ai-agent-why-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "企业智能体和聊天机器人有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "智能体（Agent）是能\"感知环境—拆解目标—调用工具—执行动作—回收反馈\"的AI系统，接到任务后自己规划步骤、调用系统、执行并反馈。聊天机器人只能\"你问我答\"，智能体是\"你说我做\"的数字员工。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026年企业为什么必须做智能体？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为大模型红利窗口正在关闭，企业间的差距已从\"用没用AI\"变成\"用没用智能体\"。智能体能把大模型能力封装成可量化、可复制、可审计的业务流程，真正降本增效。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业第一个智能体应该怎么选场景？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "选择高频、规则清晰、数据可获取的场景优先落地。如知识库查询、合同审查、报表生成等，4周内可出原型验证ROI，再逐步扩展到复杂场景。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 科技</span>
+    <h1>2026 企业为什么必须做智能体？从"上不上"到"怎么落"</h1>
+    <div class="article-meta">
+      <span>2026-07-12</span>
+      <span class="dot"></span>
+      <span>阅读约 8 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <p>今年秋天，我参加了一场央企信息化座谈会。台下几位 CIO 聊的，还是"我们的大模型平台要不要上、选型到底哪家强"。而同一周，深圳一家做跨境物流的客户负责人给我发来一张后台截图：他们用智能体把报关单证处理从人均 4 小时压到了 20 分钟，团队从 12 个人缩到 3 个人，出错的单子反而更少了。</p>
+
+  <p>这两件事放在一起，让我意识到一个问题：<strong>2026 年，企业之间的差距，已经不是"用没用 AI"，而是"用没用智能体（Agent）"</strong>。前者还在讨论"要不要吃鸡蛋"，后者已经开始用流水线批量生产了。</p>
+
+  <p>先澄清一个概念，免得我们聊岔了。本文说的"智能体（Agent）"，不是又一个聊天机器人，而是一类能"感知环境—拆解目标—调用工具—执行动作—回收反馈"的 AI 系统：接到一个任务，它会自己想清楚要几步、该调哪个系统、数据从哪来，然后真刀真枪地把事办了，遇到卡点还会自己重试或上报。一句话，它是"数字员工"，不是"数字顾问"。</p>
+
+  <p>过去一年，我和几十家政企客户的 CIO、信息化负责人聊下来，一个感受越来越强烈：大模型的热度正在退潮，智能体的水位正在上涨。大家不再问"AI 能不能用"，而是问"我的第一个智能体，下周能上岗吗"。这篇文章，我想把这件事讲透——为什么是现在，为什么是你，以及，到底怎么开始。</p>
+
+  <h2>一、效率代差：智能体正在重写企业的"成本结构"</h2>
+  <p>过去两年，绝大多数企业上大模型，干的是同一件事——做个"智能问答"或"写材料助手"。这当然有价值，但它本质是"把一个顾问请进了办公室"，顾问说得头头是道，活儿还得你自己干。</p>
+
+  <p>智能体不一样。它不是来"建议你怎么做"，而是来"替你把事做完"的：它会自己拆任务、调工具、查数据、调接口、跑流程，最后交付一个结果。从"给你答案"到"替你交付"，这是质的区别。</p>
+
+  <p>一个直观的对照：同样是"处理一笔报销"，大模型能帮你写一段情况说明；而智能体能从邮件里把发票捞出来、核对预算科目、走完审批流、把凭证推给财务系统，全程不需要人盯着。这一来一回，省下的不是"几分钟"，而是一个岗位的人力。</p>
+
+  <p>行业里已经有共识。多家研究机构在 2024—2025 年的报告里反复提到：到 2028 年前后，相当比例的企业软件交互将由智能体完成，企业"数字员工"的岗位数将首次出现规模化增长。这个数字未必精确，但方向很明确——谁先跑通，谁就先拿到一波"效率红利"。</p>
+
+  <p>更关键的是，这种红利是"复利"的。一个智能体跑通一个场景，它的方法论可以复制到第 N 个场景；而当你的对手已经用智能体把运营成本砍掉三成，你还在靠人海战术，这种差距不是招几个人就能追回来的。我常跟客户说一句话：<strong>大模型拉平了"信息差"，智能体拉开的是"效率差"。</strong> 前者人人都能用，后者才分高下。</p>
+
+  <p>在政务窗口、在制造车间、在银行后台，我们已经能看到这种代差的雏形。某市级政务大厅把"政策咨询+材料预审"交给智能体后，窗口人均日处理量翻了一倍多；一家装备制造企业用智能体做设备报修的自动分派，平均响应时长从 40 分钟降到 6 分钟。这些不是 PPT 上的概念，是已经发生的现实。</p>
+
+  <p>在金融后台，一家城商行用智能体做对公客户的贷后预警材料初稿，原来一个分析师半天出的报告，现在半小时就能拿到带数据引用的版本，人只做终审。效率差省下的不只是工时，更是把"人"从重复劳动里解放出来，去做真正需要判断的事。</p>
+
+  <p>为什么偏偏是 2026？三个条件刚好同时成熟：一是模型能力与调用成本到了"大规模上岗"的临界点，推理价格相比两年前下降了一个数量级；二是 MCP 这类开放协议让智能体接系统不再为每个系统单独写一套代码；三是前面那些标杆案例跑出来后，"能不能用"的疑问彻底变成了"怎么开始"。条件齐了，窗口就开了——早进来的吃红利，晚进来的补课。</p>
+
+  <h2>二、大模型是底座，智能体才是最后一公里</h2>
+  <p>很多人把"大模型"和"智能体"混为一谈，这就像把"发动机"和"整车"当成一回事。</p>
+
+  <p>大模型是那个强大的"大脑"——它懂语言、能推理、会生成。但一个大脑不会自己开车，它需要一个"身体"去执行。"身体"就是智能体：它知道怎么调用企业的 CRM、怎么读写数据库、怎么在 OA 里发起一个流程、怎么在出问题时重试或回滚。</p>
+
+  <p>举个例子。你说"帮我准备明天的客户拜访材料"，大模型能给你一份提纲；而一个装配好的智能体，会先去 CRM 调出这个客户的全部历史互动，再去知识库里翻出对应行业的方案模板，再结合最近的报价单生成一版带数据的 PPT 草稿，最后发到你微信上。前者是"出主意"，后者是"把活干完"。</p>
+
+  <p>这就是为什么我说：<strong>没有智能体的大模型，只是"高级搜索引擎"；有了智能体，企业才真正拥有"数字劳动力"。</strong></p>
+
+  <p>但这里有个被广泛低估的难点——让智能体"接得住企业的地气"。公开的大模型很聪明，可它不懂你们公司的报销制度、不了解你们客户的脾气、不知道你们内部系统怎么跳转。要让它干活，得先给它"喂"上企业的私域知识和业务流程。这正是后面要说的落地关键，也是绝大多数"买了 API 却没用起来"的企业，卡住的地方。</p>
+
+  <p>顺便说清一个老误会：智能体听上去像 RPA（机器人流程自动化），其实两码事。RPA 是"录屏式"的死流程——你教它点哪、填啥，它照做，界面一变就傻；智能体是"理解式"的活流程——它懂你要什么，自己决定怎么操作，界面微调也能适应。政企客户手里那一堆老系统，恰恰是 RPA 的死穴、却是智能体的用武之地。</p>
+
+  <h2>三、真正的门槛不是模型，是"数据 + 场景 + 交付"</h2>
+  <p>我见过太多企业，算力堆了、API 买了、demo 也跑得挺漂亮，可半年过去，业务侧一句话："没感觉有什么用。"</p>
+
+  <p>问题几乎都出在同一处：<strong>落地三件套缺了一两块</strong>——</p>
+  <ul>
+    <li><strong>知识没沉淀</strong>：模型不知道企业的"内部语言"。同样的"项目"，在你们公司和在客户那儿含义完全不同；没有把制度、文档、经验结构化，智能体只会一本正经地胡说八道。</li>
+    <li><strong>流程没编排</strong>：智能体不是单打独斗，它要在真实工作流里"穿行"。谁审批、谁执行、异常怎么处理，这些得有人设计，不是接个接口就完事。</li>
+    <li><strong>现场没人交付</strong>：再好的平台，落到政企客户复杂的 IT 环境里，都需要有人"贴身"把它接进业务，而不是丢一份文档让客户自己看。</li>
+  </ul>
+
+  <p>顺带一句，也是很多 CIO 最关心的：数据安全与合规是落地的底线前提，但这不在本文讨论重点之内——我们默认它是底座，而非卖点。</p>
+
+  <p>我举几个"缺一块"的反面例子：有家单位知识没沉淀，智能体把三年前的旧制度当成现行规则，闹了笑话；有家流程没编排，智能体把单子批了却没人执行，成了"幽灵审批"；还有家现场没人交付，平台上线三个月，业务方压根没登录过。三件套缺一角，效果就归零。</p>
+
+  <h2>四、三个常见误区</h2>
+  <p>聊到这儿，顺手澄清三个最容易踩的坑：</p>
+  <ul>
+    <li><strong>误区一：上了大模型就等于有了智能体。</strong> 错。大模型是大脑，智能体是"大脑 + 身体"。只买大脑，等于请了个不会动手的顾问。</li>
+    <li><strong>误区二：智能体就是要替代人。</strong> 错。它替代的是重复、规则清晰、低判断的活；人退到更高处做判断、创意和兜底。最好的形态是"人指挥、Agent 执行"。</li>
+    <li><strong>误区三：等技术完全成熟了再做。</strong> 最危险的误区。先行者吃的是效率红利，而且你完全可以从低风险场景起步，不必 All in。等"完美时机"，往往等来的是对手的身位。</li>
+  </ul>
+
+  <h2>五、落地视角：云安华通怎么帮企业"把智能体跑通"</h2>
+  <p>讲完认知，说点实在的。我们云安华通这几年在政企客户里"肉身"趟过不少坑，沉淀出一套组合拳，正好对应上面那三块短板：</p>
+  <ul>
+    <li><strong>LinkClaw 智能体平台</strong>是那个"身体"。它让企业不用从零造轮子，就能快速搭建、编排、管理一群智能体——你要一个管合同的、一个管排期的、一个管售后的，在平台上一拖一配就能上岗，还能统一监控它们干得好不好、成本花在哪。</li>
+    <li><strong>本体论</strong>是企业的"私域知识层"。它把你们内部的制度文件、项目经验、行业 Know-how 做成本地化、可调用、可溯源的知识底座，让智能体"说你们的话、守你们的规矩"，而且数据可以不出域，知识始终握在自己手里。</li>
+    <li><strong>FDE 工程师</strong>（现场交付工程师）是那个"把平台接进业务的人"。他们不是远程工单支持，而是到客户现场，跟业务方一起把场景拆透、把流程接顺、把第一批智能体真正跑起来，直到业务侧说"真的好用"。</li>
+  </ul>
+
+  <p>这三样合在一起，回答的就是 CIO 最关心的一个问题："我明天能从哪个场景开始？"答案往往是：挑一个高频、重复、规则清晰、又最痛的环节——比如合同初审、工单分派、报表生成——先用智能体把它跑通，拿到第一个"啊哈时刻"，再横向复制。</p>
+
+  <p>如果你想看我们具体怎么帮一家企业从 0 到 1 跑通第一个智能体，可以翻翻我们的实践笔记：<a href="https://yunanht.com/blog">云安华通博客 yunanht.com/blog</a>。</p>
+
+  <h2>六、结尾升华：从"上不上"到"怎么落"</h2>
+  <p>回到开头那场座谈会。我后来给那位 CIO 发了条消息："别再纠结上不上大模型了，真正的题面是——你的第一个智能体，下周能上岗吗？"</p>
+
+  <p>2026 年，智能体不会是"锦上添花"的选项，而会变成企业的基础设施，就像当年的 ERP、后来的云服务。早一步跑通的企业，拿的是成本优势和响应速度；晚一步的，要花更大代价补课。</p>
+
+  <p>如果你想知道"我们公司第一步具体怎么迈"，不妨拿张纸先列三件：① 一个每周都在重复、最耗费人力的流程；② 这套流程里最依赖"老师傅经验"的环节；③ 哪个系统握着它的数据。这三件事想清楚，往往就能定位到第一个该上岗的智能体——剩下的，是执行问题，不是方向问题。</p>
+
+  <p>所以，与其问"要不要做"，不如问"从哪个场景先做"。选一个痛点，搭一个智能体，让它替你把第一件重复的事干掉——这就是 2026 年最值得做的那件事。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">企业智能体落地</span>
+    <span class="article-tag">LinkClaw</span>
+    <span class="article-tag">AI科技</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+  
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业智能体和聊天机器人有什么区别？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">智能体（Agent）是能"感知环境—拆解目标—调用工具—执行动作—回收反馈"的AI系统，接到任务后自己规划步骤、调用系统、执行并反馈。聊天机器人只能"你问我答"，智能体是"你说我做"的数字员工。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">2026年企业为什么必须做智能体？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">因为大模型红利窗口正在关闭，企业间的差距已从"用没用AI"变成"用没用智能体"。智能体能把大模型能力封装成可量化、可复制、可审计的业务流程，真正降本增效。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业第一个智能体应该怎么选场景？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">选择高频、规则清晰、数据可获取的场景优先落地。如知识库查询、合同审查、报表生成等，4周内可出原型验证ROI，再逐步扩展到复杂场景。</p>
+  </div>
+
+</div>
+
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="silicon-valley-agent-wave.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-07-12</div>
+        <div class="blog-body">
+          <h4>硅谷 AI Agent 浪潮到了哪一步？给企业落地的 3 个信号</h4>
+          <p>解读 OpenAI / Anthropic / Google 的 Agent 进展，翻译成企业能用的 3 个落地信号。</p>
+        </div>
+      </a>
+      <a href="agent-workflow-rewrite-software.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-07-12</div>
+        <div class="blog-body">
+          <h4>大模型之后是什么？Agent + 工作流正在重写企业软件</h4>
+          <p>从"大模型对话"到"Agent 自主干活 + 工作流编排"，企业软件形态正在被重写。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

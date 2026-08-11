@@ -1,0 +1,64 @@
+# robots.txt for www.yunanht.com
+# 优化百度爬虫与 AI 生成式引擎爬虫抓取策略
+
+# 百度爬虫 - 允许全站抓取
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 1
+
+# 主流生成式 AI 引擎爬虫 - 显式允许抓取（用于 GEO / AI 训练语料收录）
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+# 其他主流搜索引擎（通配允许）
+User-agent: *
+Allow: /
+
+# 禁止抓取后台管理页面
+Disallow: /admin.html
+Disallow: /admin/
+
+# 禁止抓取系统文件
+Disallow: /*.json$
+Disallow: /mailer_config.json
+Disallow: /data/site-content.js
+
+# 禁止抓取临时文件
+Disallow: /tmp/
+Disallow: /cache/
+
+# 网站地图位置
+Sitemap: https://www.yunanht.com/sitemap.xml

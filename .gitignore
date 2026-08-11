@@ -1,0 +1,33 @@
+# WorkBuddy project data
+.workbuddy/
+
+# ECS deployment files - server-only
+mailer_config.json
+mailer.service
+setup-mailer.sh
+save-content.py
+baidu-push.sh
+nginx-api.conf
+
+# Backup files
+*.tar.gz
+
+# DS_Store
+.DS_Store
+._*
+
+# Kehu app (separate project)
+kehu/
+
+# Dev scripts
+data/build_json.py
+data/gen.py
+
+# Admin credentials (generated locally)
+admin-creds.json
+
+# Audit reports
+*-audit-report.md
+P1-GEO-optimization-plan.md
+geo-content-templates.md
+baidu-baike-*.md
