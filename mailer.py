@@ -106,22 +106,28 @@ def send_email(form_data):
     </html>
     '''
 
+    # 支持多个收件人（逗号分隔），避免单个地址不存在导致整封失败
+    recipients = [a.strip() for a in str(TO_EMAIL).split(',') if a.strip()]
+
     msg = MIMEMultipart('alternative')
     msg['Subject'] = subject
     msg['From'] = FROM_EMAIL
-    msg['To'] = TO_EMAIL
+    msg['To'] = ', '.join(recipients)
     msg.attach(MIMEText(html_body, 'html', 'utf-8'))
 
     try:
+        if not SMTP_PASS:
+            log.error('smtp_pass 未配置，跳过邮件发送（线索已落盘兜底）')
+            return False, 'SMTP 密码未配置'
         if SMTP_SSL:
             server = smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=15)
         else:
             server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15)
             server.starttls()
         server.login(SMTP_USER, SMTP_PASS)
-        server.sendmail(FROM_EMAIL, TO_EMAIL, msg.as_string())
+        server.sendmail(FROM_EMAIL, recipients, msg.as_string())
         server.quit()
-        log.info(f'邮件发送成功 → {TO_EMAIL} | 主题: {subject}')
+        log.info(f'邮件发送成功 → {msg["To"]} | 主题: {subject}')
         return True, None
     except smtplib.SMTPAuthenticationError:
         log.error('SMTP 认证失败，请检查邮箱账号/授权码')
@@ -216,10 +222,12 @@ class ContactHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    if not SMTP_USER or not SMTP_PASS:
-        log.error('❌ mailer_config.json 未配置或 SMTP 信息为空，无法启动')
-        log.error('请先编辑 mailer_config.json 填入 SMTP 信息，再启动服务')
+    if not SMTP_USER:
+        log.error('❌ mailer_config.json 未配置 smtp_user，无法启动')
         sys.exit(1)
+    if not SMTP_PASS:
+        # 密码未配置时仍启动：邮件不发送，但线索继续落盘兜底，避免表单 502
+        log.warning('⚠️ smtp_pass 未配置：邮件通知暂不可用，线索将只落盘 /var/log/yunanht-leads.log')
 
     server = HTTPServer(('127.0.0.1', PORT), ContactHandler)
     log.info(f'✅ 邮件服务已启动 → http://127.0.0.1:{PORT}/')
