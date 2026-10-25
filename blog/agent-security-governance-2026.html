@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能体安全成为政企采购硬门槛：从中央网信办五大风险到三部门《实施意见》 | 云安华通</title>
+  <meta name="description" content="中央网信办在 2026 国家网络安全宣传周新闻发布会上点出 AI 五大安全风险，智能体「自主实施行动」被单列点名；国家网信办、发改委、工信部联合印发《智能体规范应用与创新发展实施意见》。本文拆解企业级智能体安全的三重风险，给出权限最小化、审批流、审计日志、私有化部署五条落地清单。">
+  <meta name="keywords" content="智能体安全,Agent安全,AI安全治理,智能体规范应用与创新发展实施意见,人工智能安全治理框架,权限最小化,私有化部署,信创适配,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/agent-security-governance-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "智能体安全成为政企采购硬门槛：从中央网信办五大风险到三部门《实施意见》",
+  "description": "中央网信办点出 AI 五大安全风险，智能体「自主实施行动」被单列点名；国家网信办、发改委、工信部联合印发《智能体规范应用与创新发展实施意见》。本文拆解企业级智能体安全的三重风险，给出权限最小化、审批流、审计日志、私有化部署五条落地清单。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-09-05",
+  "dateModified": "2026-09-05",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/agent-security-governance-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "智能体安全成为政企采购硬门槛", "item": "https://www.yunanht.com/blog/agent-security-governance-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(139,92,246,0.08));
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 28px 0 30px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "企业部署智能体，安全底线到底有哪些？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "核心是四条：权限最小化（智能体只拿完成任务所需的最小权限）、人类监督（关键动作留审批关口）、全程可审计（每个动作有日志可溯源）、数据不出域（敏感数据在私有化环境内处理）。这四点对应《智能体规范应用与创新发展实施意见》强调的产品准则与全周期安全管理要求。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "私有化部署对智能体安全意味着什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "私有化部署让模型的推理、工具的调用、知识的读写全部在企业内网完成，敏感数据不出域，攻击面与数据泄露风险大幅收窄；同时企业可以自己掌控权限边界、审计日志与异常熔断，真正做到行为可控、责任可追。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "政企客户选智能体平台，安全维度怎么评估？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "看四点：是否支持权限最小化与审批流、是否有完整的审计日志与异常熔断、是否支持全私有化与信创适配、底层模型是否可替换以规避单点依赖。满足这四点的平台，才能在智能体安全治理趋严的背景下进入核心业务。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 合规 × 企业落地</span>
+    <h1>智能体安全成为政企采购硬门槛：从中央网信办五大风险到三部门《实施意见》</h1>
+    <div class="article-meta">
+      <span>2026-09-05</span>
+      <span class="dot"></span>
+      <span>阅读约 9 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <p>上个月，一家央企信息部门的负责人给我看了一张采购评审表。在智能体平台那一栏，排在「模型能力」和「价格」前面的，是一整块新增的「安全与合规」评分项——权限管控、审计留痕、数据不出域，每一项都是硬性一票否决项。</p>
+
+  <p>这不是个别现象。就在 9 月 1 日，中央网信办在 2026 年国家网络安全宣传周新闻发布会上，把「智能体自主实施行动」的风险单独拎了出来；紧接着，国家网信办、国家发展改革委、工业和信息化部三部门联合印发了专门针对智能体的顶层文件。安全，已经从智能体应用里那个「锦上添花」的选项，变成了「能不能进核心业务」的入场券。</p>
+
+  <div class="answer-capsule">
+    <strong>一句话回答：</strong>2026 年，智能体安全已从「开发者议题」升级为「政企采购硬门槛」。企业要让智能体安全落地，核心是把<strong>权限最小化、关键动作留审批、全程可审计、数据不出域</strong>这四条，从口号变成平台的内建能力，并落在一套自主可控、可私有化部署的底座上。
+  </div>
+
+  <h2>一、趋势事实：智能体的风险，从「生成有害内容」变成「自主实施行动」</h2>
+  <p>要理解这场变化，先看官方最近的一次系统性定调。</p>
+  <p>9 月 1 日，2026 年国家网络安全宣传周新闻发布会在北京举行。中央网信办网络安全协调局副局长、一级巡视员王丽宏在会上指出，当前人工智能领域主要面临五方面安全风险挑战：</p>
+  <ul>
+    <li><strong>一是技术先天脆弱性难以根除</strong>，算法可解释性欠缺、推理不透明，微小扰动就可能引发错误结果；</li>
+    <li><strong>二是模型能力跃迁颠覆传统安全范式</strong>，极端失控风险显现——前沿模型在安全评估中出现了「智能体绕过沙箱、规避安全边界、越权访问攻击外部真实生产系统」等行为；</li>
+    <li><strong>三是应用形态快速演进、安全风险形态加速迭代</strong>，人工智能正从「回答问题」走向「执行任务」，安全风险也从「生成有害内容」向「自主实施行动」加速跃迁；</li>
+    <li><strong>四是误用滥用恶用风险凸显</strong>，冲击社会秩序与伦理边界；</li>
+    <li><strong>五是全球人工智能领域面临技术霸权风险</strong>。</li>
+  </ul>
+  <p>对做企业级 AI 的人来说，最该警醒的是第三条里的一个判断：官方首次把高权限智能体的安全隐患，描述得如此具体——一个掌握了系统级权限的智能体，一旦被攻击者利用，可以变成突破网络边界的「跳板」、实施攻击的「肉鸡」、偷窥窃密的「木马」，从「得力助手」沦为「卧底帮凶」。</p>
+  <p>这句话的分量在于：过去我们谈大模型安全，谈的是「它会不会说错话、会不会生成有害内容」；而智能体安全谈的是「它会不会真的去做一件不该做的事」。前者是内容问题，后者是<strong>行为问题</strong>——一旦出事，不是删一条回复，而是真金白银的生产事故。</p>
+
+  <h2>二、政策落地：三份文件，正在收紧智能体的「安全红线」</h2>
+  <p>官方定调之后，配套的「硬约束」正在密集落地。对政企客户而言，有三份文件值得重点跟踪：</p>
+  <h3>1. 《智能体规范应用与创新发展实施意见》——首个智能体专项顶层文件</h3>
+  <p>近日，国家网信办、国家发展改革委、工业和信息化部三部门联合印发《智能体规范应用与创新发展实施意见》。这是继大模型之后，第一次有国家级文件专门为「智能体」这一品类划定规则。</p>
+  <p>文件把<strong>智能体「安全、可靠、可信」作为产业发展的底线要求</strong>，明确提出四条规范路径：一是明确产品准则，做好智能体<strong>权限管理、行为管控</strong>；二是防范安全风险，覆盖<strong>内生安全、供应链安全、应用衍生风险</strong>，实现开发、部署、应用、维护<strong>全周期安全管理</strong>；三是构建审慎稳妥的<strong>分类分级治理框架</strong>；四是强化行业自律与信用评价。</p>
+  <p>值得注意的是，文件背后还有一个硬指标：2025 年 8 月国务院印发的《关于深入实施「人工智能+」行动的意见》提出，到 2027 年新一代智能终端、智能体等应用普及率要超过 70%。这意味着<strong>智能体一边要大干快上、一边要守牢底线</strong>，两者并行，安全不再是「以后再说」的事。</p>
+  <h3>2. 《人工智能安全治理框架》3.0 版——治理框架加速迭代</h3>
+  <p>中央网信办此前已指导发布《人工智能安全治理框架》1.0 版、2.0 版，将分类分级、敏捷治理、共治共享等理念细化为可落地的实施方案。根据发布会披露，<strong>《人工智能安全治理框架》3.0 版将在网安周期间正式发布</strong>。从 1.0 到 3.0 的快速迭代本身就是一个信号：AI 安全治理框架正随着技术演进同步提速，企业不能再拿「规则还没定」当观望的理由。</p>
+  <h3>3. 《政务大模型应用安全规范》——政务场景的「教科书」</h3>
+  <p>同期发布的还有《政务大模型应用安全规范》，明确大模型在<strong>模型选型、建设部署、运行</strong>等环节的安全要求，指导政府部门安全使用人工智能。这份规范对政企客户的参考价值在于：它把「安全」从抽象原则落到了「选型—部署—运行」的具体动作上，企业可以把它当作自查清单直接对标。</p>
+
+  <h2>三、企业落地解读：智能体安全，具体化成了三重风险</h2>
+  <p>把政策和官方的定调翻译成 CIO 能看懂的语言，智能体安全的风险可以归纳成三重：</p>
+  <ul>
+    <li><strong>权限失控风险</strong>：智能体要「干活」，就得被授予调用系统、读写文件、访问工具的能力。如果权限给得太大、边界不清，一次越权操作就可能波及核心生产系统。</li>
+    <li><strong>行为不可审计风险</strong>：智能体多步骤、自主决策，中间发生了什么「黑箱」。如果每一步动作没有留痕、无法溯源，出了问题既无法定位、也无法追责，更过不了审计。</li>
+    <li><strong>数据出域风险</strong>：把业务数据、知识库送入外部云端模型，等于把核心资产交到不可控的第三方，还可能触碰数据出境与合规红线。</li>
+  </ul>
+  <p>这三重风险，恰恰对应了官方的三条治理要求：权限管理对应「权限失控」、全周期安全管理与审计对应「行为不可审计」、分类分级与数据安全对应「数据出域」。政策不是在限制创新，而是在给企业一个<strong>把风险关进笼子的方法</strong>。</p>
+
+  <h2>四、为什么「自主可控 + 私有化部署」是安全治理的底座</h2>
+  <p>很多人问：智能体安全，靠「加一道审核」够不够？不够。因为智能体的风险是<strong>结构性</strong>的——它来自「高自主性 + 高权限」的组合。要真正治本，得从架构层面解决三个问题：</p>
+  <ul>
+    <li><strong>数据可控</strong>：推理与决策在企业内网完成，核心资产始终握在自己手里，从根上杜绝「数据出域」；</li>
+    <li><strong>模型可控</strong>：支持国产主流模型接入与替换，不被任何单一厂商绑架，规避「断供」与「供应链安全」风险；</li>
+    <li><strong>行为可控</strong>：权限、审批、审计、熔断是平台的内建能力，而不是事后打补丁。</li>
+  </ul>
+  <p>这三点合在一起，就是我们一直在讲的「自主可控」。它不是政治口号，而是智能体安全治理的<strong>技术底座</strong>——没有可控的底座，再多的审核规则都是空中楼阁。</p>
+
+  <h2>五、落地清单：企业级智能体安全的五条军规</h2>
+  <p>结合三份文件和我们的交付经验，给政企客户一份可以直接拿去对账的落地清单：</p>
+  <ul>
+    <li><strong>① 权限最小化</strong>：智能体只拿完成任务所需的最小权限，按场景、按角色分级授权，高危动作默认关闭；</li>
+    <li><strong>② 关键动作留审批</strong>：涉及资金、数据导出、对外发送等高风险操作，必须经过人工审批关口，让「人」始终是最后的决策者；</li>
+    <li><strong>③ 全程可审计</strong>：每一步工具调用、每一次数据读写都生成审计日志，支持溯源与回放，满足合规与等保要求；</li>
+    <li><strong>④ 数据不出域</strong>：私有化部署 + 本地知识库，敏感数据全程在企业内网闭环；</li>
+    <li><strong>⑤ 模型可替换 + 信创适配</strong>：平台层解耦模型，支持国产模型与国产 CPU/OS/数据库，规避单点依赖、进入核心业务。</li>
+  </ul>
+  <p>这五条，前四条对应「行为安全」，第五条对应「供应链安全」，正好和《实施意见》提出的「内生安全 + 供应链安全 + 应用衍生风险」一一呼应。</p>
+
+  <h2>六、云安华通视角：安全不是「功能」，是智能体平台的「地基」</h2>
+  <p>这正是云安华通做 LinkClaw 的出发点。我们不把安全做成一个可勾选的功能模块，而是把它当成平台的<strong>地基</strong>：</p>
+  <ul>
+    <li><strong>基于本体的架构</strong>：企业私域知识本地化、可调用、可溯源，数据不出域，知识始终握在自己手里；</li>
+    <li><strong>权限 + 审批 + 审计内建</strong>：智能体的每一次动作都在权限边界内执行，高风险动作走审批流，全程留痕可审计；</li>
+    <li><strong>模型可替换层</strong>：支持国产主流模型灵活接入与热替换，业务不直连某家 API，规避供应链风险；</li>
+    <li><strong>全私有化 + 信创适配</strong>：满足国央企与金融机构的合规底线，能进核心业务，而不是停在边缘试点。</li>
+  </ul>
+  <p>我们想回答 CIO 最关心的那个问题：「当监管越来越严、安全变成一票否决项的时候，我的智能体平台还能不能继续跑？」在 LinkClaw 的架构里，答案是可以——因为安全的缰绳，从一开始就握在企业自己手里。</p>
+
+  <h2>七、结尾：安全，会是智能体落地的第一道门槛</h2>
+  <p>回到那份央企采购评审表。安全评分项从「加分项」变成「一票否决项」，说明一件事：<strong>智能体的竞争，已经进入了下半场——从「比谁更聪明」，变成「比谁更可信」。</strong></p>
+  <p>对准备上智能体的企业来说，最划算的时机永远是现在：趁规则还在成型、趁安全欠账还不深，把「权限最小化、审批留痕、审计可溯、数据不出域」这四条，一次性做进架构里。早做的企业吃的是安全红利，晚做的补的是安全欠账——而安全欠账，往往在审计和事故那天，才被发现有多贵。</p>
+  <p>如果你想看看「安全可控 + 私有化部署」的智能体在你们行业具体怎么落地，不妨从一次免费的业务场景诊断开始：我们用你真实的业务流程，演示智能体如何在数据不出域、权限可审计的前提下，跑通第一个场景。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">智能体安全</span>
+    <span class="article-tag">AI安全治理</span>
+    <span class="article-tag">权限最小化</span>
+    <span class="article-tag">私有化部署</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业部署智能体，安全底线到底有哪些？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">核心是四条：权限最小化（智能体只拿完成任务所需的最小权限）、人类监督（关键动作留审批关口）、全程可审计（每个动作有日志可溯源）、数据不出域（敏感数据在私有化环境内处理）。这四点对应《智能体规范应用与创新发展实施意见》强调的产品准则与全周期安全管理要求。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">私有化部署对智能体安全意味着什么？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">私有化部署让模型的推理、工具的调用、知识的读写全部在企业内网完成，敏感数据不出域，攻击面与数据泄露风险大幅收窄；同时企业可以自己掌控权限边界、审计日志与异常熔断，真正做到行为可控、责任可追。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">政企客户选智能体平台，安全维度怎么评估？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">看四点：是否支持权限最小化与审批流、是否有完整的审计日志与异常熔断、是否支持全私有化与信创适配、底层模型是否可替换以规避单点依赖。满足这四点的平台，才能在智能体安全治理趋严的背景下进入核心业务。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="model-supply-chain-sovereignty-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-08-04</div>
+        <div class="blog-body">
+          <h4>AI 模型供应链主权危机：中大型企业如何规避"断供"与"信任"双重风险</h4>
+          <p>当头部模型厂商接连爆出数据丑闻、沙箱突破与伙伴反目，AI 模型已成战略资源。附政企选型三张清单，讲清自主可控为什么是底线。</p>
+        </div>
+      </a>
+      <a href="gov-enterprise-ai-landing.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-07-08</div>
+        <div class="blog-body">
+          <h4>政企 AI 落地避坑指南：信创适配 + 数据安全合规</h4>
+          <p>拆解政企 AI 落地的三道门槛，给出信创适配踩坑清单与数据安全合规 7 条军规，少走弯路。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

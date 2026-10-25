@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大模型厂商集体「弃私有化、转卖服务」，政企自主可控的最后一公里怎么守？ | 云安华通</title>
+  <meta name="description" content="智谱半年报显示本地化部署收入占比从 73.7% 骤降至 13.5%，API 订阅收入升至 86.5%；可灵、MiniMax 纷纷转向「卖服务」。当头部大模型厂商自己都在收缩私有化业务，政企客户靠「平台层模型可替换 + 端侧本地推理」才能把数据主权握在自己手里。">
+  <meta name="keywords" content="模型本地化部署,API订阅,数据主权,自主可控,端侧模型,私有化部署,政企AI选型,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/ai-subscription-vs-sovereignty-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "大模型厂商集体「弃私有化、转卖服务」，政企自主可控的最后一公里怎么守？",
+  "description": "智谱半年报显示本地化部署收入占比从 73.7% 骤降至 13.5%，API 订阅收入升至 86.5%。当头部大模型厂商自己都在收缩私有化业务，政企客户靠「平台层模型可替换 + 端侧本地推理」才能把数据主权握在自己手里。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-10-13",
+  "dateModified": "2026-10-13",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/ai-subscription-vs-sovereignty-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "大模型厂商「弃私有化、转卖服务」，政企自主可控怎么守", "item": "https://www.yunanht.com/blog/ai-subscription-vs-sovereignty-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .answer-capsule {
+      max-width: 820px;
+      margin: 36px auto 0;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      text-align: left;
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么说大模型厂商「弃私有化、转卖服务」是政企要警惕的信号？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "智谱半年报显示，本地化部署收入占比从 73.7% 骤降至 13.5%，API 订阅收入升至 86.5%。当厂商自身都收缩私有化交付、转向订阅制，意味着客户对模型的掌控力被进一步削弱，数据流向、版本迭代与责任边界都不再由自己决定，这对要求数据不出域的政企是明确的自主可控风险。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "政企客户如何在「订阅化」趋势下守住数据主权？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "核心是平台层解耦：业务通过企业智能体平台调用模型，而非直连某家厂商 API。平台层支持多模型接入与热替换，知识沉淀在本地本体层，模型可随时切换而不重写业务。同时叠加端侧或本地推理，让敏感数据的理解与决策尽量发生在内网。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "端侧模型现在真的能扛起政企的数据不出域需求吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。以讯飞星火 X2.5 端侧模型为例，其 4B/1.7B 版本已开源，端侧原生支持最长 100 万 Token 上下文，基于全国产算力约 20 万亿 Token 预训练，适配英伟达、华为、海光等硬件。一份完整卷宗、一部行业法规可一次读完并跨章节判断，满足公安、政务、保密单位的敏感数据本地处理刚需。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>大模型厂商集体「弃私有化、转卖服务」，政企自主可控的最后一公里怎么守？</h1>
+    <div class="article-meta">
+      <span>2026-10-13</span>
+      <span class="dot"></span>
+      <span>阅读约 9 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+    <div class="answer-capsule">
+      <strong>一句话回答：</strong>头部大模型厂商的收入结构正在从「卖私有化部署」转向「卖 API 订阅」，这看似是降本，实则是把数据主权风险重新推回给客户。政企客户靠「平台层模型可替换 + 端侧本地推理」，才能在订阅化浪潮里把自主可控握在自己手里。
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <p>上个月，一位省级政务云负责人给我看了一份厂商的续约报价单，问了一个让我印象很深的问题："去年他们卖给我的是本地化部署，今年同一家厂商的口径全变了，劝我们把私有化撤了、直接走他们的云 API，说更省钱、能力更新更快。我到底该不该听？"</p>
+
+  <p>这不是个例。过去一个季度，几乎所有头部大模型厂商都在不约而同地做同一件事：<strong>把重心从「卖私有化部署」转向「卖 API 订阅服务」。</strong> 而对政企客户来说，这背后藏着一个必须看清的信号——厂商越是想把你「订阅化」，你就越要守住自主可控的那最后一公里。</p>
+
+  <h2>一、趋势事实：一份半年报，说清了大模型厂商的集体转身</h2>
+  <p>把最近几份财报和融资公告摆在一起，这条转身路线非常清晰：</p>
+  <ul>
+    <li><strong>智谱半年报（2026-08-31 发布）</strong>：上半年收入 9.54 亿元，同比暴增 399.7%；其中 MaaS 开放平台及 API 业务收入约 8.25 亿元，占总收入比重从 2025 年末的 26.3% 一路升至 <strong>86.5%</strong>。反过来，<strong>模型本地化部署收入占比从 73.7% 骤降至 13.5%</strong>。智谱自己的说法是："模型每完成一次能力跃迁，客户购买的东西就向结果靠近一步，收入结构随之改写一次。"</li>
+    <li><strong>可灵 AI</strong>：Q2 单季营收超 8.5 亿元（+200%），ARR 逼近 5 亿美元，企业客户近 5 万家；它卖的本质也是「生成式视频即服务」。</li>
+    <li><strong>MiniMax</strong>：上半年收入 1.17 亿美元（+283%），同样走「实时生成即服务」路线。</li>
+    <li><strong>国家资本入局背书</strong>：2025 年 1 月设立、总规模 600.6 亿元的国家人工智能产业投资基金（实际控制人为上海市国资委、财政部），于 2026-08-31 以 14 亿元入股北京可灵。国家队下场，进一步坐实了「卖服务」这条商业化主航道。</li>
+  </ul>
+  <p>把这三件事连起来看，结论只有一个：<strong>中国头部 AI 公司的商业化答案，已经从「卖给你一套东西」变成了「持续卖你使用权」。</strong> 这不是某一家公司的偶然选择，而是整个行业对「怎么赚钱」的共识。</p>
+
+  <h2>二、企业落地解读：为什么「订阅化」对政企是柄双刃剑</h2>
+  <p>平心而论，厂商转向卖服务，对客户不是没有好处：不用买卡、不用养运维、能力迭代更快、按量付费更灵活。但对国央企、政务、金融、保密单位来说，这笔账的背面，藏着一连串必须想清楚的风险。</p>
+  <ul>
+    <li><strong>数据主权让渡</strong>：业务数据、内部知识库必须送到厂商的云端 API 才能用，等于把核心资产放进别人的机房。对「数据不出域」有硬要求的政企，这直接踩中合规红线。</li>
+    <li><strong>版本与节奏受制于人</strong>：订阅制意味着模型版本、更新节奏、甚至某个能力是否保留，都由厂商说了算。你今天调好的 Agent，明天可能因为底层模型升级而行为漂移。</li>
+    <li><strong>责任边界模糊</strong>：API 模式下，模型幻觉、越权、输出合规问题发生时，责任归属更难界定——厂商不会为你的业务损失兜底。</li>
+    <li><strong>隐性的「上瘾」</strong>：一旦业务深度绑定某家 API，迁移成本极高，厂商涨价、改条款、甚至服务收缩时，客户几乎没有谈判筹码。</li>
+  </ul>
+  <blockquote>一句话：<strong>订阅化降低了门槛，也降低了你的掌控力。</strong> 对普通创业公司这是便利，对政企这是风险敞口。</blockquote>
+
+  <h2>三、关键判断：自主可控，恰恰不能靠「厂商自觉」</h2>
+  <p>有人会说："选一家国产厂商的云服务，不就是自主可控了吗？" 这个理解有两个误区。</p>
+  <p>第一，<strong>「国产」不等于「可控」</strong>。国产厂商的云端 API 一样是黑盒，你的数据一样在别人的基础设施上流转，你的业务一样被锁在别人的平台上。真正的问题从来不是「厂商是哪国的」，而是「能力是不是握在你手里」。</p>
+  <p>第二，<strong>「订阅」和「自主」之间存在结构性张力</strong>。厂商要持续收费、要规模化、要压低边际成本，天然倾向让你用它的标准 API；而你要数据不出域、要模型可替换、要能力可审计，天然倾向把推理留在自己手里。这两股力量，从来不会自动调和。</p>
+  <p>所以结论是：<strong>自主可控不能依赖厂商的商业模式自觉，而要靠你自己的架构设计。</strong> 具体就是两条腿走路——</p>
+  <ul>
+    <li><strong>平台层解耦</strong>：不把业务直接写在某家 API 上，而是通过企业智能体平台来统一调度模型，底层模型可插拔、可替换、可热切换。</li>
+    <li><strong>端侧 / 本地推理兜底</strong>：对最敏感的环节，让理解和决策发生在本地设备或企业内网，而不是云端。</li>
+  </ul>
+
+  <h2>四、技术落地：端侧模型，已经能扛起「数据不出域」的刚需</h2>
+  <p>很多人对「端侧模型」的印象还停留在「只能聊几句」的小玩具。但 2026 年 9 月这一波开源，彻底改变了这个认知。</p>
+  <p>以科大讯飞旗下词元星火 9 月 1 日开源的 <strong>星火 X2.5-4B / 1.7B 端侧模型</strong>为例，它带来三个对政企极具杀伤力的能力：</p>
+  <ul>
+    <li><strong>端侧首个原生 100 万 Token 上下文</strong>：一份几十页的产品手册、一套完整的招投标文件、一部行业法规，可以一次性读完并跨章节综合判断，而不是切成几段、丢了前后文。</li>
+    <li><strong>全国产算力全流程训练</strong>：基于约 20 万亿 Token 多样化数据预训练，构建了自主、可持续演进的技术底座。</li>
+    <li><strong>多硬件、多框架适配</strong>：支持英伟达、华为、海光等硬件平台，兼容 vLLM、SGLang、llama.cpp 等主流推理框架，部署门槛大幅降低。</li>
+  </ul>
+  <p>这意味着什么？<strong>过去只有云端大模型才能干的「长文档理解 + 复杂推理」，现在可以在一台本地设备上、在数据不出域的前提下完成。</strong> 对公安、政务、军工、保密单位而言，这几乎是为「敏感数据不能上云」这条红线量身定做的解法。</p>
+  <p>更关键的是，端侧模型不是要取代云端模型，而是要做一个「可控的分层」：非敏感的通用问答走云端 API 也没关系，敏感的、涉密的、涉及核心资产的环节，必须能落在本地。这种「云 + 端」的分层，才是政企真正需要的架构。</p>
+
+  <h2>五、云安华通视角：我们把「缰绳」设计进了架构里</h2>
+  <p>这正是云安华通做 LinkClaw 企业智能体平台的出发点。我们不劝客户「要么私有化、要么上云」二选一，而是从架构上让客户既有云端的灵活，又有本地的可控。</p>
+  <ul>
+    <li><strong>模型可替换层</strong>：业务通过平台调用模型，而非直连某家厂商 API。底层模型支持国产主流模型灵活接入与热替换，厂商转向订阅、涨价、甚至断供，都不影响你的业务继续跑。</li>
+    <li><strong>基于本体的知识层</strong>：企业私域知识本地化沉淀、可调用、可溯源，不随模型切换而流失，也不因订阅终止而失联。</li>
+    <li><strong>端侧 + 私有化双轨部署</strong>：敏感场景可下沉到本地设备或内网推理，数据不出域；通用场景可弹性调用云端能力，兼顾成本与体验。</li>
+    <li><strong>信创全栈适配</strong>：覆盖国产 CPU、操作系统、数据库，满足国央企与金融机构的合规底线，能真正进入核心业务。</li>
+    <li><strong>FDE 现场交付工程师</strong>：不是远程工单，而是到客户现场把平台接进真实业务，直到业务侧说「真的好用」。</li>
+  </ul>
+  <p>我们想回答的，是政企 CIO 在订阅化浪潮里最焦虑的那个问题：<strong>"如果厂商明天改了商业模式，我的 AI 能力还能不能在自己手里？"</strong> 在 LinkClaw 的架构里，答案是"能"——因为缰绳，从一开始就设计在客户这一侧。</p>
+
+  <h2>六、结尾：订阅化是趋势，但主权是底线</h2>
+  <p>回到那位省级政务云负责人的问题。我的回答是：厂商劝你走云 API，未必是坏事，但前提是你得先问自己三个问题——我的数据出不出得去？我的业务离不离得开这家厂商？我的能力换不换得了底层模型？如果这三个问题你都没有确定的答案，那「省钱」和「更新快」这两张牌，就不值得你把主权交出去。</p>
+  <p>2026 年，大模型厂商集体转向「卖服务」，是行业成熟的标志，也是风险重新分配的开始。对企业而言，<strong>订阅化是趋势，但数据主权是底线</strong>。早一点把「模型可替换 + 本地可控」写进架构的企业，吃的是安全红利；晚一步被动接受订阅的，补的是迁移欠账——而迁移欠账，往往在厂商改条款的那天才被算清。</p>
+  <p>如果你也在纠结「订阅还是私有化」「云端还是端侧」这道选择题，不妨从一次免费的业务场景诊断开始：我们用你真实的业务流程，演示智能体如何在数据不出域、模型可替换的前提下跑通第一个场景。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">模型本地化部署</span>
+    <span class="article-tag">数据主权</span>
+    <span class="article-tag">端侧模型</span>
+    <span class="article-tag">自主可控</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">为什么说大模型厂商「弃私有化、转卖服务」是政企要警惕的信号？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">智谱半年报显示，本地化部署收入占比从 73.7% 骤降至 13.5%，API 订阅收入升至 86.5%。当厂商自身都收缩私有化交付、转向订阅制，意味着客户对模型的掌控力被进一步削弱，数据流向、版本迭代与责任边界都不再由自己决定，这对要求数据不出域的政企是明确的自主可控风险。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">政企客户如何在「订阅化」趋势下守住数据主权？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">核心是平台层解耦：业务通过企业智能体平台调用模型，而非直连某家厂商 API。平台层支持多模型接入与热替换，知识沉淀在本地本体层，模型可随时切换而不重写业务。同时叠加端侧或本地推理，让敏感数据的理解与决策尽量发生在内网。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">端侧模型现在真的能扛起政企的数据不出域需求吗？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">可以。以讯飞星火 X2.5 端侧模型为例，其 4B/1.7B 版本已开源，端侧原生支持最长 100 万 Token 上下文，基于全国产算力约 20 万亿 Token 预训练，适配英伟达、华为、海光等硬件。一份完整卷宗、一部行业法规可一次读完并跨章节判断，满足公安、政务、保密单位的敏感数据本地处理刚需。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="model-supply-chain-sovereignty-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-08-04</div>
+        <div class="blog-body">
+          <h4>AI 模型供应链主权危机：中大型企业如何规避"断供"与"信任"双重风险</h4>
+          <p>当头部模型厂商接连爆出数据丑闻、沙箱突破与伙伴反目，AI 模型已成战略资源。附政企选型三张清单。</p>
+        </div>
+      </a>
+      <a href="xinchuang-ai-fullstack-landing-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-09-23</div>
+        <div class="blog-body">
+          <h4>信创 AI 从"能用"到"好用"：国产算力 Day 0 适配旗舰模型，企业级落地进入体系化阶段</h4>
+          <p>腾讯混元 Hy4 开源、海光 DCU 实现 Day 0 适配、长信基金签下公募首个「信创+AI」全栈合作。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

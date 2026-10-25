@@ -6,7 +6,7 @@
   <!-- 首页 - 最高优先级 -->
   <url>
     <loc>https://www.yunanht.com/</loc>
-    <lastmod>2026-08-10</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -62,12 +62,48 @@
   <!-- 博客列表页 -->
   <url>
     <loc>https://www.yunanht.com/blog/</loc>
-    <lastmod>2026-08-10</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <!-- 博客文章 -->
+  <url>
+    <loc>https://www.yunanht.com/blog/agent-identity-authorization-2026.html</loc>
+    <lastmod>2026-10-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yunanht.com/blog/token-economy-sovereign-ai-2026.html</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yunanht.com/blog/agent-enterprise-infrastructure-2026.html</loc>
+    <lastmod>2026-10-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yunanht.com/blog/ai-subscription-vs-sovereignty-2026.html</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yunanht.com/blog/xinchuang-ai-fullstack-landing-2026.html</loc>
+    <lastmod>2026-09-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yunanht.com/blog/agent-security-governance-2026.html</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://www.yunanht.com/blog/waic-2026-linkclaw.html</loc>
     <lastmod>2026-08-10</lastmod>
@@ -121,6 +157,30 @@
     <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yunanht.com/blog/ai-content-labeling-compliance-2026.html</loc>
+    <lastmod>2026-09-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yunanht.com/blog/agent-platform-private-deployment-selection-2026.html</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yunanht.com/blog/agent-private-deployment-cost-2026.html</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yunanht.com/resources/agent-selection-guide.html</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
 </urlset>

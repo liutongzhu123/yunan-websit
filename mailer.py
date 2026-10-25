@@ -11,6 +11,7 @@ import json
 import os
 import smtplib
 import sys
+import time
 import logging
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -133,6 +134,40 @@ def send_email(form_data):
         return False, str(e)
 
 
+LEAD_FILE = '/var/log/yunanht-leads.log'
+
+
+def save_lead(form_data):
+    """兜底：把线索落盘，避免 SMTP 故障时线索丢失"""
+    def g(key):
+        v = form_data.get(key, [''])
+        return (v[0] if isinstance(v, list) else v or '').strip()
+
+    company     = g('company')
+    position    = g('position')
+    name        = g('name')
+    phone       = g('phone')
+    description = g('description')
+
+    # 手机号脱敏中段4位，明文另存
+    masked = phone[:3] + '****' + phone[7:] if len(phone) == 11 else phone
+
+    line = (
+        f"{time.strftime('%Y-%m-%d %H:%M:%S')} | "
+        f"company={company} | name={name} | position={position} | "
+        f"phone_masked={masked} | phone_plain={phone} | "
+        f"desc={description}".replace('\n', ' ').replace('\r', ' ')
+    )
+    try:
+        with open(LEAD_FILE, 'a', encoding='utf-8') as f:
+            f.write(line + '\n')
+        log.warning(f'线索已落盘兜底 → {LEAD_FILE} | {masked}')
+        return True
+    except Exception as e:
+        log.error(f'线索落盘失败: {e}')
+        return False
+
+
 class ContactHandler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(200)
@@ -156,12 +191,20 @@ class ContactHandler(BaseHTTPRequestHandler):
 
         success, error = send_email(parsed)
 
-        self.send_response(200 if success else 500)
+        # 无论邮件是否发送成功，线索一律落盘兜底，避免 SMTP 故障时丢失客户
+        saved = save_lead(parsed)
+
+        # 只要线索已保存，就对用户返回成功 —— 邮件故障不应让客户流失
+        ok = bool(success or saved)
+        if not success and saved:
+            log.error(f'邮件发送失败但线索已落盘，错误: {error}')
+
+        self.send_response(200 if ok else 500)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Access-Control-Allow-Origin', '*')
         self.end_headers()
 
-        if success:
+        if ok:
             response = {'success': True, 'message': '您的需求已提交成功，我们将尽快与您联系！'}
         else:
             response = {'success': False, 'message': f'提交失败，请稍后重试或直接致电 400-038-0805。错误: {error}'}

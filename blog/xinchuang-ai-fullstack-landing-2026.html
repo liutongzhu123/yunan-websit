@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>信创 AI 从"能用"到"好用"：国产算力 Day 0 适配旗舰模型，企业级落地进入体系化阶段 | 云安华通</title>
+  <meta name="description" content="腾讯混元 Hy4 旗舰模型开源，海光 DCU 实现发布当天 Day 0 适配，长信基金签下公募行业首个「信创+AI」全栈合作——国产 AI 已从「单点试用」进入「体系化落地」阶段。本文解读三大信号，并给出企业信创 AI 落地的选型与实施清单。">
+  <meta name="keywords" content="信创AI,国产算力,海光DCU,腾讯混元Hy4,Day0适配,信创落地,自主可控,私有化部署,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/xinchuang-ai-fullstack-landing-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "信创 AI 从「能用」到「好用」：国产算力 Day 0 适配旗舰模型，企业级落地进入体系化阶段",
+  "description": "腾讯混元 Hy4 旗舰模型开源，海光 DCU 实现发布当天 Day 0 适配，长信基金签下公募行业首个「信创+AI」全栈合作——国产 AI 已从「单点试用」进入「体系化落地」阶段。本文解读三大信号，并给出企业信创 AI 落地的选型与实施清单。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-09-23",
+  "dateModified": "2026-09-23",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/xinchuang-ai-fullstack-landing-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "信创 AI 从「能用」到「好用」：企业级落地进入体系化阶段", "item": "https://www.yunanht.com/blog/xinchuang-ai-fullstack-landing-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(139,92,246,0.08));
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 28px 0 30px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "什么是「信创 AI」？企业为什么要做信创适配？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "信创 AI 指 AI 应用运行在自主可控的国产软硬件底座上——国产 CPU/算力芯片、国产操作系统、国产数据库到上层应用全栈适配。企业做信创适配，一方面满足国央企、金融等行业的国产化合规与等保要求，另一方面避免被单一外部厂商「卡脖子」，把核心业务的数据与算力牢牢握在自己手里。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "国产算力现在能稳定承载旗舰大模型吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能，而且正在从「能用」走向「好用」。以海光 DCU 为例，2026 年已实现腾讯 Hy4、Kimi K3、GLM-5.3 等国产旗舰大模型的 Day 0 适配，即模型发布当天即完成推理全流程支持，实测性能折损控制在商用可接受范围内。这意味着国产算力已具备承载线上核心业务、而非仅跑边缘试点的基础。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业信创 AI 落地应该怎么规划？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "建议分三步：先夯实底座，完成国产算力、操作系统、数据库的信创环境适配；再做能力试点，选 1-2 个高频场景（如知识问答、公文/材料编制）跑通智能体；最后体系化推广，把可复用流程沉淀为平台能力，从单点工具升级为全链路智能。全程坚持数据不出域、模型可替换、行为可审计三条底线。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">信创 × 企业落地</span>
+    <h1>信创 AI 从"能用"到"好用"：国产算力 Day 0 适配旗舰模型，企业级落地进入体系化阶段</h1>
+    <div class="article-meta">
+      <span>2026-09-23</span>
+      <span class="dot"></span>
+      <span>阅读约 9 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <p>最近半年，和政企 CIO 聊信创，我明显感到问题变了。前两年，大家问的是"国产算力到底能不能跑得动大模型"；现在，问的是"国产方案能不能扛起我们线上核心业务，而不是只停在边缘试点"。</p>
+
+  <p>这两个问题的差别，就是"能用"和"好用"的差别——也是 2026 年信创 AI 最值得企业关注的一根分水岭。它不再是"被迫替代、勉强能用"的合规动作，而正在变成"主动选择、体系化落地"的能力建设。</p>
+
+  <div class="answer-capsule">
+    <strong>一句话回答：</strong>信创 AI 已越过"能用"的临界点——国产旗舰大模型发布当天即被国产算力 Day 0 适配，公募行业也出现了首个"信创+AI"全栈合作。企业现在该做的，不是继续观望"国产行不行"，而是尽早把 AI 规划落在<strong>自主可控、可私有化部署的国产底座</strong>上。
+  </div>
+
+  <h2>一、趋势事实：三个信号，拼出信创 AI 的"分水岭时刻"</h2>
+  <p>把 2026 年 8 月底这一周的三件事连起来看，结论会非常清晰。</p>
+
+  <h3>信号一：国产旗舰大模型，正式开源并站上第一梯队</h3>
+  <p>8 月 28 日，腾讯混元团队正式开源新一代旗舰模型 <strong>Hy4 preview</strong>：总参数 770B、每 token 激活 49B，采用业界最高的稀疏激活比（约 6.3%）的超大规模 MoE 架构，上下文长度达 1M token，权重以 Apache 2.0 协议开放。在 163 位内部专家对 203 项工程任务的盲测中，Hy4 的综合得分微超 GLM-5.3 与 Kimi K3，稳稳站上开源阵营第一梯队。</p>
+  <p>这件事的意义，不只是一个模型。"旗舰模型开源"意味着：企业拿到的不是某个厂商私有 API 的"使用权"，而是一套可以自行部署、自行微调、自行掌控的<strong>完整资产</strong>。对于强调自主可控的政企客户，这是信创 AI 落地的根本前提——没有一个可掌控的强模型，上层应用做得再好，底座也是别人的。</p>
+
+  <h3>信号二：国产算力实现 Day 0 适配，"发布当天即可用"</h3>
+  <p>更关键的是第二个信号。Hy4 发布仅一天后，海光信息宣布旗下深算 DCU 已完成对 Hy4 preview 的 <strong>Day 0 适配</strong>——也就是模型发布当天，即完成推理全流程支持。这并非孤例：2026 年，海光 DCU 已先后完成 Kimi K3、GLM-5.3、腾讯 Hy4 preview、MiniMax H3 等国产头部大模型的 Day 0 适配，实测性能折损控制在 12% 以内，达到商用部署标准。</p>
+  <p>所谓"Day 0 适配"，难度远超"把模型加载进去"。Hy4 的超大规模 MoE 架构（78 层网络中 77 层是专家层，每层 256 个路由专家）、Gated MLA、iHC 等新型结构，对推理框架和底层算子都提出了全新要求。海光靠自研软件栈（DTK、DAS），在 vLLM 框架中接入 FlashMLA 算子，完成了 Attention Sink、KV Cache、并行切分等关键环节的适配，实现了深度推理与直接回答双模式、流式与非流式、多工具并行调用。</p>
+  <p>翻译成 CIO 能听懂的话就是：<strong>国产算力不仅"发布即可用"，而且"发布即好用"</strong>——无需再纠结"国产卡兼容行不行、优化到不到位"，用户直接调用 token，不必关心底座芯片的来源与适配细节。这正是"能用"到"好用"跨越的硬证据。</p>
+
+  <h3>信号三：公募行业首个"信创+AI"全栈合作落地</h3>
+  <p>8 月 28 日，长信基金与腾讯云签署战略合作协议，成为<strong>公募基金行业首家达成"信创+AI 全栈并行"战略合作</strong>的基金公司。这份合作的分量，在于它不再是过去那种"单点试用"——让员工用 AI 写写周报、做个知识问答就宣布"拥抱 AI"——而是一次真正意义上的"体系化作战"。</p>
+  <p>合作的核心是两条腿走路：一边推进核心系统的<strong>国产分布式改造</strong>，以专有云 TCE、国产操作系统 TencentOS、分布式数据库 TDSQL、大数据套件 TBDS，构建从操作系统到上层应用的完整国产技术栈；另一边把 AI 能力从模型、知识库向投研、风控、合规、产品开发等核心业务环节延伸，把场景沉淀为可复用、可治理的企业级 Agent。</p>
+  <p>一个细节最能说明价值：过去基金产品材料的编制，需要业务人员在合同、招募说明书、产品资料概要等多份文件中重复录入、反复核对，平均耗时 2 到 3 天；现在基于统一产品要素和标准模板生成初稿、自动完成跨文档一致性校验，周期缩短到约 2 小时，成熟流程还被固化为可复用的专属技能。这是从"AI 帮忙"到"重写一条工作流"的质变。</p>
+
+  <h2>二、企业落地解读：为什么"信创"从成本项，变成了"竞争力"</h2>
+  <p>过去，很多企业把信创理解成一道"合规成本题"——为了过审、为了达标，不得不换掉成熟的外部方案，忍痛接受性能与体验的降级。但上述三个信号叠加在一起，正在改写这个叙事。</p>
+
+  <h3>信创适配的对象，从"基础软硬件"扩展到"算力+模型"全链路</h3>
+  <p>传统信创适配，测的是 CPU、操作系统、数据库、中间件这条"老栈"。而现在，央国企和关键行业客户部署智能应用，验收对象变成了"国产芯片能不能稳定承载 7700 亿参数模型的推理服务"——算子兼容性、量化精度损失、并发吞吐、长时稳定性、工具调用可靠性，每一项都是新的测试维度。</p>
+  <p>这意味着两件事：其一，<strong>信创的战场在扩大</strong>，谁能先把"国产算力 + 智能模型"的测试与落地能力建起来，谁就吃到这波增量；其二，<strong>评判标准在升级</strong>——客户的要求已从"完成替代"变成"国产化能否稳定承载核心业务"，迁移过程必须可验证、可控制、可回退。</p>
+
+  <h3>从"单点试用"到"体系化落地"，是企业 AI 的下一道分水岭</h3>
+  <p>长信基金的案例之所以值得企业反复琢磨，是因为它点破了一个普遍困境：很多企业搞 AI，卡在"竖井式建设、能力分散"——各部门各自试点、各用各的工具，最后留下一堆孤岛，形不成合力。而真正有效的路径，是像长信那样，把 AI 建设拆成清晰的阶段：先搭平台底层框架，把经营管理、产品管理、投研管理纳入统一体系；再深化能力建设，探索多 Agent 协同与自主迭代；最后覆盖交易执行、合规风控等全链条。</p>
+  <p>这条"先底座、后能力、再深化"的路径，与我们服务政企客户时反复验证的方法论高度一致：<strong>AI 越是要进入核心业务，越需要从"单点"转向"体系化"</strong>——基础设施、模型、知识、应用、治理，五个维度必须协同推进，缺一不可。</p>
+
+  <h2>三、落地清单：企业信创 AI 规划的四步走</h2>
+  <p>基于上面的信号和案例，我们给出一份可以拿去直接对账的信创 AI 落地清单，分四步：</p>
+
+  <h3>第一步：夯实底座——先让信创环境"跑得稳"</h3>
+  <ul>
+    <li>① 确认国产算力芯片（如海光 DCU、昇腾等）已完成目标模型的适配，优先选择有 Day 0 适配记录的"发布即好用"组合；</li>
+    <li>② 国产操作系统、分布式数据库、大数据套件是否全栈就绪，能否支撑高并发与实时分析；</li>
+    <li>③ 迁移过程是否具备可验证、可控制、可回退的工程保障。</li>
+  </ul>
+
+  <h3>第二步：能力试点——用高频场景跑通第一个智能体</h3>
+  <ul>
+    <li>① 从知识问答、公文/材料编制、报表生成这类高频、低风险场景切入，快速验证价值；</li>
+    <li>② 坚持数据不出域，推理与决策在企业内网完成，敏感数据不离开自主可控环境；</li>
+    <li>③ 用真实业务数据做评测，而非只看 demo 效果。</li>
+  </ul>
+
+  <h3>第三步：体系化推广——把"单点工具"升级为"平台能力"</h3>
+  <ul>
+    <li>① 把跑通的流程沉淀为可复用、可治理的企业级 Agent，而非散落各部门的一次性脚本；</li>
+    <li>② 建立统一的企业级 AI 管控体系，覆盖模型、知识库、应用与治理；</li>
+    <li>③ 探索多 Agent 协同与辅助决策，从"工具型智能"向"自主型智能生态"演进。</li>
+  </ul>
+
+  <h3>第四步：守住三条底线——贯穿全程的硬约束</h3>
+  <ul>
+    <li>① <strong>数据不出域</strong>：核心资产与敏感数据始终握在自己手里；</li>
+    <li>② <strong>模型可替换</strong>：业务通过平台调用模型，不直连某一家 API，避免单点依赖；</li>
+    <li>③ <strong>行为可审计</strong>：权限最小化、关键动作留审批、全程日志可溯源。</li>
+  </ul>
+
+  <blockquote>一句话总结：信创 AI 落地，<strong>不是把外部方案换层皮，而是把"自主可控"变成业务竞争力的底座</strong>。底座越稳，上面的智能体才能跑得越快、越安全。</blockquote>
+
+  <h2>四、云安华通视角：LinkClaw 如何做"信创原生"的智能体平台</h2>
+  <p>这正是云安华通做 <strong>LinkClaw</strong> 的出发点。我们不做"再训练一个大模型"的军备竞赛，而是做企业真正握得住、用得稳的智能体平台，核心差异化正在于"信创原生"：</p>
+  <ul>
+    <li><strong>全栈信创适配</strong>：从国产算力、国产操作系统、国产数据库到应用层，LinkClaw 全链路适配信创环境，能进国央企与金融机构的核心业务，而非停留在边缘试点；</li>
+    <li><strong>全私有化部署</strong>：推理与决策在企业内网完成，数据不出域，核心资产始终握在企业自己手里，满足等保与国产化合规要求；</li>
+    <li><strong>模型可替换架构</strong>：平台支持国产主流模型灵活接入与热替换，业务不直连某一家 API，换模型不重写系统，彻底规避单点依赖；</li>
+    <li><strong>本体驱动的知识沉淀</strong>：把企业的私域知识与业务语义沉淀为本地可调用、可溯源的本体层，而不是锁死在某个模型里，换模型、换算力，知识资产不动。</li>
+  </ul>
+  <p>我们想回答的，是 CIO 最关心的那个问题："国产底座上，我的智能体能不能既跑得快，又跑得稳、跑得安全？" 在 LinkClaw 的架构里，答案是"能"——因为从算力到模型到应用，缰绳始终握在企业自己手里。</p>
+
+  <h2>五、结尾：信创 AI 的窗口期，正在从"观望"转向"布局"</h2>
+  <p>回到开头那个 CIO 的问题。我的判断是：2026 年，信创 AI 已经从"要不要做"的合规题，变成了"怎么做得好"的竞争力题。国产旗舰模型开源、国产算力 Day 0 适配、行业首个全栈合作落地，三件事在同一个月里发生，不是巧合，而是产业成熟的信号。</p>
+  <p>早做架构设计的企业，吃的是"自主可控 + 数据主权 + 成本可控"的三重红利；晚做的，补的不只是合规欠账，还有被体系化对手拉开的能力差距。信创不是束缚，而是政企 AI 落地的安全底座——把底座打牢，上面的智能体才能既快又稳地跑起来。</p>
+  <p>如果你想看看"信创 + 私有化部署"在你们行业具体怎么落地，不妨从一次免费的业务场景诊断开始：我们用你真实的业务流程，演示智能体如何在国产底座、数据不出域的前提下跑通第一个场景。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">信创 AI</span>
+    <span class="article-tag">国产算力</span>
+    <span class="article-tag">自主可控</span>
+    <span class="article-tag">私有化部署</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">什么是「信创 AI」？企业为什么要做信创适配？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">信创 AI 指 AI 应用运行在自主可控的国产软硬件底座上——国产 CPU/算力芯片、国产操作系统、国产数据库到上层应用全栈适配。企业做信创适配，一方面满足国央企、金融等行业的国产化合规与等保要求，另一方面避免被单一外部厂商「卡脖子」，把核心业务的数据与算力牢牢握在自己手里。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">国产算力现在能稳定承载旗舰大模型吗？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">能，而且正在从「能用」走向「好用」。以海光 DCU 为例，2026 年已实现腾讯 Hy4、Kimi K3、GLM-5.3 等国产旗舰大模型的 Day 0 适配，即模型发布当天即完成推理全流程支持，实测性能折损控制在商用可接受范围内。这意味着国产算力已具备承载线上核心业务、而非仅跑边缘试点的基础。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业信创 AI 落地应该怎么规划？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">建议分三步：先夯实底座，完成国产算力、操作系统、数据库的信创环境适配；再做能力试点，选 1-2 个高频场景（如知识问答、公文/材料编制）跑通智能体；最后体系化推广，把可复用流程沉淀为平台能力，从单点工具升级为全链路智能。全程坚持数据不出域、模型可替换、行为可审计三条底线。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="gov-enterprise-ai-landing.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-07-08</div>
+        <div class="blog-body">
+          <h4>政企 AI 落地避坑指南：信创适配 + 数据安全合规</h4>
+          <p>拆解政企 AI 落地的三道门槛，给出信创适配踩坑清单与数据安全合规 7 条军规，少走弯路。</p>
+        </div>
+      </a>
+      <a href="model-supply-chain-sovereignty-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-08-04</div>
+        <div class="blog-body">
+          <h4>AI 模型供应链主权危机：中大型企业如何规避"断供"与"信任"双重风险</h4>
+          <p>当头部模型厂商接连爆出数据丑闻、沙箱突破与伙伴反目，AI 模型已成战略资源。附政企选型三张清单。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

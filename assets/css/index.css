@@ -646,3 +646,232 @@
     .hero-actions .btn { width: 100%; max-width: 280px; }
     .product-cta-row { flex-direction: column; align-items: center; }
 }
+
+/* ========== 留资钩子：选型指南下载 ========== */
+.lead-magnet-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+}
+.lead-magnet {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: stretch;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-xl);
+    padding: 44px 48px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+}
+.lm-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--color-primary);
+    background: var(--color-primary-dim);
+    border: 1px solid var(--border-glow);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+.lm-content h2 {
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.4;
+    margin: 0 0 12px;
+    color: var(--text-primary, #fff);
+}
+.lm-content > p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin: 0 0 20px;
+}
+.lm-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+}
+.lm-list li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--text-dim, #cbd5e1);
+}
+.lm-list li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 8px var(--color-primary);
+}
+.lm-form {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    padding: 32px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.lm-form h3 {
+    font-size: 19px;
+    margin: 0 0 6px;
+    color: var(--text-primary, #fff);
+}
+.lm-form-note {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 0 0 20px;
+}
+.lm-form form {
+    display: grid;
+    gap: 12px;
+}
+.lm-form input {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: var(--text-primary, #fff);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+.lm-form input::placeholder {
+    color: var(--text-muted);
+}
+.lm-form input:focus {
+    border-color: var(--color-primary);
+}
+.lm-form .btn {
+    width: 100%;
+    margin-top: 4px;
+    justify-content: center;
+}
+.lm-privacy {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 14px 0 0;
+    text-align: center;
+}
+.lm-success {
+    text-align: center;
+}
+.lm-success p {
+    font-size: 15px;
+    color: var(--color-safe, #22c55e);
+    margin: 0 0 14px;
+}
+.lm-success .btn {
+    width: 100%;
+    justify-content: center;
+}
+@media (max-width: 900px) {
+    .lead-magnet {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 32px 24px;
+    }
+    .lead-magnet-section {
+        padding: 56px 0;
+    }
+}
+
+/* ========== 首页 FAQ 区块 ========== */
+.home-faq-section {
+    padding: 80px 0;
+    background: var(--bg-primary);
+}
+.hf-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 48px;
+}
+.hf-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--color-primary);
+    background: var(--color-primary-dim);
+    border: 1px solid var(--border-glow);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+.hf-head h2 {
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.4;
+    color: var(--text-primary, #fff);
+    margin: 0 0 12px;
+}
+.hf-head h2 em {
+    font-style: normal;
+    color: var(--color-primary);
+}
+.hf-head p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin: 0;
+}
+.hf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+.hf-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg, 16px);
+    padding: 26px 28px;
+}
+.hf-item h3 {
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text-primary, #fff);
+    margin: 0 0 12px;
+}
+.hf-item p {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--text-dim, #cbd5e1);
+    margin: 0;
+}
+.hf-item p strong { color: var(--text-primary, #fff); }
+.hf-more {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+}
+.hf-more a {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+}
+.hf-more a:hover { border-bottom-color: var(--color-primary); }
+@media (max-width: 768px) {
+    .hf-grid { grid-template-columns: 1fr; gap: 16px; }
+    .home-faq-section { padding: 56px 0; }
+    .hf-item { padding: 22px 20px; }
+    .hf-more { gap: 14px; flex-direction: column; align-items: center; }
+}

@@ -52,9 +52,9 @@ Disallow: /admin.html
 Disallow: /admin/
 
 # 禁止抓取系统文件
-Disallow: /*.json$
 Disallow: /mailer_config.json
-Disallow: /data/site-content.js
+# 注意：/data/site-content.js 已放开抓取（该文件承载全站内容数据，
+# 此前 Disallow 导致百度抓取预算大量浪费在此文件上，影响子页面发现）
 
 # 禁止抓取临时文件
 Disallow: /tmp/
