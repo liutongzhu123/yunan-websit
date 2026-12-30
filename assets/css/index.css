@@ -915,3 +915,11 @@
   .bl-card:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.bl-card,.bl-cta{transition:none}.bl-card:hover{transform:none}}
+
+/* 三卡双触发点：标题区 + CTA 区均可点击 */
+.bl-top{display:block;color:inherit;text-decoration:none;border-radius:var(--radius-sm);transition:var(--transition)}
+.bl-top:hover h3{color:var(--color-primary)}
+.bl-2 .bl-top:hover h3{color:var(--color-safe)}
+.bl-3 .bl-top:hover h3{color:var(--color-accent)}
+.bl-top:hover .bl-en{opacity:.75}
+.bl-top:focus-visible,.bl-cta:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}

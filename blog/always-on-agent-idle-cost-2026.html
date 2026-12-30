@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>常驻智能体的账单真相：从「一直跑」到「事件唤醒」，企业 AI 的计费口径正在重写 | 云安华通</title>
   <meta name="description" content="Anthropic 公开全天候智能体五原语架构，微软 Azure 推智能体休眠快照、闲置近乎零计费，谷歌 Agent Compute Engine 早已按 microVM 暂停计费。常驻智能体大部分时间在睡觉，「一直跑」的计费模型正在被事件驱动 + 按量计费替换。本文拆解单位任务成本怎么算、哪些任务不能休眠、信创私有化下这套架构如何落地，附六条可写进合同的验收条款。">
-  <meta name="keywords" content="常驻智能体,事件驱动架构,智能体闲置成本,按量计费,单位任务成本,智能体TCO,信创私有化部署,LinkClaw">
+  <meta name="keywords" content="常驻智能体,事件驱动架构,智能体闲置成本,按量计费,单位任务成本,智能体TCO,信创私有化部署,DeepTalk">
   <meta name="applicable-device" content="pc,mobile">
   <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
   <link rel="canonical" href="https://www.yunanht.com/blog/always-on-agent-idle-cost-2026.html">
@@ -28,7 +28,7 @@
   },
   "telephone": "400-038-0805",
   "email": "sales@yunanht.com",
-  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "description": "企业级AI智能体开发平台云安华通 DeepTalk 企业智能体品牌与 AI 安全落地服务提供商，深耕国央企市场",
   "foundingDate": "2020"
 }
   </script>
@@ -259,7 +259,8 @@
     </a>
     <div class="nav-links" id="navLinks">
       <a href="../index.html" class="nav-link">首页</a>
-      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../index.html#business-lines" class="nav-link">业务板块</a>
+      <a href="../products/linkclaw.html" class="nav-link">解决方案</a>
       <a href="../services.html" class="nav-link">服务</a>
       <a href="../cases.html" class="nav-link">案例</a>
       <a href="index.html" class="nav-link active">洞察</a>
@@ -560,7 +561,7 @@
 
   <p>回到开头那家投资集团的问题。我们最后给的不是一张折扣单，而是一次架构改造：把 12 个智能体从「常驻容器」改成「事件收件箱 + 定时器 + 快照休眠 + 发件箱」四件套，同时把凭证从配置文件里挪到一个独立的凭证代理后面。三周后重新出的账单，资源占用降到了原来的三成多一点，而 12 个场景的响应时效没有一个超出原定 SLA。</p>
 
-  <p>这套做法在 LinkClaw 上是这样落地的：</p>
+  <p>这套做法在 DeepTalk 上是这样落地的：</p>
 
   <ul>
     <li><strong>事件收件箱作为唯一真实数据源</strong>：外部系统的 Webhook、企业内部的定时任务、审批回执，全部入同一张持久化表，工作进程按序消费；崩溃不丢事件，并发不打架。</li>
@@ -580,7 +581,7 @@
     <span class="article-tag">单位任务成本</span>
     <span class="article-tag">按量计费</span>
     <span class="article-tag">信创私有化</span>
-    <span class="article-tag">LinkClaw</span>
+    <span class="article-tag">DeepTalk</span>
   </div>
 
 </article>
@@ -646,7 +647,7 @@
       </div>
       <div class="footer-links">
         <h4>产品与服务</h4>
-        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../products/linkclaw.html">云安华通 DeepTalk 平台</a>
         <a href="../services.html#dev">智能体开发</a>
         <a href="../services.html#consulting">落地咨询</a>
         <a href="../services.html#training">安全培训</a>

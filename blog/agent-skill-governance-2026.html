@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>从「装得上」到「算得清」：20 万个技能上架之后，企业智能体的第三条采购线 | 云安华通</title>
   <meta name="description" content="2026 年 11 月，腾讯披露 WorkBuddy 开放平台上架 Skills 超 20 万个、伙伴超 5 万家；英伟达开源 SkillEvaluator，用静态校验、语义去重、带/不带技能实跑对照三层门禁，把「技能到底有没有用」量成可复现的差值 Skill Lift；同一周 DeepSeek 把模型调用触发的搜索抓取改回免费、Claude Code 的 Code Mode 让 token 降七成而账单只降一成多。本文从企业采购与验收视角拆解：技能层为什么正在变成继模型、算力之后的第三条采购线，三级门禁怎么接进 CI，单位任务成本怎么算，信创私有化环境下的技能仓怎么建。">
-  <meta name="keywords" content="智能体技能,Skill Lift,技能准入,智能体单位任务成本,私有化技能库,信创智能体平台,Agent Skills,技能门禁,LinkClaw">
+  <meta name="keywords" content="智能体技能,Skill Lift,技能准入,智能体单位任务成本,私有化技能库,信创智能体平台,Agent Skills,技能门禁,DeepTalk">
   <meta name="applicable-device" content="pc,mobile">
   <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
   <link rel="canonical" href="https://www.yunanht.com/blog/agent-skill-governance-2026.html">
@@ -19,7 +19,7 @@
   "alternateName": "云安华通",
   "url": "https://www.yunanht.com",
   "logo": "https://www.yunanht.com/assets/images/logo.png",
-  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "description": "企业级AI智能体开发平台云安华通 DeepTalk 企业智能体品牌与 AI 安全落地服务提供商，深耕国央企市场",
   "foundingDate": "2020",
   "address": {
     "@type": "PostalAddress",
@@ -224,7 +224,8 @@
     </a>
     <div class="nav-links" id="navLinks">
       <a href="../index.html" class="nav-link">首页</a>
-      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../index.html#business-lines" class="nav-link">业务板块</a>
+      <a href="../products/linkclaw.html" class="nav-link">解决方案</a>
       <a href="../services.html" class="nav-link">服务</a>
       <a href="../cases.html" class="nav-link">案例</a>
       <a href="index.html" class="nav-link active">洞察</a>
@@ -463,7 +464,7 @@
 
   <p>生态侧已经有可以参考的做法。<strong>OpenClaw 在 ClawHub 上给每个技能挂了 Evals tab，直接展示「带技能 / 不带技能」的对比结果</strong>；Nous Research 在 Hermes Agent 的安装流程里接了 SkillSpector 做预装扫描（PII、Unicode 走私、脚本 lint、许可证、安全，29 项测试全过，单次扫描约 1.4–1.5 秒）。这两件事的共同点是：<strong>把「可信」从一句声明，变成一份可查的记录。</strong></p>
 
-  <p>我们在 LinkClaw 上做的是同一件事的三层版本：<strong>技能入库前过静态检查与安全扫描（Tier 1 等价物）→ 入库时做跨目录语义去重（Tier 2 等价物）→ 上线前用客户真实任务跑一次带/不带技能的对照（Tier 3 等价物）</strong>，整条链在内网闭环，扫描器与沙箱随平台一起交付。原因很简单：如果客户拿不到「这个技能提升了多少」的证据，那 20 万个技能对他而言就只是 20 万个待验证的风险项。</p>
+  <p>我们在 DeepTalk 上做的是同一件事的三层版本：<strong>技能入库前过静态检查与安全扫描（Tier 1 等价物）→ 入库时做跨目录语义去重（Tier 2 等价物）→ 上线前用客户真实任务跑一次带/不带技能的对照（Tier 3 等价物）</strong>，整条链在内网闭环，扫描器与沙箱随平台一起交付。原因很简单：如果客户拿不到「这个技能提升了多少」的证据，那 20 万个技能对他而言就只是 20 万个待验证的风险项。</p>
 
   <h2>九、三个必须提醒的风险</h2>
 
@@ -491,7 +492,7 @@
     <span class="article-tag">技能准入</span>
     <span class="article-tag">单位任务成本</span>
     <span class="article-tag">私有化部署</span>
-    <span class="article-tag">LinkClaw</span>
+    <span class="article-tag">DeepTalk</span>
   </div>
 
 </article>
@@ -590,7 +591,7 @@
       </div>
       <div class="footer-links">
         <h4>产品与服务</h4>
-        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../products/linkclaw.html">云安华通 DeepTalk 平台</a>
         <a href="../services.html#dev">智能体开发</a>
         <a href="../services.html#consulting">落地咨询</a>
         <a href="../services.html#training">安全培训</a>

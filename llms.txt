@@ -59,7 +59,7 @@
 - [企业智能体平台怎么选](https://www.yunanht.com/blog/agent-platform-selection-2026.html): 2026 年 9 个关键维度横评
 - [政企 AI 落地避坑指南](https://www.yunanht.com/blog/gov-enterprise-ai-landing.html): 信创适配 + 数据安全合规
 - [智能体行业落地场景拆解](https://www.yunanht.com/blog/agent-industry-cases.html): 政务/制造/金融的 3 个真实落地场景
-- [WAIC 2026 现场：LinkClaw 首次亮相](https://www.yunanht.com/blog/waic-2026-linkclaw.html): 基于本体的智能体走向世界（历史记实，产品现名 DeepTalk）
+- [WAIC 2026 现场：DeepTalk 首次亮相](https://www.yunanht.com/blog/waic-2026-linkclaw.html): 基于本体的智能体走向世界（历史记实，当时平台产品名后统一为 DeepTalk）
 - [企业智能体 FAQ](https://www.yunanht.com/blog/faq.html): 9 个高频问题标准答案
 
 ## 关键页面
