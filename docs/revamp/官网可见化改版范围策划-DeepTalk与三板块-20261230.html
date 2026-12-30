@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>官网可见化改版范围策划 · LinkClaw→DeepTalk 与三板块 · 2026-12-30</title>
+<style>
+:root{
+  --navy-1:#0a2547; --navy-2:#123c78; --navy-3:#1d63b8;
+  --ink:#1b2733; --ink-2:#4a5a6a; --ink-3:#79889a;
+  --line:#e2e8f0; --bg:#f4f7fb; --card:#ffffff;
+  --good:#0f8a5f; --good-bg:#e8f7f0;
+  --bad:#d13b3b; --bad-bg:#fdecec;
+  --flat:#6b7a8d; --flat-bg:#eef2f7;
+  --amber:#b8730a; --amber-bg:#fff4e0;
+  --violet:#6b46a8; --violet-bg:#f2ecfb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 70px}
+header{background:linear-gradient(125deg,var(--navy-1) 0%,var(--navy-2) 48%,var(--navy-3) 100%);
+  color:#fff;padding:42px 0 38px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-90px;top:-120px;width:420px;height:420px;
+  background:radial-gradient(circle,rgba(255,255,255,.13),transparent 68%);border-radius:50%}
+header .wrap{position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#a9cdf5;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+h1{font-size:30px;font-weight:700;letter-spacing:.5px;margin-bottom:10px;line-height:1.35}
+.sub{font-size:14px;color:#c8dcf3;max-width:900px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  padding:5px 13px;border-radius:20px;font-size:12.5px;color:#eaf3ff}
+.verdict{background:var(--card);border-radius:14px;box-shadow:0 4px 22px rgba(10,37,71,.09);
+  margin-top:-22px;position:relative;z-index:2;padding:26px 28px;border:1px solid var(--line)}
+.verdict h2{font-size:17px;margin-bottom:16px;color:var(--navy-1)}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.v-item{border-left:4px solid var(--flat);background:var(--flat-bg);border-radius:0 8px 8px 0;padding:14px 16px}
+.v-item.bad{border-color:var(--bad);background:var(--bad-bg)}
+.v-item.good{border-color:var(--good);background:var(--good-bg)}
+.v-item .q{font-size:12px;color:var(--ink-3);margin-bottom:5px;font-weight:600}
+.v-item .a{font-size:15.5px;font-weight:700;color:var(--navy-1);line-height:1.45}
+.v-item .d{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 14px;text-align:center}
+.kpi .n{font-size:25px;font-weight:750;color:var(--navy-2);letter-spacing:-.5px;line-height:1.2}
+.kpi .n.bad{color:var(--bad)} .kpi .n.good{color:var(--good)} .kpi .n.flat{color:var(--flat)}
+.kpi .l{font-size:11.5px;color:var(--ink-2);margin-top:7px;line-height:1.45}
+.kpi .b{font-size:10.5px;color:var(--ink-3);margin-top:4px}
+section{margin-top:34px}
+h2.sec{font-size:19px;color:var(--navy-1);margin-bottom:6px;display:flex;align-items:center;gap:9px}
+h2.sec::before{content:"";width:4px;height:19px;background:var(--navy-3);border-radius:2px}
+.sec-note{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+  box-shadow:0 2px 10px rgba(10,37,71,.04);margin-bottom:14px}
+.card h3{font-size:15px;color:var(--navy-1);margin-bottom:11px;line-height:1.5}
+.card p{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.card ul,.card ol{margin:6px 0 10px 20px;font-size:13px;color:var(--ink-2)}
+.card li{margin-bottom:6px}
+.lead{background:linear-gradient(100deg,#eef5ff,#f7fbff);border:1px solid #cfe0f5;border-left:4px solid var(--navy-3);
+  border-radius:0 10px 10px 0;padding:16px 20px;font-size:13.5px;color:var(--ink);margin-bottom:16px}
+.lead strong{color:var(--navy-1)}
+.warn{background:var(--amber-bg);border:1px solid #f0d9a8;border-left:4px solid var(--amber);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:13px;color:#7a4d05;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f0f4fa;color:var(--navy-1);font-weight:650;text-align:left;padding:11px 12px;
+  border-bottom:2px solid #d9e3f0;white-space:nowrap;font-size:12.5px}
+td{padding:10px 12px;border-bottom:1px solid #eef2f7;vertical-align:top;color:var(--ink-2)}
+tbody tr:hover{background:#f8fbff}
+td:first-child{color:var(--ink);font-weight:550}
+td strong{color:var(--navy-1)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:650;white-space:nowrap}
+.tag.good{background:var(--good-bg);color:var(--good)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.flat{background:var(--flat-bg);color:var(--flat)}
+.tag.amber{background:var(--amber-bg);color:var(--amber)}
+.tag.violet{background:var(--violet-bg);color:var(--violet)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;background:#f1f5fa;
+  border:1px solid #e3eaf3;border-radius:4px;padding:1px 5px;color:#1d4f8c;word-break:break-all}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.pane h3{font-size:14.5px;color:var(--navy-1);margin-bottom:10px}
+.pane p,.pane li{font-size:12.5px;color:var(--ink-2)}
+.pane ul{padding-left:18px}.pane li{margin-bottom:5px}
+.pane.before{border-top:3px solid var(--bad)}
+.pane.after{border-top:3px solid var(--good)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.bcard::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:var(--navy-3)}
+.bcard.b2::before{background:var(--good)} .bcard.b3::before{background:var(--violet)}
+.bcard .no{font-size:11px;letter-spacing:1px;font-weight:700;color:var(--ink-3);margin-bottom:7px}
+.bcard h3{font-size:16px;color:var(--navy-1);margin-bottom:4px;line-height:1.45}
+.bcard .en{font-size:11.5px;color:var(--ink-3);margin-bottom:11px}
+.bcard .ac{background:#f5f9ff;border-left:3px solid var(--navy-3);border-radius:0 6px 6px 0;
+  padding:9px 11px;font-size:12.5px;color:var(--ink);margin-bottom:11px;line-height:1.75}
+.bcard ul{padding-left:17px;margin-bottom:11px}
+.bcard li{font-size:12.5px;color:var(--ink-2);margin-bottom:4px}
+.bcard .cta{font-size:12px;color:var(--navy-2);border-top:1px dashed var(--line);padding-top:10px}
+.bcard .cta b{color:var(--navy-1)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  font-size:13px;color:var(--ink);background:#fff;outline:none;font-family:inherit}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(29,99,184,.1)}
+.toolbar input{flex:1;min-width:190px}
+.chip{font-size:12px;color:var(--ink-3)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px;position:relative}
+.step .p{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--navy-3);margin-bottom:6px}
+.step h3{font-size:14px;color:var(--navy-1);margin-bottom:8px}
+.step p{font-size:12px;color:var(--ink-2);line-height:1.7}
+.step .o{margin-top:9px;font-size:11.5px;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:8px}
+.foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+@media(max-width:900px){
+  .verdict-grid,.grid2,.grid3,.board,.steps{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+}
+@media print{body{background:#fff}.toolbar{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Scope Re-Planning · Brand Rename + Visible Business Lines</div>
+    <h1>官网可见化改版 · 修改范围策划</h1>
+    <p class="sub">把 LinkClaw 统一更名为 DeepTalk，并把三大业务板块做成首页肉眼可见的骨架。本轮只交付「改哪些、不改哪些、按什么顺序、怎么验」，不改任何线上文件。</p>
+    <div class="meta">
+      <span>方案日期：2026-12-30</span>
+      <span>站点：www.yunanht.com</span>
+      <span>关联站：opc.yunanht.com</span>
+      <span>上游依据：官网GEO引流整改方案-20261230 / llms.txt</span>
+      <span>v2 定案版 · 三项已拍板</span>
+      <span>品牌层级：DeepTalk 涵盖三板块</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="verdict">
+    <h2>一句话结论：这两件事其实是同一件事</h2>
+    <div class="verdict-grid">
+      <div class="v-item bad">
+        <div class="q">当前问题（12-30 GEO 方案里的「根因 01」）</div>
+        <div class="a">实体六套叙事，人和 AI 都认不出</div>
+        <div class="d">官网正式 56 页里 LinkClaw 出现 489 次，DeepTalk 出现 <b>0 次</b>，「三大板块」出现 <b>0 次</b>。AI 抓不到「云安华通 = 谁、做什么」，人刷新首页也只看到旧的单一产品叙事。</div>
+      </div>
+      <div class="v-item good">
+        <div class="q">改名的正确做法</div>
+        <div class="a">不是全局替换，是分层收敛</div>
+        <div class="d">LinkClaw 同时是「品牌文字」「URL 文件名」「历史事实」「后台数据源」「档案文档」五种东西，一刀切替换会丢收录、改错历史、被后台导出回滚。</div>
+      </div>
+      <div class="v-item good">
+        <div class="q">「看得见」的最小充分动作</div>
+        <div class="a">首屏 + 一个三板块区块 + 导航入口</div>
+        <div class="d">不必做整站视觉改版，也不必等 3 个板块落地页建完；用真实存在的 URL 承接，P0 一次上线就能让「刷新可见」，且零死链。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n bad">489</div><div class="l">官网正式页 LinkClaw 次数</div><div class="b">命中 50 / 56 页</div></div>
+    <div class="kpi"><div class="n flat">864</div><div class="l">全库 LinkClaw 次数</div><div class="b">命中 84 文件</div></div>
+    <div class="kpi"><div class="n bad">0</div><div class="l">正式页 DeepTalk 次数</div><div class="b">三大板块同为 0</div></div>
+    <div class="kpi"><div class="n">46</div><div class="l">共用静态导航的页面</div><div class="b">导航是硬编码 HTML</div></div>
+    <div class="kpi"><div class="n amber" style="color:var(--amber)">3</div><div class="l">含 linkclaw 的已收录 URL</div><div class="b">sitemap 共 48 URL</div></div>
+    <div class="kpi"><div class="n">7</div><div class="l">title 含 LinkClaw 的页面</div><div class="b">SEO 最高优先</div></div>
+  </div>
+
+  <div class="lead" style="margin-top:18px"><b>三项拍板结果（2026-12-30 19:48）· 本文据此定案</b><br>
+  ① URL 与文件名<b>本轮不动</b>（3 条已收录路径保留，301 迁移推迟到 P3）；② 三板块对外短名与顺序<b>通过</b>：「本体智能体解决方案 / OPC 园区智能化运营平台 / FDE 培训体系」；③ <b>DeepTalk 升格为涵盖三板块的上层品牌</b>——实体词典、首页 H1、Answer Capsule、llms 与 schema 的品牌层级已按此重排（见裁决 1、第五节、第六节）。</div>
+
+  <!-- 一 -->
+  <section>
+    <h2 class="sec">一、与既有方案的关系：继承什么，作废什么</h2>
+    <div class="sec-note">避免三套策划案同时生效、互相打架。本文是 12-30 GEO 整改方案的「可见化与品牌收敛」实施范围细化，不是新的一份总体改版案。</div>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>既有文档 / 资产</th><th>关系</th><th>本轮处理</th></tr></thead>
+        <tbody>
+          <tr><td>《官网GEO引流整改方案-20261230》</td><td><span class="tag good">继承为总纲</span></td><td>「实体 → 问题 → 证据 → 转化」四层、三板块 GEO 意图地图、P0/P1/P2 分期继续有效；本文把其中「根因 01 实体层」落成具体文件清单。</td></tr>
+          <tr><td>《板块1-政务本体应用案例集-20261230》v2 定案版</td><td><span class="tag good">继承</span></td><td>12 篇十一要素、6 个通用行业域、<code>/solutions/government/{slug}/</code> URL 定案都不变；它们是 P2 的内容，不进 P0 范围。</td></tr>
+          <tr><td>《素材核查与案例矩阵补位》等 5 份讨论底稿</td><td><span class="tag good">继承</span></td><td>口径红线继续生效：客户名单全部不出现、方案 ≠ 验收、指标标口径。改品牌时不得顺手改这些结论。</td></tr>
+          <tr><td>《官网改版总体策划案-20261109》（数字员工系统）</td><td><span class="tag bad">作废，未实施</span></td><td>11-09 版未落地，且定位已两次转向；本次不使用其视觉与栏目方案。</td></tr>
+          <tr><td>phase1/2/3 三份专家稿</td><td><span class="tag flat">仅继承技术路线</span></td><td>只继承「原地演进、不引入框架/构建链、git tag 分期回滚」；「LinkClaw 退居幕后、<code>/product/</code> 301」那条按本文第三条裁决重定。</td></tr>
+          <tr><td>12-30 已上线的 llms 互链 / opc 政策站 / 百度推送</td><td><span class="tag good">保护，不推翻</span></td><td>新品牌名要写进已有 llms.txt 与实体词典，但已上线的 56 URL 推送链路、验证码、互链、robots 指令保持不动。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 二 -->
+  <section>
+    <h2 class="sec">二、现状核查：LinkClaw 的五种身份，决定五套改法</h2>
+    <div class="sec-note">核查口径：本地项目根（与线上 index.html / llms.txt 的 MD5 已核对一致），排除 frontend / artifacts / .git；「正式页」指顶层 + blog + products + resources 共 56 个 HTML。</div>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>层</th><th>身份</th><th>主要落点（实测次数）</th><th>本轮裁决</th><th>理由 / 风险</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="tag good">L1</span></td><td><b>品牌文字与 SEO 元数据</b></td>
+            <td>7 个页面 title；首页 description / keywords / og / Answer Capsule / H1 副行 / 主 CTA / 产品展示区 H2；产品页 SoftwareApplication、BreadcrumbList、Brand；<code>llms.txt</code>(11)、<code>llms-full.txt</code>(18)、<code>ai.txt</code>(1)</td>
+            <td><b>必改，P0 全量</b></td>
+            <td>这是 AI 与搜索读到的「自我介绍」，也是人眼首屏所见。不改则改名等于没发生。</td>
+          </tr>
+          <tr>
+            <td><span class="tag amber">L2</span></td><td><b>URL 与文件名</b></td>
+            <td><code>products/linkclaw.html</code>、<code>products/linkclaw-vs.html</code>、<code>linkclaw-vs.html</code>（根）、<code>blog/waic-2026-linkclaw.html</code>；sitemap 3 条 URL；服务器推送脚本 22 URL 清单中 3 条</td>
+            <td><b>本轮不动</b>（详见裁决 3）</td>
+            <td>已进 sitemap、百度每日推送、已有外部引用。改名期动 URL 会重置收录信号；DeepTalk 是同一产品更名，不是新品发布。</td>
+          </tr>
+          <tr>
+            <td><span class="tag violet">L3</span></td><td><b>后台数据源（运行时真源）</b></td>
+            <td><code>data/site-content.js</code>(20) / <code>site-content.json</code>(19) / <code>admin.html</code>(6) / <code>data/gen.py</code>(19) / <code>build_json.py</code>(17)；大量页面通过 <code>site-render.js</code> 做 <code>data-bind</code> 绑定</td>
+            <td><b>必改，P0 同步</b></td>
+            <td class="num"><b>最容易漏的一层</b>：admin 后台可「导出 site-content.js」覆盖线上，不同步就会在以后某次后台操作把旧品牌名回滚回来；localStorage 草稿机制也有覆盖风险。</td>
+          </tr>
+          <tr>
+            <td><span class="tag flat">L4</span></td><td><b>博客正文中的历史叙述</b></td>
+            <td>40+ 篇博客约 380 次；典型：<code>blog/waic-2026-linkclaw.html</code>(35，WAIC 2026 参展记实)、<code>blog/faq.html</code>(28)、<code>blog/agent-platform-selection-2026.html</code>(17)、<code>blog/rss.xml</code>(10)</td>
+            <td><b>分级改，P1</b></td>
+            <td>正文里「当时叫 LinkClaw」属历史事实，硬改成 DeepTalk 会失真；但页面模板区（导航 / footer / 推荐阅读 / 版权 / schema 里的产品名）必须改。FAQ 与选型文的「现在叫什么」类问答必须改。</td>
+          </tr>
+          <tr>
+            <td><span class="tag flat">L5</span></td><td><b>档案、报告与策划稿</b></td>
+            <td><code>P1-GEO-optimization-plan.md</code>(26)、<code>seo-geo-audit-report.md</code>(24)、<code>geo-content-templates.md</code>(19)、<code>官网流量回访报告-20261108.*</code>、<code>baidu-baike-linkclaw.md</code>、<code>docs/revamp/*</code>、<code>公众号文章/*</code>、<code>云安华通对外介绍.html</code> 等外来资料</td>
+            <td><b>不改（历史档案）</b></td>
+            <td>这些是决策留痕与外部资料，改了反而丢失溯源能力；只需在新策划里标注「LinkClaw 为 DeepTalk 曾用名」。百度百科词条草稿若已提交，另按百科更名流程走，不属官网范围。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>顺带发现的存量不一致（本轮一并处理，不扩大范围）</b>：本地 <code>baidu-push.sh</code> 仍是 17 URL 老版，服务器 <code>/usr/share/nginx/html/baidu-push.sh</code> 已是 22 URL 版（<code>START=((TODAY*6)%22)</code>）。改推送清单前必须先把本地追平，否则一次提交会把线上推送脚本退回旧版。</div>
+  </section>
+
+  <!-- 三 -->
+  <section>
+    <h2 class="sec">三、五条关键裁决（范围的边界就在这里）</h2>
+    <div class="sec-note">这五条决定「改多少」，也是后面范围表的依据。每条都给了可执行的替代方案与代价。</div>
+
+    <div class="card">
+      <h3>裁决 1 · DeepTalk 是「涵盖三板块的上层品牌」，不是公司名，也不是某一款平台产品 <span class="tag violet">已定案</span></h3>
+      <p>按你的第 3 条拍板，品牌层级整体升格：DeepTalk 从「原 LinkClaw 平台产品名」上移为云安华通旗下覆盖三大业务板块的品牌，本体（Ontology）是贯穿三板块的方法论内核。实体词典必须一次写死，否则会重演「六套叙事」：</p>
+      <div class="scroll"><table>
+        <thead><tr><th>层级 / 实体</th><th>标准写法</th><th>与 DeepTalk 的关系</th><th>禁止写法</th></tr></thead>
+        <tbody>
+          <tr><td>公司主体</td><td>北京云安华通科技有限公司 / 云安华通</td><td>DeepTalk 品牌的持有与运营主体</td><td>「DeepTalk 公司」「用 DeepTalk 代替公司名」</td></tr>
+          <tr><td><b>上层品牌</b></td><td><b>DeepTalk</b>（前身平台产品名 LinkClaw）</td><td><b>涵盖三大业务板块的整体品牌</b>；2026-12 起统一对外使用</td><td>把 DeepTalk 写成只等于某款平台/只等于板块①</td></tr>
+          <tr><td>方法论内核</td><td>本体 / Ontology</td><td>贯穿 DeepTalk 三板块的知识组织与推理方法</td><td>把 ontology 写成产品名或第四板块</td></tr>
+          <tr><td>板块 ①</td><td>本体智能体解决方案（Ontology + DeepTalk）</td><td>DeepTalk 品牌下的产品能力与行业 know-how；原 LinkClaw 平台能力归入此处</td><td>只写「DeepTalk 产品」丢掉 6 个行业域</td></tr>
+          <tr><td>板块 ②</td><td>OPC 园区智能化运营平台</td><td><b>DeepTalk 品牌下的板块②</b>，由 DeepTalk 平台能力开发</td><td>写成与 DeepTalk 无关的独立公司/独立品牌</td></tr>
+          <tr><td>板块 ③</td><td>FDE 培训体系</td><td><b>DeepTalk 品牌下的方法论与人才体系</b></td><td>写成「DeepTalk 的一个培训模块」</td></tr>
+          <tr><td>前身名称</td><td>LinkClaw</td><td>DeepTalk 品牌的前身平台产品名，仅作曾用名 / <code>alternateName</code> 保留</td><td>在可见文案里继续当现用产品名</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px">对外统一短句（供首页 / llms / schema 复用）：<b>「DeepTalk 是云安华通旗下以本体（Ontology）为核心的企业智能体品牌，涵盖本体智能体解决方案、OPC 园区智能化运营平台与 FDE 培训体系三大业务板块；原平台产品 LinkClaw 为其前身名称。」</b></p>
+    </div>
+
+    <div class="card">
+      <h3>裁决 2 · 更名靠「实体消歧」，不靠把旧名从互联网上抹掉</h3>
+      <p>AI 引擎需要的是别名等价关系，不是突然出现一个陌生新词。因此 <code>LinkClaw</code> 作为 <code>alternateName</code> / 曾用名必须保留在机器可读层，只从<b>可见文案</b>里退场：</p>
+      <ul>
+        <li><code>llms.txt</code> 首行改 <code># 云安华通 DeepTalk</code>，紧接一段实体消歧说明：「DeepTalk 为云安华通旗下涵盖三板块的上层品牌，其前身平台产品名为 LinkClaw，2026-12 起统一使用 DeepTalk」；</li>
+        <li>首页 Organization JSON-LD 增加 <code>alternateName</code> / <code>knowsAbout</code>，并在 <code>Brand</code> 层登记 DeepTalk 品牌与三板块归属；产品页 SoftwareApplication（板块①能力底座）增加 <code>alternateName: "LinkClaw"</code>、<code>Brand.name</code> 改 DeepTalk；</li>
+        <li><code>llms-full.txt</code> 把「LinkClaw 产品定义」章改名为「DeepTalk 产品定义（原 LinkClaw）」，保留内容但标沿革；</li>
+        <li>FAQ 增一条「DeepTalk 和 LinkClaw 是什么关系」，用标准答案承接旧词搜索流量，这是改名期最容易被 AI 引用的问句。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>裁决 3 · <span style="color:var(--amber)">URL 与文件名本轮一律不动（最重要的一条）</span></h3>
+      <div class="grid2" style="margin-top:10px">
+        <div class="pane before">
+          <h3>备选：同步迁 URL + 301</h3>
+          <p>新建 <code>products/deeptalk.html</code> 等，Nginx 加 <code>rewrite</code> 把旧路径 301 到新路径，同时改 sitemap、canonical、22 URL 推送脚本、46 页内链、外部已收录链接。</p>
+          <ul><li>代价：权重传递有周期；百度已收录的 3 个 URL 需重新观察；301 配置与宝塔面板可能冲突；一次改 5 类配置，回滚面变大。</li><li>与「先让人看见」的目标无关，属于纯技术洁癖。</li></ul>
+        </div>
+        <div class="pane after">
+          <h3>推荐：路径不动，只改显示名与实体层</h3>
+          <p>URL 保留，页面 title / H1 / 正文 / schema 全部显示 DeepTalk；用 <code>alternateName</code> 让 AI 建立等价；把语义化 URL 迁移放到 P3，等三板块落地页上线、收录稳定后再评估。</p>
+          <ul><li>收益：48 条 sitemap URL、每日百度推送、opc 互链、验证码全部零改动，改名当天即可上线可回滚。</li><li>用户可见的只是浏览器地址栏里一个历史路径，不影响品牌呈现。</li></ul>
+        </div>
+      </div>
+      <p style="margin-top:10px"><b>唯一例外</b>：新增页面一律用新语义命名（如 <code>/solutions/</code>、<code>/fde/</code>），不再产生新的 linkclaw 路径。</p>
+    </div>
+
+    <div class="card">
+      <h3>裁决 4 · 导航只加「一个入口」，不做 46 页批量重排</h3>
+      <p>现有 46 个页面把 <code>&lt;nav class="navbar"&gt;</code> 硬编码在各页，全站重排导航成本高、风险大，且会与后台 <code>site-content.js</code> 的 navigation 数组产生两份真源。做法：</p>
+      <ul>
+        <li>P0：只在<b>首页</b>把「产品」一项改为「解决方案」（指向新板块区块锚点 <code>#business-lines</code>），并新增一条「业务板块」入口；其他页不动；</li>
+        <li>P1：用一个幂等脚本给 46 页统一追加同一条 <code>href="index.html#business-lines"</code> 的导航项（幂等、可回滚、单点改动），不重排现有顺序；</li>
+        <li>移动端折叠菜单沿用现有 <code>mobileMenuBtn</code>，不新增交互组件。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>裁决 5 · 三板块的 CTA 只指向「真实存在且 200」的页面</h3>
+      <p>目前只有板块 ① 有正式产品页；板块 ② 只有一个已上线的政策测算站；板块 ③ 完全没有落地页。为了「立刻可见且零死链」，P0 采用过渡承接，等 P2 板块页建成再换 CTA：</p>
+      <div class="scroll"><table>
+        <thead><tr><th>板块</th><th>已有可用落点（实测 200）</th><th>P0 过渡 CTA</th><th>P2 正式 CTA</th></tr></thead>
+        <tbody>
+          <tr><td>① 本体智能体解决方案</td><td><code>/products/linkclaw.html</code>、<code>/services.html</code>、<code>/cases.html</code>、12 篇策划稿（未上线）</td><td>产品页（页面显示名已改 DeepTalk）</td><td><code>/solutions/</code> 板块总览 + 6 行业页 + 12 篇案例页</td></tr>
+          <tr><td>② OPC 园区平台</td><td><code>https://opc.yunanht.com/calc/</code>、<code>/calc/sitemap.xml</code>、<code>/llms.txt</code>；园区原型为本地 HTML 未上线</td><td>政策口径库（真实、可核验、已有互链）</td><td><code>/opc/</code> 板块页 + 政策库互链</td></tr>
+          <tr><td>③ FDE 培训</td><td><code>/services.html#training</code>、<code>/contact.html</code>、<code>/blog/training-xinchuang-2026.html</code></td><td>培训服务锚点 / 预约咨询</td><td><code>/fde/</code> 板块页 + 课程体系</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- 四 -->
+  <section>
+    <h2 class="sec">四、修改范围总表</h2>
+    <div class="sec-note">按批次 / 层筛选查看。P0 = 让「刷新可见 + 改名生效」的最小充分集；P1 = 全站一致性；P2 = 内容与板块落地页（沿用 12-30 总纲）；不动 = 明确排除。</div>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="搜索文件、动作或理由…">
+      <select id="fb"><option value="">全部批次</option><option value="P0">P0 可见化+改名</option><option value="P1">P1 全站一致</option><option value="P2">P2 内容落地</option><option value="不动">明确不动</option></select>
+      <select id="fl"><option value="">全部层</option><option value="L1">L1 品牌/SEO</option><option value="L2">L2 URL</option><option value="L3">L3 后台数据源</option><option value="L4">L4 博客历史</option><option value="L5">L5 档案</option><option value="NEW">新增资产</option></select>
+      <span class="chip" id="cnt"></span>
+    </div>
+    <div class="card scroll" style="padding:0">
+      <table id="tb">
+        <thead><tr><th style="width:70px">批次</th><th style="width:70px">层</th><th style="width:250px">文件 / 对象</th><th>动作</th><th style="width:230px">验收点</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag good">P0</span></td><td>L1</td><td><code>index.html</code> head</td><td>title / description / keywords / og 全部改「DeepTalk 上层品牌 + 三板块」口径；补 Organization <code>alternateName</code>、<code>knowsAbout</code> 与 Brand 归属；新增 <code>ItemList</code>（三板块，归属 DeepTalk 品牌）</td><td>title 无 LinkClaw；JSON-LD 均可 json.loads</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>L1</td><td><code>index.html</code> Hero</td><td>badge / H1 / desc / Answer Capsule / 两个主 CTA 重写为三板块口径（文案见第五节）</td><td>首屏可见三板块短句；40–60 字 Answer Capsule</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>NEW</td><td><code>index.html</code> 新区块 <code>#business-lines</code></td><td>Hero 之后插入「三大业务板块」三卡区块，含短名 / Answer Capsule / 要点 / 真实 CTA / 6 个行业域标签</td><td>刷新首页无需滚动过深即可见；0 死链</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>L1</td><td><code>index.html</code> 产品展示区 <code>#product</code></td><td>「核心产品 / LinkClaw 智能体开发平台」改为「板块① 能力底座 / DeepTalk 智能体平台」，位置移到三板块区块之后，作为品牌下的能力佐证而非首屏主叙事；注释里的 LinkClaw 一并改</td><td>页面不出现可见的 LinkClaw 字样</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>L1</td><td><code>index.html</code> 导航与 footer</td><td>首页导航「产品」→「解决方案」并加「业务板块」锚点；footer「产品与服务」改三板块三条入口，保留已上线的 OPC 政策测算互链</td><td>锚点可达；footer 链接全 200</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>L1</td><td><code>index.html</code> 首页 FAQ</td><td>6 问中产品相关问答改 DeepTalk，并新增/替换 1 问「DeepTalk 与 LinkClaw 的关系」；同步 FAQPage JSON-LD</td><td>FAQ 文本与 JSON-LD 一致</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>L1</td><td><code>llms.txt</code> / <code>llms-full.txt</code></td><td>首行改「# 云安华通 DeepTalk」并写明「涵盖三板块的上层品牌」；「关于云安华通 / 产品定义 / 核心服务 / 关键页面」章节全部改 DeepTalk；旧名保留为前身平台产品名 / <code>alternateName</code> 与「品牌沿革」标注；「当前业务板块」章节上移到紧随摘要之后</td><td>首行即三板块口径；27 个既有链接仍全 200</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>L1</td><td><code>ai.txt</code></td><td>注释里「云安华通 LinkClaw 企业智能体平台」改 DeepTalk，授权规则不动</td><td>授权语法未变</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>L1</td><td><code>products/linkclaw.html</code>（产品页）</td><td>title / description / keywords / og / H1 / H2「为什么选择」/ BreadcrumbList / SoftwareApplication / Brand / 正文 24 处品牌名改 DeepTalk；补 <code>alternateName</code></td><td>canonical 不变；schema 合法</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>L3</td><td><code>data/site-content.js</code> + <code>.json</code></td><td>navigation / footer / services / cases / architecture / products 内 20 处品牌名改 DeepTalk；<code>products.linkclaw</code> 的<b>键名保持不变</b>（后台绑定依赖，改键会打断 data-bind）</td><td>后台导出覆盖后品牌名不回滚</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>L3</td><td><code>admin.html</code> 后台界面</td><td>「LinkClaw — Hero 区域 / 产品概述」两处面板标题改名；导出逻辑与数据键不动</td><td>后台可正常保存与导出</td></tr>
+          <tr><td><span class="tag good">P0</span></td><td>NEW</td><td><code>assets/css/index.css</code> 追加样式</td><td>新增 <code>.business-lines-*</code> 三卡栅格样式，复用现有 CSS 变量与断点（768/900/1024/1200），不改 <code>style.css</code> tokens</td><td>移动端单列；深色主题变量不变</td></tr>
+          <tr><td><span class="tag amber">P1</span></td><td>L1</td><td>7 个 title 含 LinkClaw 的页面</td><td>除首页与产品页（P0）外，处理 <code>blog/faq.html</code>、<code>blog/agent-platform-private-deployment-selection-2026.html</code>、<code>blog/waic-2026-linkclaw.html</code>、<code>linkclaw-vs.html</code>、<code>products/linkclaw-vs.html</code> 的 title / description / og</td><td>全站 title 零 LinkClaw</td></tr>
+          <tr><td><span class="tag amber">P1</span></td><td>L1</td><td><code>about.html</code>(9) / <code>services.html</code>(20) / <code>cases.html</code>(38) / <code>contact.html</code>(4)</td><td>可见正文、导航、footer、schema 的品牌名改 DeepTalk；案例描述里的客户名与量化成效按既有红线不动</td><td>可见文案零旧名；案例口径未变</td></tr>
+          <tr><td><span class="tag amber">P1</span></td><td>L1</td><td>46 页共用导航</td><td>幂等脚本统一追加「业务板块」锚点项，不重排顺序、不动交互</td><td>46 页导航一致；脚本可重复执行</td></tr>
+          <tr><td><span class="tag amber">P1</span></td><td>L4</td><td>博客模板区 + <code>blog/index.html</code>(9) + <code>blog/rss.xml</code>(10) + <code>build_rss.py</code>(1)</td><td>导航 / footer / 版权 / 推荐阅读 / 站点名 / RSS channel 描述改 DeepTalk；<b>正文历史叙述不改</b>，必要时加一句「现名 DeepTalk」</td><td>RSS 仍可解析；40 篇 URL 不变</td></tr>
+          <tr><td><span class="tag amber">P1</span></td><td>L4</td><td><code>blog/faq.html</code>(28) / <code>blog/agent-platform-selection-2026.html</code>(17)</td><td>「现在叫什么 / 怎么选平台」类问答属当前事实，整篇按 DeepTalk 重写；保留一条更名说明</td><td>无自相矛盾的旧名答案</td></tr>
+          <tr><td><span class="tag amber">P1</span></td><td>L3</td><td><code>data/gen.py</code>(19) / <code>build_json.py</code>(17)</td><td>生成模板中的品牌文案改 DeepTalk，保证以后重建 site-content 不回灌旧名；数据键名不动</td><td>重跑生成脚本产出无旧名</td></tr>
+          <tr><td><span class="tag amber">P1</span></td><td>L2</td><td><code>baidu-push.sh</code>（本地与服务器）</td><td>先把本地 17 URL 版追平到线上 22 URL 版；<b>URL 清单不改</b>，仅同步版本差异，避免提交时回退</td><td>本地与服务器 MD5 一致</td></tr>
+          <tr><td><span class="tag amber">P1</span></td><td>NEW</td><td>三板块实体词典 / 口径卡</td><td>在 <code>llms.txt</code> 落一段标准实体表（裁决 1 的六行），并给所有新页面统一复用；与 opc 站 llms.txt 的互链措辞同步</td><td>两边 llms 表述一致</td></tr>
+          <tr><td><span class="tag violet">P2</span></td><td>NEW</td><td><code>/solutions/</code> 板块①落地页 + 6 行业页</td><td>沿用 12-30 GEO 总纲与 18 槽位分级（A9/B6/C3），12 篇政务案例用 <code>/solutions/government/{slug}/</code> 定案 URL，十一要素模板</td><td>逐页进 sitemap / llms / 百度推送</td></tr>
+          <tr><td><span class="tag violet">P2</span></td><td>NEW</td><td><code>/opc/</code> 板块②落地页</td><td>基于《板块2-OPC园区讨论底稿》六页骨架与「三判据×四类本体×五步闭环」，与政策库双向互链</td><td>与 opc 站 llms 交叉登记</td></tr>
+          <tr><td><span class="tag violet">P2</span></td><td>NEW</td><td><code>/fde/</code> 板块③落地页</td><td>标准 FDE 培训体系、课程模块、面向 OPC 创业者与企业 FDE 的两条路径</td><td>替换 P0 过渡 CTA</td></tr>
+          <tr><td><span class="tag violet">P2</span></td><td>L1</td><td><code>sitemap.xml</code> / llms / 推送脚本</td><td>只在新增页面上线时增补 URL；旧的 3 条 linkclaw URL 保持</td><td>新增 URL 全 200 后再推送</td></tr>
+          <tr><td><span class="tag flat">不动</span></td><td>L2</td><td>3 个已收录 URL + 文件名</td><td>不改路径、不加 301、不改 canonical；P3 再评估迁移</td><td>48 sitemap URL 数不变；推送无 404</td></tr>
+          <tr><td><span class="tag flat">不动</span></td><td>L5</td><td>历史报告 / 策划稿 / 公众号文章 / 百科草稿 / 对外介绍 PPT·PDF</td><td>保留作决策留痕；仅在本策划与 llms 里声明曾用名关系</td><td>文档可溯源</td></tr>
+          <tr><td><span class="tag flat">不动</span></td><td>—</td><td>opc 政策站已上线资产</td><td>验证码 <code>codeva-3XNTDiQw6M</code>、事实层、56 URL sitemap、robots Sitemap 指令、百度推送 cron、部署包全部不动；仅其 footer 与 llms 中的能力措辞改 DeepTalk</td><td>百度站点验证不失效</td></tr>
+          <tr><td><span class="tag flat">不动</span></td><td>—</td><td><code>style.css</code> tokens / 字体 / 构建链</td><td>沿用「原地演进」；不引入 Astro/Next、不改 CSS 变量、不新增构建步骤</td><td>file:// 离线可打开</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 五 -->
+  <section>
+    <h2 class="sec">五、「看得见」的具体长相：首页改造前后</h2>
+    <div class="sec-note">不改整体视觉、不动深色主题与 tokens，只做「首屏换叙事 + 插一个区块 + 两个入口」。</div>
+    <div class="grid2">
+      <div class="pane before">
+        <h3>现在（刷新后看到的）</h3>
+        <ul>
+          <li>Hero：「企业级 AI 智能体平台 / 安全落地 · 私有化部署」+「基于 <b>LinkClaw</b> 架构…」</li>
+          <li>Answer Capsule 整段讲 LinkClaw 智能体操作系统</li>
+          <li>主 CTA「了解 LinkClaw 平台」</li>
+          <li>紧接 <code>#product</code> 单一产品展示区</li>
+          <li>之后是服务 / 合规 / 路径 / 关于 / 优势 / 案例 / 洞察 / 留资 / FAQ / CTA / footer 共 13 个区块</li>
+          <li>三板块仅存在于 <code>llms.txt</code> 末尾一段，人眼在首页完全看不到</li>
+        </ul>
+      </div>
+      <div class="pane after">
+        <h3>改造后（P0 上线即可见）</h3>
+        <ul>
+          <li>Hero：三板块口径 H1 + Answer Capsule（40–60 字，直接给 AI 摘取）</li>
+          <li>主 CTA 改「了解三大业务板块」跳 <code>#business-lines</code>，次 CTA 保留预约咨询</li>
+          <li><b>新增 <code>#business-lines</code> 三大业务板块区块</b>（Hero 之后、产品展示之前）</li>
+          <li>原 <code>#product</code> 降级为「板块① 能力底座」并后移，其余 12 个区块顺序不动</li>
+          <li>导航加「业务板块」锚点、footer 三板块入口，全站可达</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lead" style="margin-top:16px"><b>首屏定案文案（P0 直接采用）</b>：H1「<b>DeepTalk</b> · 以本体为核心的<span style="color:var(--navy-3)">企业智能体品牌</span>」／副行「三大业务板块：本体智能体解决方案 · OPC 园区智能化运营 · FDE 培训体系」；Answer Capsule：「DeepTalk 是北京云安华通科技有限公司旗下以本体（Ontology）为核心的企业智能体品牌，涵盖本体智能体解决方案、OPC 园区智能化运营平台与 FDE 培训体系三大业务板块，覆盖 6 类通用行业域，支持私有化部署与信创适配。」</div>
+
+    <h3 style="font-size:15px;color:var(--navy-1);margin:20px 0 10px">三板块卡片文案骨架（每张都按「实体 → 问题 → 证据 → 转化」写）</h3>
+    <div class="board">
+      <div class="bcard b1">
+        <div class="no">板块 01 · 权威度与证据层</div>
+        <h3>本体智能体解决方案</h3>
+        <div class="en">DeepTalk 板块① · Ontology + 企业智能体解决方案</div>
+        <div class="ac"><b>Answer Capsule：</b>DeepTalk 板块①把行业业务对象、关系、规则与证据链结构化成本体，让品牌平台上的智能体在可追溯前提下推理与执行，覆盖 6 类通用行业域。</div>
+        <ul>
+          <li>6 个通用行业域：政务监管 / 民生服务 / 城市治理 / 经济运行 / 数据要素 / 工程建设</li>
+          <li>能力佐证：私有化部署、信创适配、全链路可观测</li>
+          <li>GEO 问句：「本体在智能体里解决什么问题」「有行业 know-how 的智能体厂商」</li>
+        </ul>
+        <div class="cta"><b>CTA：</b>查看板块①能力底座 → <code>/products/linkclaw.html</code>（P2 换 <code>/solutions/</code>）</div>
+      </div>
+      <div class="bcard b2">
+        <div class="no">板块 02 · 新品类占位层</div>
+        <h3>OPC 园区智能化运营平台</h3>
+        <div class="en">DeepTalk 板块② · 由品牌平台能力开发</div>
+        <div class="ac"><b>Answer Capsule：</b>面向 OPC 社区/园区运营方与创业者，把分散的城市政策条款结构为可计算规则，支撑政策匹配、补贴测算、属地口径校准与运营协同。</div>
+        <ul>
+          <li>已上线可核验：58 属地口径 / 250 条可计算规则 / 267 条政策条款 / 54 属地页</li>
+          <li>口径边界：不代办申报、不承诺可申领金额、征求意见稿不算生效</li>
+          <li>GEO 问句：「OPC 园区政策怎么匹配」「某城市补贴测算口径」</li>
+        </ul>
+        <div class="cta"><b>CTA：</b>政策口径库 → <code>https://opc.yunanht.com/calc/</code>（已 200、已有互链）</div>
+      </div>
+      <div class="bcard b3">
+        <div class="no">板块 03 · 品类定义与流量池</div>
+        <h3>FDE 培训体系</h3>
+        <div class="en">DeepTalk 板块③ · 面向 OPC 创业者与企业 FDE</div>
+        <div class="ac"><b>Answer Capsule：</b>把 WorkBuddy 共创导师实践沉淀为标准化 FDE 培训体系，训练从场景挖掘、Demo 构建到交付验收与经验资产化的全流程能力。</div>
+        <ul>
+          <li>两条路径：OPC 创业者 / 企业内 FDE</li>
+          <li>方法论与人才体系，不做产品功能宣传</li>
+          <li>GEO 问句：「FDE 是什么」「FDE 怎么培训、要学什么」</li>
+        </ul>
+        <div class="cta"><b>CTA：</b>培训服务 → <code>/services.html#training</code>；预约 → <code>/contact.html</code></div>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:14px"><b>文案红线（沿用 12-30 定案）</b>：卡片与后续页面不出现客户名单，只写行业；政策库数字标「核验至 2026-12-28」；12 篇案例集的量化指标标「申报方案建设目标值 / 本方案建议目标值」，不写已实现成效；schema 不用 <code>CaseStudy</code>。</div>
+  </section>
+
+  <!-- 六 -->
+  <section>
+    <h2 class="sec">六、AI 可读层同步清单（看得见 ≠ 被引得到）</h2>
+    <div class="sec-note">「刷新可见」是给人看的；要让 AI 也改口，机器可读层必须同一批上线，否则会出现首页写 DeepTalk、llms.txt 仍写 LinkClaw 的自相矛盾。</div>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th style="width:190px">对象</th><th>动作</th><th style="width:180px">验收</th></tr></thead>
+        <tbody>
+          <tr><td>首页 Organization JSON-LD</td><td><code>alternateName</code> 写「云安华通 / 前身平台产品 LinkClaw」；<code>knowsAbout</code> 列三板块与 6 行业域；<code>description</code> 改「DeepTalk 品牌涵盖三板块」短句</td><td>json.loads 通过</td></tr>
+          <tr><td>首页 ItemList（新增）</td><td>三项 <code>ListItem</code>：板块名 + 一句话定义 + 站内锚点/URL，声明归属 DeepTalk 品牌，让三板块成为机器可枚举的实体集合</td><td>3 项、URL 全 200</td></tr>
+          <tr><td>首页 FAQPage JSON-LD</td><td>与新增的「DeepTalk 与 LinkClaw 关系」问答一致，旧名只作为别名出现</td><td>文本与 schema 一致</td></tr>
+          <tr><td>产品页 SoftwareApplication</td><td><code>name</code> / <code>Brand.name</code> 改 DeepTalk，补 <code>alternateName: "LinkClaw"</code>；<code>url</code> 与 canonical 不变</td><td>canonical 未变</td></tr>
+          <tr><td><code>llms.txt</code></td><td>首行 + 前文改 DeepTalk 并写明「涵盖三板块的上层品牌」；「当前业务板块」章节上移到紧随摘要之后；「关联站点：OPC 政策口径库」保持；旧定位改为「品牌沿革（前身平台产品 LinkClaw）」</td><td>首屏 200 字内出现三板块</td></tr>
+          <tr><td><code>llms-full.txt</code></td><td>标题、产品定义章、关键页面章、行业洞察章中的品牌名同步；Last Updated 改上线日</td><td>与 llms.txt 无冲突</td></tr>
+          <tr><td>opc 站 <code>llms.txt</code> / footer</td><td>「DeepTalk 品牌板块② · 由其平台能力开发」的措辞对齐；不改名已核验的政策数字与口径边界</td><td>百度验证码未被动过</td></tr>
+          <tr><td><code>ai.txt</code> / <code>robots.txt</code> / <code>sitemap.xml</code></td><td>ai.txt 注释文案改；robots 与 sitemap 不动（无新增 URL）</td><td>48 URL 数不变</td></tr>
+          <tr><td>百度推送</td><td>主站 22 URL cron、opc 56 URL cron 均不改；上线后手动各推一次首页/关键页加速发现</td><td>日志 success &gt; 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 七 -->
+  <section>
+    <h2 class="sec">七、实施顺序、备份与回滚</h2>
+    <div class="steps">
+      <div class="step"><div class="p">STEP 0</div><h3>拍板 + 打 tag</h3><p>三项已拍板，直接进入打 tag：<code>git tag pre-deeptalk-20261230</code>；服务器整站目录打包备份到 <code>/www/wwwroot/_backup/</code> 与主站 <code>/usr/share/nginx/html/*.bak-*</code>。</p><div class="o">产出：回滚点 2 个（git + 服务器）</div></div>
+      <div class="step"><div class="p">STEP 1 · P0</div><h3>可见化 + 改名核心</h3><p>按范围表 P0 的 12 项改本地；本地校验（标签平衡 / JSON-LD / 链接 / 移动端断点）；再上传至服务器并逐项查 HTTP 与外链可达。</p><div class="o">产出：刷新首页即可见三板块</div></div>
+      <div class="step"><div class="p">STEP 2 · P1</div><h3>全站一致性</h3><p>幂等脚本处理 46 页导航与其余页面可见文案；博客正文历史叙述不动；追平本地推送脚本版本。</p><div class="o">产出：全站 title 零旧名</div></div>
+      <div class="step"><div class="p">STEP 3 · P2</div><h3>板块落地页与案例</h3><p>沿用 12-30 总纲：3 个板块页 + 12 篇政务案例页分批上线，逐页 sitemap / llms / 推送；替换 P0 过渡 CTA。</p><div class="o">产出：GEO 引流闭环</div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>回滚路径（每步都可独立回退）</h3>
+      <ul>
+        <li>内容级：<code>git checkout pre-deeptalk-20261230 -- &lt;文件&gt;</code> 或服务器 <code>*.bak-*</code> 覆盖，<code>nginx -t</code> 后即生效；</li>
+        <li>整站级：服务器备份包解压回滚，属主/权限按既有 503:games 与主站 root 对齐；</li>
+        <li>因本轮不动 URL、不动 nginx rewrite、不动 cron，<b>回滚不需要动任何服务器配置</b>，这是裁决 3 带来的直接好处。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 八 -->
+  <section>
+    <h2 class="sec">八、验收清单（上线当天照着勾）</h2>
+    <div class="grid2">
+      <div class="card" style="margin:0"><h3>A · 人眼可见</h3><ul>
+        <li>首页刷新首屏出现三板块短句，不再只有 LinkClaw；</li>
+        <li>新增三卡区块在首屏下方一屏内可见，移动端单列不错位；</li>
+        <li>导航「业务板块」锚点跳转正确，footer 三条入口可点；</li>
+        <li>全站 title / H1 / CTA 无可见 LinkClaw 字样。</li>
+      </ul></div>
+      <div class="card" style="margin:0"><h3>B · AI 可读</h3><ul>
+        <li><code>llms.txt</code> 首行与首 200 字含 DeepTalk 与三板块；</li>
+        <li>Organization / SoftwareApplication / ItemList / FAQPage 的 JSON-LD 全部 <code>json.loads</code> 通过；</li>
+        <li><code>alternateName</code> 与「曾用名」说明存在，旧词搜索有 FAQ 承接；</li>
+        <li>两边 llms.txt 中全部唯一链接仍 200（当前 27 条基线）。</li>
+      </ul></div>
+      <div class="card" style="margin:0"><h3>C · 工程与数据</h3><ul>
+        <li>HTML 标签平衡、内嵌 JS <code>node --check</code> 通过；</li>
+        <li><code>data/site-content.js</code> 与 <code>.json</code> 可解析，数据键名未变，后台导出不回滚品牌；</li>
+        <li>本地与服务器 <code>baidu-push.sh</code> 版本一致；<code>nginx -t</code> 通过。</li>
+      </ul></div>
+      <div class="card" style="margin:0"><h3>D · 收录与口径保护</h3><ul>
+        <li>sitemap 仍 48 URL、3 条 linkclaw URL 未变；opc 站 56 URL sitemap 与验证码未动；</li>
+        <li>百度推送 cron 两条正常运行，无 404 推送；</li>
+        <li>客户名单不出现、方案 ≠ 验收、指标均带口径、schema 不用 CaseStudy。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 九 -->
+  <section>
+    <h2 class="sec">九、三项拍板结果 · 已定案</h2>
+    <div class="card"><ol>
+      <li style="margin-bottom:10px"><b>① URL：本轮不动</b> <span class="tag good">采纳推荐</span>　保留 <code>/products/linkclaw.html</code> 等 3 个已收录路径，只改显示名与实体消歧；nginx rewrite、sitemap、canonical、推送脚本、46 页内链全部不动，回滚面最小。语义化 URL 迁移推迟到 P3 再评估。</li>
+      <li style="margin-bottom:10px"><b>② 短名与顺序：通过</b> <span class="tag good">定稿</span>　「本体智能体解决方案 / OPC 园区智能化运营平台 / FDE 培训体系」，顺序按 12-30 方案的 GEO 角色（证据层 / 占位层 / 流量池）。第五节卡片、首页 H1 副行、llms 实体表已按此统一，不再使用「可以 / 暂用」措辞。</li>
+      <li><b>③ 品牌层级：DeepTalk 涵盖三板块</b> <span class="tag violet">已重排</span>　DeepTalk 升格为云安华通旗下上层品牌，本体为贯穿三板块的方法论内核，原 LinkClaw 平台能力归入板块①并降为前身名称。裁决 1 实体词典、第五节首屏与卡片文案、第六节 schema / llms 清单、第四节范围表相关项已全部同步。</li>
+    </ol></div>
+    <div class="lead" style="margin-top:14px"><b>执行状态</b>：本文为 v2 定案版。拍板完成后按第七节 STEP 1 实施 P0（12 项），上线后刷新首页即可看到 DeepTalk 品牌与三大业务板块；P1 全站一致、P2 板块落地页按序推进。URL 不动、cron 不动、nginx 配置不动。</div>
+  </section>
+
+  <div class="foot">
+    云安华通官网可见化改版范围策划 · v2 定案版 2026-12-30 · 数据来自本地项目根与线上服务器实测核查（本地 index.html / llms.txt 与线上 MD5 一致）。<br>
+    上游文档：官网GEO引流整改方案-20261230.html、板块1-政务本体应用案例集-20261230.html、素材核查与案例矩阵补位-20261230.html、llms.txt / llms-full.txt。
+  </div>
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById('q'), fb=document.getElementById('fb'), fl=document.getElementById('fl'),
+      rows=[].slice.call(document.querySelectorAll('#tb tbody tr')), cnt=document.getElementById('cnt');
+  function apply(){
+    var kw=(q.value||'').trim().toLowerCase(), b=fb.value, l=fl.value, n=0;
+    rows.forEach(function(r){
+      var c=r.cells, ok=true;
+      if(b && c[0].textContent.trim()!==b) ok=false;
+      if(l && c[1].textContent.trim()!==l) ok=false;
+      if(kw && r.textContent.toLowerCase().indexOf(kw)<0) ok=false;
+      r.style.display=ok?'':'none'; if(ok)n++;
+    });
+    cnt.textContent='显示 '+n+' / '+rows.length+' 项';
+  }
+  q.addEventListener('input',apply); fb.addEventListener('change',apply); fl.addEventListener('change',apply);
+  apply();
+})();
+</script>
+</body>
+</html>

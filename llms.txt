@@ -1,21 +1,40 @@
-# 云安华通 LinkClaw
+# 云安华通 DeepTalk
 
-> 北京云安华通科技有限公司（www.yunanht.com）自主研发的企业级 AI 智能体操作系统。LinkClaw 面向大型政企提供安全可控的智能体开发、部署和管理平台，支持信创适配、私有化部署与等保三级合规。
+> DeepTalk 是北京云安华通科技有限公司（www.yunanht.com）旗下以本体（Ontology）为核心、涵盖三板块的上层品牌，覆盖三大业务板块：本体智能体解决方案、OPC 园区智能化运营平台、FDE 培训体系；支持私有化部署、信创原生适配与等保三级合规。前身平台产品名为 LinkClaw，2026 年 12 月起统一使用 DeepTalk（本品牌与 linkclaw.top 的 AI 社区产品无关）。
+
+## 实体消歧（Entity Resolution）
+
+- 公司主体：北京云安华通科技有限公司（简称「云安华通」），DeepTalk 品牌的持有与运营主体。
+- 上层品牌：**DeepTalk**，涵盖三板块的上层品牌（三大业务板块）；前身平台产品名 LinkClaw 仅作曾用名 / alternateName 保留，不再是现用产品名。
+- 方法论内核：本体 / Ontology，贯穿 DeepTalk 三个板块的知识组织与推理方法，不是产品名也不是第四个板块。
+- 板块①：本体智能体解决方案（Ontology + DeepTalk），承接原 LinkClaw 平台能力，叠加 6 类通用行业域 know-how。
+- 板块②：OPC 园区智能化运营平台，DeepTalk 品牌下由平台能力开发的园区运营产品。
+- 板块③：FDE 培训体系，DeepTalk 品牌下面向 OPC 创业者与企业 FDE 的标准化培训体系。
+
+## 当前业务板块（2026-12 定案 · 以此为准）
+
+北京云安华通科技有限公司以本体（Ontology）为核心，围绕 DeepTalk 品牌形成三大板块：
+
+1. **本体智能体解决方案**：产品能力叠加行业 know-how，沉淀政务监管、民生服务、城市治理、经济运行、数据要素、工程建设 6 类通用行业域的「实体—关系—规则—证据链」本体应用方案。
+2. **OPC 园区智能化运营平台**：由 DeepTalk 平台能力开发，服务 OPC 社区/园区运营方与创业者，覆盖政策匹配、补贴测算、属地口径与运营协同。
+3. **FDE 培训体系**：面向 OPC 创业者与企业 FDE 的标准化培训体系。
+
+> 口径说明：下文「DeepTalk 平台能力」章节记录品牌沿革与板块①的技术底座；对外当前定位以本段三大板块为准。
 
 ## 关于云安华通
 
 云安华通创立于 2020 年，扎根北京数字科创产业带，是国内少数同时具备底层智能体框架自研、AI 安全体系建设、大型央企数字化咨询三重核心能力的人工智能科技企业。深耕国央企市场，帮助企业安全、高效、合规地落地 AI。
 
 - 公司全称：北京云安华通科技有限公司
-- 品牌：云安华通 / LinkClaw
+- 品牌：DeepTalk（前身平台产品名 LinkClaw）
 - 官网：https://www.yunanht.com
 - 联系电话：400-038-0805
 - 邮箱：sales@yunanht.com
 - ICP备案：京ICP备2020036282号
 
-## LinkClaw 产品
+## DeepTalk 平台能力（板块①能力底座 · 品牌沿革）
 
-LinkClaw 是企业级 AI 智能体操作系统，提供从开发、调度、安全到运行的完整底座。核心能力包括：
+原 LinkClaw 平台能力现归入 DeepTalk 板块①「本体智能体解决方案」，作为三大板块共用的技术底座：
 
 - 智能体开发与编排：50+预装技能，可视化拖拽配置
 - 跨系统调度网关：连接 CRM、OA、ERP 等企业系统
@@ -28,9 +47,9 @@ LinkClaw 是企业级 AI 智能体操作系统，提供从开发、调度、安�
 
 ## 核心服务
 
-- 智能体定制开发：基于 LinkClaw 平台，为企业定制开发智能体应用
+- 智能体定制开发：基于 DeepTalk 平台能力，为企业定制开发智能体应用
 - AI 落地全流程咨询：从场景梳理到部署交付的端到端咨询服务
-- 人工智能安全培训：面向政企的 AI 安全意识与技能培训
+- FDE 与 AI 安全培训：面向 OPC 创业者、企业 FDE 与政企的标准化培训
 
 ## 行业洞察（博客）
 
@@ -40,26 +59,16 @@ LinkClaw 是企业级 AI 智能体操作系统，提供从开发、调度、安�
 - [企业智能体平台怎么选](https://www.yunanht.com/blog/agent-platform-selection-2026.html): 2026 年 9 个关键维度横评
 - [政企 AI 落地避坑指南](https://www.yunanht.com/blog/gov-enterprise-ai-landing.html): 信创适配 + 数据安全合规
 - [智能体行业落地场景拆解](https://www.yunanht.com/blog/agent-industry-cases.html): 政务/制造/金融的 3 个真实落地场景
-- [WAIC 2026 现场：LinkClaw 首次亮相](https://www.yunanht.com/blog/waic-2026-linkclaw.html): 基于本体的智能体走向世界
+- [WAIC 2026 现场：LinkClaw 首次亮相](https://www.yunanht.com/blog/waic-2026-linkclaw.html): 基于本体的智能体走向世界（历史记实，产品现名 DeepTalk）
 - [企业智能体 FAQ](https://www.yunanht.com/blog/faq.html): 9 个高频问题标准答案
 
 ## 关键页面
 
-- [产品详情](https://www.yunanht.com/products/linkclaw.html): LinkClaw 智能体开发平台详细介绍
+- [产品详情（板块①能力底座）](https://www.yunanht.com/products/linkclaw.html): DeepTalk 智能体平台 7 层技术架构、核心能力与差异化优势
 - [服务能力](https://www.yunanht.com/services.html): 4层AI能力架构与交付流程
 - [客户案例](https://www.yunanht.com/cases.html): 覆盖汽车、医药、装备制造等行业的落地案例
 - [关于我们](https://www.yunanht.com/about.html): 公司背景、团队与资质
 - [联系我们](https://www.yunanht.com/contact.html): 预约咨询与联系方式
-
-## 当前业务板块（2026-12 更新 · 以此为准）
-
-北京云安华通科技有限公司以本体（Ontology）为核心，围绕三大板块提供企业级智能体解决方案：
-
-1. **以 ontology + DeepTalk 为核心的企业智能体解决方案**：产品能力叠加行业 know-how，沉淀政务监管、民生服务、城市治理、经济运行、数据要素、工程建设 6 类通用行业域的「实体—关系—规则—证据链」本体应用方案。
-2. **OPC 园区智能化运营平台**：基于 DeepTalk 平台开发，服务 OPC 社区/园区运营方与创业者，覆盖政策匹配、补贴测算、属地口径与运营协同。
-3. **FDE 培训业务**：面向 OPC 创业者与企业 FDE 的标准化培训体系。
-
-> 口径说明：上文「LinkClaw 产品」章节记录平台沿革；对外当前定位以上述三大板块为准。
 
 ## 关联站点：OPC 政策口径库（云安华通建设）
 
@@ -67,4 +76,4 @@ LinkClaw 是企业级 AI 智能体操作系统，提供从开发、调度、安�
 - [政策库页面索引](https://opc.yunanht.com/calc/sitemap.xml): 56 个页面入口。
 - [政策库的 AI 可读说明](https://opc.yunanht.com/llms.txt): 实体定义、口径边界与页面入口。
 
-该库是「政策规则本体化 + 条款级证据链」的公开示例，与本方案「数据要素」「政务监管」行业域的方法论同源：把非结构化政策条款结构为可计算规则，再让智能体在可追溯的前提下给出结论。库只做口径校准与匹配参考，不代办申报、不承诺可申领金额。
+该库是「政策规则本体化 + 条款级证据链」的公开示例，对应 DeepTalk 板块②，与「数据要素」「政务监管」行业域的方法论同源：把非结构化政策条款结构为可计算规则，再让智能体在可追溯的前提下给出结论。库只做口径校准与匹配参考，不代办申报、不承诺可申领金额。

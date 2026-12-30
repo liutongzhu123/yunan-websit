@@ -875,3 +875,43 @@
     .hf-item { padding: 22px 20px; }
     .hf-more { gap: 14px; flex-direction: column; align-items: center; }
 }
+
+/* ========== DeepTalk 三大业务板块（P0 可见化骨架） ========== */
+.business-lines-section{padding:92px 0 36px;position:relative}
+.bl-head{text-align:center;max-width:860px;margin:0 auto 42px}
+.bl-head .section-desc{margin:12px auto 0;font-size:14px;line-height:1.85}
+.bl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bl-card{background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-lg);
+  padding:26px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:var(--transition)}
+.bl-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--color-primary)}
+.bl-card.bl-2::before{background:var(--color-safe)}
+.bl-card.bl-3::before{background:var(--color-accent)}
+.bl-card:hover{transform:translateY(-4px);border-color:var(--border-glow);box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.bl-no{font-size:11px;letter-spacing:1.2px;color:var(--text-muted);font-weight:700;margin-bottom:10px}
+.bl-card h3{font-size:20px;font-weight:700;color:var(--text-primary);line-height:1.45;margin-bottom:4px}
+.bl-en{font-size:12px;color:var(--color-primary);margin-bottom:14px}
+.bl-ac{font-size:13px;line-height:1.8;color:var(--text-secondary);background:var(--bg-secondary);
+  border-left:3px solid var(--color-primary);border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  padding:12px 14px;margin-bottom:14px}
+.bl-ac b{color:var(--text-primary)}
+.bl-2 .bl-ac{border-left-color:var(--color-safe)}
+.bl-3 .bl-ac{border-left-color:var(--color-accent)}
+.bl-domains{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.bl-domains span{font-size:11px;line-height:1.6;padding:3px 10px;border:1px solid var(--border-glass);
+  border-radius:20px;color:var(--text-muted);background:var(--bg-tertiary)}
+.bl-list{padding-left:18px;margin:0 0 18px;flex:1}
+.bl-list li{font-size:12.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:5px}
+.bl-cta{font-size:13px;font-weight:650;color:var(--color-primary);border-top:1px solid var(--border-glass);
+  padding-top:14px;transition:var(--transition)}
+.bl-2 .bl-cta{color:var(--color-safe)}
+.bl-3 .bl-cta{color:var(--color-accent)}
+.bl-cta:hover{opacity:.78;letter-spacing:.3px}
+@media(max-width:1024px){.bl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  .business-lines-section{padding:64px 0 24px}
+  .bl-grid{grid-template-columns:1fr;gap:14px}
+  .bl-head{margin-bottom:28px}
+  .bl-card{padding:22px 20px}
+  .bl-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.bl-card,.bl-cta{transition:none}.bl-card:hover{transform:none}}
