@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPC 城市政策流量入口 · 评估与落地设计 · 2026-12-30</title>
+<style>
+:root{
+  --navy-1:#0a2547; --navy-2:#123c78; --navy-3:#1d63b8;
+  --ink:#1b2733; --ink-2:#4a5a6a; --ink-3:#79889a;
+  --line:#e2e8f0; --bg:#f4f7fb; --card:#ffffff;
+  --good:#0f8a5f; --good-bg:#e8f7f0;
+  --bad:#d13b3b; --bad-bg:#fdecec;
+  --flat:#6b7a8d; --flat-bg:#eef2f7;
+  --amber:#b8730a; --amber-bg:#fff4e0;
+  --violet:#6b46a8; --violet-bg:#f2ecfb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 60px}
+header{background:linear-gradient(125deg,var(--navy-1) 0%,var(--navy-2) 48%,var(--navy-3) 100%);
+  color:#fff;padding:42px 0 38px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-90px;top:-120px;width:420px;height:420px;
+  background:radial-gradient(circle,rgba(255,255,255,.13),transparent 68%);border-radius:50%}
+header .wrap{position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#a9cdf5;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+h1{font-size:30px;font-weight:700;letter-spacing:.5px;margin-bottom:10px;line-height:1.35}
+.sub{font-size:14px;color:#c8dcf3}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  padding:5px 13px;border-radius:20px;font-size:12.5px;color:#eaf3ff}
+.verdict{background:var(--card);border-radius:14px;box-shadow:0 4px 22px rgba(10,37,71,.09);
+  margin-top:-22px;position:relative;z-index:2;padding:26px 28px;border:1px solid var(--line)}
+.verdict h2{font-size:17px;margin-bottom:16px;color:var(--navy-1)}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.v-item{border-left:4px solid var(--flat);background:var(--flat-bg);border-radius:0 8px 8px 0;padding:14px 16px}
+.v-item.bad{border-color:var(--bad);background:var(--bad-bg)}
+.v-item.good{border-color:var(--good);background:var(--good-bg)}
+.v-item .q{font-size:12px;color:var(--ink-3);margin-bottom:5px;font-weight:600}
+.v-item .a{font-size:16px;font-weight:700;color:var(--navy-1);line-height:1.4}
+.v-item .d{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 14px;text-align:center}
+.kpi .n{font-size:24px;font-weight:750;color:var(--navy-2);letter-spacing:-.5px;line-height:1.2}
+.kpi .n.bad{color:var(--bad)} .kpi .n.good{color:var(--good)}
+.kpi .l{font-size:11.5px;color:var(--ink-2);margin-top:7px;line-height:1.45}
+.kpi .b{font-size:10.5px;color:var(--ink-3);margin-top:4px}
+section{margin-top:34px}
+h2.sec{font-size:19px;color:var(--navy-1);margin-bottom:6px;display:flex;align-items:center;gap:9px}
+h2.sec::before{content:"";width:4px;height:19px;background:var(--navy-3);border-radius:2px}
+.sec-note{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+  box-shadow:0 2px 10px rgba(10,37,71,.04);margin-bottom:14px}
+.card h3{font-size:15px;color:var(--navy-1);margin-bottom:11px;line-height:1.5}
+.card p{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.lead{background:linear-gradient(100deg,#eef5ff,#f7fbff);border:1px solid #cfe0f5;border-left:4px solid var(--navy-3);
+  border-radius:0 10px 10px 0;padding:16px 20px;font-size:13.5px;color:var(--ink);margin-bottom:16px}
+.lead strong{color:var(--navy-1)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  font-size:13px;color:var(--ink);background:#fff;outline:none;font-family:inherit}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(29,99,184,.1)}
+.toolbar input{flex:1;min-width:190px}
+.chip{font-size:12px;color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f0f4fa;color:var(--navy-1);font-weight:650;text-align:left;padding:11px 12px;
+  border-bottom:2px solid #d9e3f0;white-space:nowrap;font-size:12.5px}
+td{padding:10px 12px;border-bottom:1px solid #eef2f7;vertical-align:top;color:var(--ink-2)}
+tbody tr:hover{background:#f8fbff}
+td:first-child{color:var(--ink);font-weight:550}
+td strong{color:var(--navy-1)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:650;white-space:nowrap}
+.tag.good{background:var(--good-bg);color:var(--good)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.flat{background:var(--flat-bg);color:var(--flat)}
+.tag.amber{background:var(--amber-bg);color:var(--amber)}
+.tag.violet{background:var(--violet-bg);color:var(--violet)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cause{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.cause::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--bad)}
+.cause.c2::before{background:var(--amber)} .cause.c3::before{background:var(--navy-3)}
+.cause .w{font-size:11px;color:var(--ink-3);letter-spacing:1px;font-weight:700;margin-bottom:7px}
+.cause h3{font-size:14.5px;color:var(--navy-1);margin-bottom:9px;line-height:1.45}
+.cause p{font-size:12.5px;color:var(--ink-2);line-height:1.75}
+.cause .ev{margin-top:11px;background:#f6f9fd;border-radius:7px;padding:10px 11px;font-size:12px;color:var(--ink-2)}
+.numlist{counter-reset:n;list-style:none;margin:0}
+.numlist li{counter-increment:n;position:relative;padding-left:32px;margin-bottom:11px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.numlist li::before{content:counter(n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:6px;
+  background:var(--navy-3);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.numlist li strong{color:var(--navy-1)}
+.dec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);
+  border-radius:0 10px 10px 0;padding:15px 18px;margin-bottom:11px}
+.dec .t{font-size:14px;font-weight:700;color:var(--navy-1);margin-bottom:6px}
+.dec .r{font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.dec .s{font-size:12px;color:var(--good);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.flow .n{background:#eef5ff;border:1px solid #cfe0f5;border-radius:8px;padding:8px 12px;font-size:12.5px;color:var(--navy-1);font-weight:600}
+.flow .ar{color:var(--navy-3);font-size:15px;font-weight:700}
+.warn{background:var(--bad-bg);border:1px solid #f3cccc;border-left:4px solid var(--bad);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:13px;color:#8a2b2b;margin-bottom:14px}
+.ok{background:var(--good-bg);border:1px solid #c9ead9;border-left:4px solid var(--good);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:13px;color:#0b6b49;margin-bottom:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12px;color:var(--ink-3);line-height:1.9}
+code{background:#eef2f7;border-radius:4px;padding:1px 6px;font-size:12px;color:var(--navy-1);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.verdict-grid,.grid2,.grid3{grid-template-columns:1fr}}
+@media print{body{background:#fff}header{background:var(--navy-1)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.kpi,.verdict{box-shadow:none;break-inside:avoid}.toolbar{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">PLAN · GEO Traffic Engine / 板块② 补充议题</div>
+  <h1>OPC 全国城市政策与补贴，能不能做成新的流量入口</h1>
+  <div class="sub">结论、竞争空白、内容架构、转化路径与风险红线 · 基于 2026-12-30 公开政策核查</div>
+  <div class="meta">
+    <span>核查日期 2026-12-30</span><span>官方原文 12+ 份</span><span>覆盖 20+ 省级 / 近 40 城市</span>
+    <span>定位：板块② 补充层，非第四板块</span><span>状态：待拍板后进入正文</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+<div class="warn" style="margin-top:22px">
+  <b>【2026-12-30 结论修订 · 请以本文为准】</b> 本页「解释层还是空的」「P0 最小集 7 页可独立先上」「0.5 人日/月维护」「需建月度核查机制」等判断已作废：用户既有 <code>opc.yunanht.com/calc/</code> 已上线 <b>56 URL / 50+ 地区页</b>，背后 233 个构建与校验脚本、250 条可计算规则 / 48 地区、58 属地定义、682 份快照、6 期周报，口径校准与周级核查机制本就存在。<b>政策库动作从「新建」改为「打通」</b>：主站与子域实体关联、线上数据追平 5 周新鲜度差（核验至 11-23 vs 台账 12-28）、推演器壳页补静态事实层。竞争空白、转化路径与 5 类口径坑的分析继续有效。详见 <a href="素材核查与案例矩阵补位-20261230.html" style="color:#8a2b2b;font-weight:700">《素材核查与案例矩阵补位-20261230》</a> 第五节。
+</div>
+<div class="verdict">
+  <h2>先给结论：这个想法成立，而且是目前投入产出比最高的一块</h2>
+  <div class="verdict-grid">
+    <div class="v-item good"><div class="q">值不值得做</div><div class="a">值得，且应升格</div>
+      <div class="d">不是加一个"政策栏目"，而是把它做成整站 GEO 的<b>第一流量引擎</b>与板块② 的入口层。它是三个板块里唯一同时具备「高搜索量 + 竞争空白 + 短转化路径 + 天然结构化 + 持续新鲜度」的内容类型。</div></div>
+    <div class="v-item bad"><div class="q">最大风险</div><div class="a">口径，不是技术</div>
+      <div class="d">政策数字有 5 类常见错配（额度 vs 比例、社区奖励 vs 企业可得、多级叠加、征求意见稿、规划目标）。一旦引错，AI 引用错误答案会直接反噬「可核验」这个全案根基。</div></div>
+    <div class="v-item"><div class="q">做法的关键</div><div class="a">不做搬运，做校准</div>
+      <div class="d">政府官网比原文权威、百科比体量、媒体比速度，都赢不了。唯一空白是<b>横向可比 + 口径校准 + 落地解读</b>——这恰好也是园区运营方真正要找的东西。</div></div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="n">≈40</div><div class="l">出台 OPC 扶持政策的城市</div><div class="b">截至 2026-07 不完全统计</div></div>
+  <div class="kpi"><div class="n">106</div><div class="l">专项政策 / 行动计划 / 配套措施</div><div class="b">20 个省级行政区，截至 2026-05</div></div>
+  <div class="kpi"><div class="n good">800+</div><div class="l">在运营 OPC 社区</div><div class="b">2026-08 末，覆盖 28 省 94 城</div></div>
+  <div class="kpi"><div class="n">95→618</div><div class="l">上半年社区数增长</div><div class="b">不同来源统计口径有别</div></div>
+  <div class="kpi"><div class="n">8 类</div><div class="l">主流政策工具</div><div class="b">空间/算力/数据/服务/人才/场景/金融/社区</div></div>
+  <div class="kpi"><div class="n bad">5 类</div><div class="l">必须校准的口径坑</div><div class="b">决定内容可信度</div></div>
+</div>
+
+<section>
+  <h2 class="sec">一、为什么现在是窗口期：政策版图已成型，但解释层还是空的</h2>
+  <div class="sec-note">以下均来自公开可核查来源，规划目标与已兑现成果已分列，不作为我方成效使用。</div>
+  <div class="card">
+    <table>
+      <thead><tr><th style="width:130px">时间</th><th>事件</th><th style="width:190px">性质 / 来源</th></tr></thead>
+      <tbody>
+        <tr><td class="num">2025-08</td><td>国务院《关于深入实施"人工智能+"行动的意见》（国发〔2025〕11号）提供上位政策空间，<b>未直接部署 OPC</b></td><td><span class="tag good">官方原文</span></td></tr>
+        <tr><td class="num">2026-01</td><td>深圳《打造人工智能 OPC 创业生态引领地行动计划（2026—2027年）》深工信〔2026〕2号，全国首部地市级专项</td><td><span class="tag good">官方原文</span></td></tr>
+        <tr><td class="num">2026-03</td><td>广东《支持人工智能 OPC 创新发展行动方案（2026—2028年）》粤发改高技〔2026〕78号，全国首个省级专项；成都随后发布行动计划</td><td><span class="tag good">官方原文</span></td></tr>
+        <tr><td class="num">2026-04/05</td><td>杭州市场监管局 12 项举措（制度型支持）、湖北省级若干措施、武汉十条、广州海珠区措施、南京江北新区计划等密集出台</td><td><span class="tag good">官方原文</span></td></tr>
+        <tr><td class="num">2026-06-17/18</td><td>北京市经信局《支持人工智能 OPC 创新发展行动方案（试行）》京经信发〔2026〕34号；通州区中通管文〔2026〕4号（<b>3号文同时废止</b>）；工信部等七部门文件首次提出"加快培育人工智能一人公司"</td><td><span class="tag good">官方原文</span> <span class="tag amber">七部门为媒体转述</span></td></tr>
+        <tr><td class="num">2026-08-01</td><td>《人工智能 OPC 术语》团体标准实施：1 名核心自然人主导控制、员工一般不超过 10 人</td><td><span class="tag flat">团标 / 百科词条</span></td></tr>
+        <tr><td class="num">2026-11~12</td><td>河北省若干措施（11-01）、南京行动方案（12-14）、上海实施意见 + 「沪十条」（12-03/12-18）等仍在持续出台</td><td><span class="tag good">官方原文</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ok"><b>关键洞察：</b>政策供给还在增加（12 月仍有新文件），但还没有任何一家厂商把这批分散在几十个政府官网、省级党媒、百科词条与自媒体解读里的信息，做成<b>一份带出处、带状态、带口径注释、可持续更新的横向对照</b>。这个空位对 AI 引擎尤其明显——当用户问"哪个城市 OPC 补贴力度最大""算力券和模型券有什么区别"时，目前没有稳定、可摘取、可核验的答案源。</div>
+</section>
+
+<section>
+  <h2 class="sec">二、竞争空白：四类现有信息源各自缺什么</h2>
+  <div class="sec-note">我们不去抢"政策原文"的权威度，只补它们共同缺失的那一层。</div>
+  <div class="card"><div class="scroll"><table>
+    <thead><tr><th style="width:150px">信息源</th><th>强项</th><th>对 AI 引用的缺陷</th><th style="width:200px">我们的位置</th></tr></thead>
+    <tbody>
+      <tr><td>各级政府官网</td><td>原文权威、可核实</td><td>单点、跨城不可比、PDF/图片多、无横向汇总、无失效状态标注</td><td><span class="tag good">引用它，不复制它</span></td></tr>
+      <tr><td>百度百科 / 词条</td><td>体量大、时间线全</td><td>叙述型堆砌，数字与性质混杂，AI 摘取易断章取义</td><td><span class="tag violet">补结构化对照</span></td></tr>
+      <tr><td>省级党媒 / 新华社 / 经济日报</td><td>权威转述、宏观口径</td><td>报道视角，不回答"我该申哪个、能拿多少、条件是什么"</td><td><span class="tag violet">补落地解读</span></td></tr>
+      <tr><td>政策聚合站 / 自媒体</td><td>更新快、标题抓人</td><td>口径混杂（已发现要点摘要与不相干公示页混排）、征求意见稿当生效政策写</td><td><span class="tag amber">补校准与纠错</span></td></tr>
+    </tbody>
+  </table></div></div>
+  <div class="lead"><strong>差异化定位一句话：</strong>「不发布政策，只校准政策；不比谁补贴高，只讲同一口径下怎么比、怎么落地、怎么证明成效」。<br>这一句能天然连接板块② 的产品：园区运营方最痛的正是<b>政策兑现要有运营数据、社区评级要有培育成效、场景招商要有可核验台账</b>——政策库是销售前置内容，不是流量噱头。</div>
+</section>
+
+<section>
+  <h2 class="sec">三、为什么这类内容正好是 GEO 的最优形态</h2>
+  <div class="sec-note">逐条对照总方案「实体 → 问题 → 证据 → 转化」四层骨架。</div>
+  <div class="grid3">
+    <div class="cause c3"><div class="w">机制 01</div><h3>问句密集且意图明确</h3><p>"北京 OPC 算力券怎么申请""上海词元补贴多少""成都和深圳哪个模型券额度高"——天然是 AI 引擎的高频提问句式，无需教育市场。</p><div class="ev">对应：GEO 问句集可直接扩容，30 条基线建议增至 45 条。</div></div>
+    <div class="cause c3"><div class="w">机制 02</div><h3>事实可摘取、可核验</h3><p>政策名、文号、发布主体、日期、额度、比例、适用对象、出处 URL 全是字段化事实，正是 AI 生成答案时最愿意引用的形态。</p><div class="ev">对应：Answer Capsule + 事实表 + citation 三件套，命中"证据层"。</div></div>
+    <div class="cause c3"><div class="w">机制 03</div><h3>自带新鲜度信号</h3><p>政策持续出台、有效期陆续届满，天然要求 dateModified 与更新日志，解决旧站"内容引擎转但新鲜度信号弱"的问题。</p><div class="ev">对应：月度核查 + 更新日志 + RSS，给 AI 爬虫稳定回访理由。</div></div>
+    <div class="cause"><div class="w">机制 04</div><h3>内链枢纽密度最高</h3><p>每城一页可链到券种词典、平台能力、行业模板包、FDE 术语词条；反向给 ontology 核心实体加权。</p><div class="ev">对应：解决"蜘蛛只抓首页"根因之一——有规模化的可抓子页。</div></div>
+    <div class="cause c2"><div class="w">机制 05</div><h3>转化路径最短</h3><p>查政策的园区运营方 = 板块② 的买单方；创业者侧查补贴 = 板块③ FDE 的天然入口。两类流量都能落到已有转化资产。</p><div class="ev">对应：不新增表单体系，沿用姓名+手机与双收件人邮件链路。</div></div>
+    <div class="cause c2"><div class="w">机制 06</div><h3>竞争窗口尚未关闭</h3><p>政策热、解释层空白、竞对（RPA 厂商 / 园区运营软件商）尚未做体系化对照。这是"抢定义权"的同类机会，且比产品词更少对手。</p><div class="ev">对应：与板块② 已定案「抢定义权见效最快」判断一致。</div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">四、意图地图与关键词分层</h2>
+  <div class="sec-note">可筛选。词层沿用总方案三层结构，此处为政策入口专属增量，不改动既有 6 层词表。</div>
+  <div class="card">
+    <div class="toolbar"><input id="q1" placeholder="搜索关键词 / 问句 / 页面…"><select id="f1"><option value="">全部词层</option><option>L1 品类定义</option><option>L2 城市政策</option><option>L3 券种工具</option><option>L4 对比决策</option><option>L5 落地转化</option></select><span class="chip" id="c1"></span></div>
+    <div class="scroll"><table id="t1">
+      <thead><tr><th style="width:110px">词层</th><th style="width:230px">代表词 / 问句</th><th>搜索意图</th><th style="width:210px">承接页面</th><th style="width:80px">优先级</th></tr></thead>
+      <tbody>
+        <tr><td>L1 品类定义</td><td>OPC 是什么 / 一人公司政策 / 人工智能 OPC 术语 / OPC 社区和园区区别</td><td>建立认知，问句量最大、商业意图弱，但最易被 AI 引用为定义答案</td><td>/opc/policy/ 总览 + 术语词条页</td><td><span class="tag good">P0</span></td></tr>
+        <tr><td>L2 城市政策</td><td>北京 OPC 补贴 / 上海词元补贴 / 深圳 OPC 行动计划 / 成都算力券 / 杭州 OPC 注册 / 通州 OPC 若干措施</td><td>明确地域 + 明确诉求，政策类搜索的主体；运营方与创业者都在查</td><td>每城一页 /opc/policy/{city}/</td><td><span class="tag good">P0</span></td></tr>
+        <tr><td>L3 券种工具</td><td>算力券和模型券区别 / 词元券怎么申领 / 语料券补贴比例 / 训力券是什么 / 智能券 / OPC贷</td><td>术语型长尾，竞对几乎无人系统解释；AI 最缺标准答案</td><td>/opc/policy/vouchers/ 券种词典</td><td><span class="tag good">P0</span></td></tr>
+        <tr><td>L4 对比决策</td><td>哪个城市 OPC 补贴最高 / 各地 OPC 政策对比 / OPC 社区奖励 vs 企业补贴 / 城市间政策能叠加吗</td><td>横向对照，<b>当前信息源最空白</b>，也最能建立权威度</td><td>/opc/policy/compare/ 对照表</td><td><span class="tag violet">P1</span></td></tr>
+        <tr><td>L5 落地转化</td><td>OPC 社区怎么申请认定 / 社区运营绩效怎么证明 / 场景机会清单怎么做 / 政策兑现需要哪些数据</td><td>明确商业意图，直接对应板块② 平台能力，转化价值最高</td><td>落地解读 + /opc/ 能力页 + 留资</td><td><span class="tag amber">P1</span></td></tr>
+        <tr><td>L2 城市政策</td><td>征求意见稿算生效政策吗 / 某区 3 号文和 4 号文以哪个为准 / 政策有效期到什么时候</td><td>口径校验型问句，量不大但权威度信号极强</td><td>/opc/policy/methodology/ 口径说明</td><td><span class="tag violet">P1</span></td></tr>
+        <tr><td>L5 落地转化</td><td>OPC 园区运营平台 / OPC 社区数字化运营 / 招商场景本体 / 园区数据要素运营</td><td>产品词，量小但精准，是政策流量的落点</td><td>/opc/ 总览与 3 子页（板块② 已定案）</td><td><span class="tag good">P0</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">五、内容架构：一个政策情报层，5 类页面</h2>
+  <div class="sec-note">挂靠板块② 已定案的 /opc/ 入口，不新开主导航项，避免稀释"三板块"实体信号。</div>
+  <div class="card"><div class="scroll"><table>
+    <thead><tr><th style="width:230px">URL（稳定，不做重定向）</th><th style="width:130px">页面类型</th><th>核心内容</th><th style="width:150px">schema</th></tr></thead>
+    <tbody>
+      <tr><td><code>/opc/policy/</code></td><td>总览</td><td>Answer Capsule（一句话给全国版图结论）+ 政策时间线 + 城市索引 + 8 类工具导航 + 更新日志 + 口径说明入口</td><td>CollectionPage / Dataset</td></tr>
+      <tr><td><code>/opc/policy/{city}/</code></td><td>城市事实单元</td><td>按十字段模板逐城落地（见下）；首批 8–10 城：北京、上海、深圳、广州、杭州、成都、苏州、武汉、南京、天津/重庆</td><td>Article + FAQPage + BreadcrumbList</td></tr>
+      <tr><td><code>/opc/policy/vouchers/</code></td><td>券种词典</td><td>算力券 / 模型券 / 词元券 / 语料券 / 数据券 / 训力券 / 智能券 / 上云服务券 / 科技创新券 / OPC贷 的"是什么—补多少—补给谁—常见误读"</td><td>DefinedTermSet + FAQPage</td></tr>
+      <tr><td><code>/opc/policy/compare/</code></td><td>横向对照</td><td>同口径城市对照表（券种 × 比例 × 上限 × 适用对象 × 文号 × 状态），明确"不可直接比大小"的说明</td><td>Dataset + Article</td></tr>
+      <tr><td><code>/opc/policy/methodology/</code></td><td>口径与更新机制</td><td>五类口径坑、来源分级、核查频率、版本与勘误记录、免责声明</td><td>Article + dateModified</td></tr>
+      <tr><td><code>/opc/policy/updates/</code></td><td>更新日志</td><td>按月列出新增/失效/修订条目，RSS 输出，给爬虫稳定回访信号</td><td>Blog + RSS</td></tr>
+    </tbody>
+  </table></div></div>
+
+  <div class="card">
+    <h3>城市页十字段标准模板（每页即一个可被 AI 摘取的事实单元）</h3>
+    <ol class="numlist">
+      <li><strong>Answer Capsule</strong>：首段 60–120 字直接回答"这座城市给什么、给谁、截止什么时候"，不铺垫。</li>
+      <li><strong>政策清单表</strong>：政策全称 / 文号 / 发布主体 / 印发日期 / 有效期 / 状态（生效·试行·征求意见稿·已废止）。</li>
+      <li><strong>支持工具表</strong>：券种 / 补贴比例 / 单主体上限 / 适用对象（社区运营方 or OPC 企业 or 个人）/ 是否需申报。</li>
+      <li><strong>关键口径注释</strong>：逐条标注"额度 ≠ 实得""社区奖励 ≠ 企业可得""从优不重复""市区可叠加与否"。</li>
+      <li><strong>认定与准入条件</strong>：人员规模（各地 5 人 / 10 人口径不同）、注册地、主营方向、入驻社区要求。</li>
+      <li><strong>出处与引用</strong>：每条数字附官方原文 URL、发布日期、来源分级（官方原文 / 官方解读 / 媒体转述）。</li>
+      <li><strong>落地解读</strong>：从"政策要求什么数据/台账/绩效评价"过渡到运营方需要的能力，不硬广。</li>
+      <li><strong>FAQ 3–5 问</strong>：取该城最高频问句，配 FAQPage schema。</li>
+      <li><strong>内链四向</strong>：券种词典 / 横向对照 / 板块② 能力页 / 板块③ 术语词条。</li>
+      <li><strong>元数据</strong>：datePublished、dateModified、数据截止日、版本号、勘误入口。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>技术要点（与 Phase 3「原地演进」路线一致，不引入构建链）</h3>
+    <p>① 全站 <code>Organization</code>/<code>WebSite</code> 已有；新增页补 <code>Article</code> + <code>FAQPage</code> + <code>BreadcrumbList</code>，对照表用 <code>Dataset</code>，词典用 <code>DefinedTermSet</code>；用 <code>citation</code> / <code>isBasedOn</code> 指向官方原文，<code>dateModified</code> 必填。</p>
+    <p>② <code>llms.txt</code> 增加政策库入口与"数据截止日/更新频率"声明；<code>sitemap.xml</code> 与 <code>blog/rss.xml</code> 之外增设 <code>/opc/policy/updates.xml</code>；百度推送脚本 URL 列表扩容并纳入轮换。</p>
+    <p>③ 页面骨架复用板块② 定案的模板骨架 + 批量脚本生成，纯 HTML 硬编码正文（百度 JS 渲染差），无 canvas、无外部字体依赖，符合 &lt;2s 红线。</p>
+    <p>④ 每页顶部固定「数据截止日」徽标 + 底部「口径说明」链接，让 AI 与人类读者都能判断时效。</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">六、转化路径：政策流量怎么变成商机</h2>
+  <div class="sec-note">沿用板块② 六条定案口径，不新增叙事主线、不改主导航、不新增表单体系。</div>
+  <div class="card">
+    <div class="flow"><span class="n">搜"某城 OPC 算力券/社区奖励"</span><span class="ar">→</span><span class="n">城市页 Answer Capsule + 事实表</span><span class="ar">→</span><span class="n">落地解读：认定要哪些运营数据与台账</span><span class="ar">→</span><span class="n">/opc/ 能力页（场景招商 / 数据要素 / 运营看板）</span><span class="ar">→</span><span class="n">脱敏原型 + 能力清单</span><span class="ar">→</span><span class="n">留资或 400 电话</span></div>
+    <p style="margin-top:12px">这条路径的关键在第三步：<b>几乎每地政策都把"社区认定/绩效评价/培育成效"作为奖励前提</b>（北京 200 万、上海 500 万、南京 500 万、河北 500 万等均为对社区或运营主体的奖励），而"怎么证明成效"正是运营方最缺、也最愿意听的能力叙事。政策库因此不是引流噱头，而是销售话术的前置证据。</p>
+    <p>创业者侧流量（问句量更大、付费方不同）按板块② 定案降级为长尾问答池，向板块③ FDE 术语词条与培训导流，不挤占园区运营方主线。</p>
+  </div>
+  <div class="ok"><b>与总方案度量的衔接：</b>政策库是"AI 引用率"最容易先出数的板块——把 12–15 条政策类问句并入月度抽查基线，观察豆包 / DeepSeek / Kimi / 元宝 / ChatGPT 是否引用我方对照口径；同时看 AI 爬虫抓取页分布是否从首页扩散到 <code>/opc/policy/</code> 子页。这两项比 UV 更早给出有效信号。</div>
+</section>
+
+<section>
+  <h2 class="sec">七、风险红线：5 类口径坑 → 5 条硬规则</h2>
+  <div class="sec-note">这一节是整套方案能否成立的前提，建议写成可执行的编辑规范并内置到模板。</div>
+  <div class="card"><div class="scroll"><table>
+    <thead><tr><th style="width:220px">已核实的口径坑（真实案例）</th><th>硬规则</th></tr></thead>
+    <tbody>
+      <tr><td><b>额度 ≠ 实得</b>：通州模型券/算力券单企年最高 50 万，但按不超过 30% 比例补；上海"每月最高 5000 元"是等价词元额度而非现金</td><td>每条数字必须同时写「比例 / 上限 / 性质」三列，禁止只写上限</td></tr>
+      <tr><td><b>社区奖励 ≠ 企业可得</b>：上海 500 万、南京 500 万、北京市级 200 万、河北 500 万均是对社区/运营主体的奖励</td><td>事实表强制「适用对象」字段，取值为社区运营方 / OPC 企业 / 个人</td></tr>
+      <tr><td><b>多级叠加与版本冲突</b>：同城市市级+区级并存，多地明确"从优不重复"；通州 3 号文被 4 号文废止、30万/50万与合并 50 万两套口径</td><td>标注层级 + 引用最新实施指南 + 遇冲突以官方最新原文为准并写勘误</td></tr>
+      <tr><td><b>征求意见稿 ≠ 生效</b>：海淀若干措施、龙岗"龙虾十条"均为征求意见稿；部分区级条款仅见媒体转述</td><td>状态字段五选一；征求意见稿单独标记且不得进入对照表主榜</td></tr>
+      <tr><td><b>规划目标 ≠ 已兑现</b>：2027/2028 年社区数、企业数、人才数均为规划指标；社区"单家最高 300 万"等常为运营方口径</td><td>一律标注「规划目标 / 运营方口径 / 官方条文」，不作为已实现成效引用</td></tr>
+    </tbody>
+  </table></div></div>
+  <div class="warn"><b>合规底线：</b>①只做信息整理与口径校准，不表现为政策发布方、不承诺代办申报或保证拿到补贴；②不复制政策原文全文，只做事实字段 + 原文链接；③每条数字可回溯到具体文号与 URL；④页脚固定免责声明"以主管部门最新文件与实施细则为准"；⑤涉及具体客户项目、内部金额、地域口径一律沿用板块② 定案的抽象化规则（"某城市副中心 OPC 生态园区"）。</div>
+  <div class="card">
+    <h3>更新机制（决定长期可信度，比首版内容更重要）</h3>
+    <p><b>月度核查</b>：新增/失效/修订三类清单，逐条比对官方原文 → 更新 <code>dateModified</code> 与版本 → 写入 <code>/opc/policy/updates/</code> → RSS + 百度推送。</p>
+    <p><b>季度复盘</b>：来源分级复核、媒体转述升级为官方原文或降级删除、问句集命中率回看、失效页面保留并标注（不删 URL，防收录断裂）。</p>
+    <p><b>勘误可见</b>：任何修正留痕，公开"某条于某日按新指南修订"，这本身就是 AI 判定可信来源的强信号。</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">八、分期：可以先行，不必等首页改版</h2>
+  <div class="card"><div class="scroll"><table>
+    <thead><tr><th style="width:130px">阶段</th><th style="width:230px">范围</th><th>为什么这样切</th><th style="width:150px">验收</th></tr></thead>
+    <tbody>
+      <tr><td><b>P0 最小集</b><br>可独立先上</td><td>总览 + 券种词典 + 口径说明 + 首批 4 城（北京/上海/深圳/成都，官方原文最全）<span class="tag good"> 约 7 页</span></td><td>纯静态新增页，不依赖 M1 的 git/tokens/首页改版；先让 AI 引擎有东西可抓、可引用，尽早启动收录时钟</td><td>7 页 200、schema 校验通过、推送成功</td></tr>
+      <tr><td><b>P1 扩面</b></td><td>再补 6–8 城 + 横向对照表 + 更新日志/RSS + 落地解读内链</td><td>形成"全国版图"实体信号，对照表是权威度跃迁的关键件</td><td>政策类问句进入月度抽查基线</td></tr>
+      <tr><td><b>P2 联动</b></td><td>与 /opc/ 能力页、板块③ 术语词条、洞察选题轮转打通</td><td>把政策流量沉淀为商机与内链权重</td><td>AI 爬虫抓取页分布扩散；留资归因可查</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px;font-size:13px;color:var(--ink-2)"><b>建议把它插到总方案 P0 与 P2 之间：</b>技术基建 P0 不动，案例矩阵仍需你逐格确认，而政策库素材全部公开可核、无需客户授权，是当下唯一能立刻开工且见效最快的一块。若认可，我下一步可直接产出「券种词典 + 首批 4 城」的正文样例给你审口径。</p></div>
+</section>
+
+<section>
+  <h2 class="sec">九、需要你拍板的 3 个点</h2>
+  <div class="dec"><div class="t">1. 政策库的对外身份：厂商内容 vs 中立工具</div>
+    <div class="r">做成"云安华通 OPC 政策观察"（厂商署名、可带能力与留资）还是尽量中立的"OPC 政策对照库"（品牌弱化、靠内链与出处导流）？</div>
+    <div class="s">我的建议：厂商署名但内容中立——标注"由云安华通整理"，不硬广、不承诺代办。中立姿态反而更易被 AI 引用，署名保留实体加权。</div></div>
+  <div class="dec"><div class="t">2. 首批城市范围与维护承诺</div>
+    <div class="r">先做 4 城做深，还是一次铺 10 城做广？月度核查是否能固定投入（建议约 0.5 人日/月）？</div>
+    <div class="s">我的建议：先 4 城做深（口径与模板跑通），P1 再扩面。政策类内容"过期未更新"比"城市少"伤害更大，宁可少而准。</div></div>
+  <div class="dec"><div class="t">3. 是否纳入一次性回访自动化（11/8 那类检查）</div>
+    <div class="r">把"政策页 AI 引用率 + 抓取页分布 + 失效条目数"并入既有月度/一次性检查任务？</div>
+    <div class="s">我的建议：纳入。政策库是唯一能给出早期有效信号的板块，不纳入就等于没有度量。</div></div>
+</section>
+
+<footer>
+  本文件为板块② <b>补充议题讨论底稿</b>，与《官网 GEO 引流整改方案（2026-12-30）》《板块② OPC 园区讨论底稿（2026-12-30）》配套；沿用板块② 已定案六条口径（园区运营方为主线、脱敏截图+能力清单、抽象客户口径、方法论全讲但抽象化举例、明说基于 DeepTalk 平台开发、独立 /opc/ 入口并进主导航）。<br>
+  文中所有政策名称、文号、日期与数字均来自 2026-12-30 公开检索的政府官网原文、官方政策解读、省级党媒与百科词条，已按来源性质分级标注；<b>未虚构任何客户名、成效数字或政策条款</b>。征求意见稿、规划目标与运营方口径均已单独标记，正式页面须以主管部门最新文件与实施细则为准。<br>
+  本稿只做评估、架构与口径设计，未写任何页面正文、未修改官网文件。
+</footer>
+</div>
+<script>
+(function(){
+  function bind(qid,fid,tid,cid){
+    var q=document.getElementById(qid),f=document.getElementById(fid),t=document.getElementById(tid),c=document.getElementById(cid);
+    if(!q||!f||!t)return;
+    var rows=[].slice.call(t.tBodies[0].rows);
+    function run(){
+      var kw=(q.value||'').trim().toLowerCase(),fv=f.value||'',n=0;
+      rows.forEach(function(r){
+        var txt=(r.innerText||r.textContent).toLowerCase();
+        var ok=(!kw||txt.indexOf(kw)>=0)&&(!fv||r.cells[0].innerText.trim()===fv);
+        r.style.display=ok?'':'none'; if(ok)n++;
+      });
+      if(c)c.textContent='显示 '+n+' / '+rows.length+' 条';
+    }
+    q.addEventListener('input',run); f.addEventListener('change',run); run();
+  }
+  bind('q1','f1','t1','c1');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>前沿模型第一次被分出「三档」：企业 AI 的计价单位，正从跑分换成单位成功任务成本 | 云安华通</title>
+  <meta name="description" content="2026 年 11 月 17—19 日，OpenAI GPT-6.2 降价、谷歌发布 Gemini 4 Neon 把「中档」单独定价、微软以五折促销价切入编程场景。同期哈佛工作论文与 arXiv 研究给出另一侧读数：分数更高的模型并未带来更多交付。本文拆解三档定价的实际条件、单价降账单不降的三个原因、按容错度分层选档的四步方法与六条验收条款，以及信创私有化下如何建私有回归评测台。">
+  <meta name="keywords" content="模型分层定价,单位成功任务成本,按任务选档,Gemini 4 Neon,GPT-6.2 Astra,MAI Code 2,回归评测集,信创私有化,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/model-tier-pricing-unit-task-cost-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN",
+    "addressRegion": "北京市",
+    "addressLocality": "北京市海淀区",
+    "streetAddress": "银谷大厦809"
+  },
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "前沿模型第一次被分出「三档」：企业 AI 的计价单位，正从跑分换成单位成功任务成本",
+  "description": "2026 年 11 月 17—19 日，OpenAI GPT-6.2 降价、谷歌发布 Gemini 4 Neon 把「中档」单独定价、微软以五折促销价切入编程场景。同期哈佛工作论文与 arXiv 研究给出另一侧读数：分数更高的模型并未带来更多交付。本文拆解三档定价的实际条件、单价降账单不降的三个原因、按容错度分层选档的四步方法与六条验收条款，以及信创私有化下如何建私有回归评测台。",
+  "author": {
+    "@type": "Organization",
+    "name": "云安华通"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.yunanht.com/assets/images/logo.png"
+    }
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.yunanht.com/blog/model-tier-pricing-unit-task-cost-2026.html"
+  }
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://www.yunanht.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "行业洞察",
+      "item": "https://www.yunanht.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "前沿模型三档定价与单位成功任务成本",
+      "item": "https://www.yunanht.com/blog/model-tier-pricing-unit-task-cost-2026.html"
+    }
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul, .article-content ol { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li, .article-content ol li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+    .article-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 24px;
+      font-size: 14.5px;
+    }
+    .article-content table th,
+    .article-content table td {
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: left;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    .article-content table th {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "前沿模型「三档定价」具体指什么？企业一定要买最贵那一档吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "指的是旗舰 / 中档 / 高频三层的公开价目。以 2026 年 11 月的价目表为例：谷歌 Gemini 4 Carbon 自 12 月 1 日起为每百万 Token 输入 4 美元、输出 20 美元，Neon 为 3 美元 / 15 美元，Hydrogen 为 1.50 美元 / 7.50 美元；OpenAI GPT-6.2 Astra 为 8 美元 / 40 美元，Sol 为 2 美元 / 10 美元。企业不需要买最贵那一档，而应按任务容错度分流：可自动回滚的任务走最低档，有客观判据的任务走中档，高后果任务必须走最高档并保留人工签批。前提是你有一套自己的回归集，能证明降档后返工没有变多。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么模型单价降了，企业的 AI 预算却没有减少？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为价目表上的单价只覆盖了真实成本的一小部分。至少有四项不在价目表里：一是返工与回滚成本，模型分数与交付产出之间没有稳定传导；二是配套框架成本，同一模型在不同运行框架下的任务完成率可以相差三倍（谷歌官方数据：Gemini 4 Neon 在 mini-SWE 下为 12.8%，在 Antigravity 下为 39.0%）；三是计价条件组合，长上下文溢价、缓存租期、延迟档位、批处理折扣会让实际账单偏离标价数倍；四是人审与评审工时，AI 提高的是代码产量，评审压力反而上升。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "信创与私有化部署的客户，怎么做模型选档和成本核算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "私有化环境反而更有条件做这件事，因为可以在同一套编排框架下同时挂载国产开源模型、商业模型私有实例与场景微调小模型，按任务分流，不必被单一厂商的模型谱系锁定。关键要处理三件事：一是回归集必须留在内网、评测过程不调用外网 API，评测框架本身也要私有化；二是每次上线记录模型版本、量化位数与推理框架版本，保证问题可追溯；三是推理资源要池化并按需调度，否则降档省下的算力不会体现在账单上。"
+      }
+    }
+  ]
+}
+  </script>
+  </head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>前沿模型第一次被分出「三档」：企业 AI 的计价单位，正从跑分换成单位成功任务成本</h1>
+    <div class="article-meta">
+      <span>2026-12-11</span>
+      <span class="dot"></span>
+      <span>阅读约 12 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule">
+    <strong>直接回答：</strong>2026 年 11 月，前沿模型第一次被明确分成「够用」「能干」「最难」三档并公开标价，企业 AI 的采购单位也随之从「模型跑分」换成「单位成功任务成本」。分数不再决定选型；能不能自己跑一套回归测试、把返工率算进预算，才是决定这一年 AI 是省钱还是烧钱的分水岭。
+  </div>
+
+  <p>过去一周，多位企业 CIO 向我提了同一个问题，措辞几乎一样：</p>
+
+  <p>「<strong>厂商报给我的单价降了 20%，为什么我的 AI 预算一分没少？</strong>」</p>
+
+  <p>这个问题背后是一笔很多人还没算清的账。2026 年 11 月中旬的 48 小时里，OpenAI、Google DeepMind、微软三家先后发布新一代模型，发布的重点都不是「又变强了多少」，而是<strong>「同一件事，现在花多少钱」</strong>。旗舰模型降了一档价，一个从没被单独定价过的「中档」被正式摆上货架，还有一个只服务于特定场景的小模型，单价低到只有通用旗舰的百分之一。</p>
+
+  <p>同一周，两份独立研究给出了另一侧的读数：<strong>模型分数更高的企业，并没有完成更多的工作。</strong> 哈佛的一项大样本研究显示，导入 AI 编码智能体后代码量涨了约三成，但以「真正上线交付的工单」计价，增量小到统计上与零无异；另一篇 arXiv 论文用一次出口管制造成的「被迫换模型」做自然实验，发现基准领先 10.8 分的模型，只换来 1.4 个百分点的合并率提升，而且这个提升在统计上并不显著。</p>
+
+  <p>这两件事同时发生并非巧合。它们共同说明：<strong>企业 AI 的计价单位正在从「模型的智力」迁移到「任务的产出」。</strong> 这篇文章分四步把这件事说清楚——先把事实摆齐（三家的定价与能力到底怎么定的档），再解释为什么「单价下降、账单不降」，然后给出一套可落地的选档与验收方法，最后说清在信创与私有化部署的环境里，这件事为什么反而更容易做成。</p>
+
+  <h2>一、事实：48 小时内，前沿模型被分成了三档</h2>
+
+  <h3>1. OpenAI：旗舰主动降一档价</h3>
+
+  <p>11 月 17 日，OpenAI 发布 GPT-6.2 Astra 与 GPT-6.2 Sol。据 OpenAI 官方定价页，Astra 为每百万输入 Token 8 美元、输出 40 美元，缓存输入 0.40 美元；Sol 为输入 2 美元、输出 10 美元；再往下的 Terra 为 1 美元／5 美元，Luna 为 0.10 美元／0.50 美元。Astra 的上下文窗口 105 万 Token、最大输出 128K、知识截止 2026 年 5 月 18 日。</p>
+
+  <p>比价格表更值得注意的，是官方定价页上写明的几条「条件」：</p>
+
+  <ul>
+    <li><strong>长上下文会涨价</strong>：输入超过 272K Token 时，整个请求的输入和缓存费率翻倍、输出费率为短上下文的 1.5 倍；</li>
+    <li><strong>缓存是有租期的</strong>：写入缓存按 30 分钟保留期计价，若按标准费率保留 12 小时，费用升至每百万 Token 20 美元；</li>
+    <li><strong>「快」要另外付钱</strong>：快速模式为标准的 2 倍，Ultrafast 在 2027 年 2 月 28 日之前为 3 倍，自 2027 年 3 月 1 日起变为 6 倍；</li>
+    <li><strong>批处理打五折</strong>：Batch 费率为标准费率的 50%，但相应地不保证时效。</li>
+  </ul>
+
+  <p>这四条把「单价」这个概念拆碎了。同一个模型，同样一段输入，因上下文长度、缓存命中与租期、延迟档位、是否批处理这五个变量，实际账单可以相差数倍。企业采购时如果只比对「输入多少钱一百万 Token」，比的是一个几乎不存在的理想状态。</p>
+
+  <h3>2. Google DeepMind：第一次给「中档」单独定价</h3>
+
+  <p>一天之后的 11 月 18 日（北京时间 11 月 19 日），谷歌发布 Gemini 4 Neon，补齐了 Carbon（最强长程）与 Hydrogen（日常高频）之间的中间档。据 Google Cloud Vertex AI 官方价目表，Neon 为输入每百万 Token 3 美元、输出 15 美元、缓存读取 0.15 美元；Hydrogen 为 1.50 美元／7.50 美元；Carbon 自 2026 年 12 月 1 日起由 2 美元／10 美元调整为 4 美元／20 美元。非全球区域的价格还要再高 10%。</p>
+
+  <p>Neon 的能力定位也写得很清楚：</p>
+
+  <ul>
+    <li><strong>上下文与档位</strong>：100 万 Token 上下文，Low / Medium / High / xHigh 四档思考深度，可在单个上下文窗口内同时处理电子表格、PDF、图表、音频与视频，并整合成结构化交付物；</li>
+    <li><strong>评测读数</strong>：据 Google 官方博客与 DeepMind 模型页，Neon 在 Artificial Analysis 智能指数上为 61 分、Vals Index 70.9%、Agentic coding 的 CursorBench 4.1 为 65.4%、Terminal-Bench 4.1 为 65.2%、FrontierCode 2.0 为 46.2%；</li>
+    <li><strong>成本口径</strong>：官方称在默认 High 档位下单任务成本比同系列 Carbon 低约 32%，速度约为后者的 3 倍。</li>
+  </ul>
+
+  <p>其中最有信息量的一个数字，是 <strong>SWE-sweep 的两套跑法差异</strong>：Neon 在通用的 mini-SWE 评估框架下解决 12.8% 的任务，接入谷歌自家 Antigravity 运行框架后升到 39.0%；同一组对照里，Claude Opus 5.5 从 mini-SWE 换到 Claude Code 后由 3.6% 升至 10.1%，而 GPT-6.2 Sol 从 mini-SWE 换到 Codex 后反而从 11.6% 降到 8.3%。这组数字说明的不是「谁更聪明」，而是<strong>同一个模型在不同运行框架里，产出可以相差三倍</strong>。而这套框架与模型是联合训练的——换句话说，成绩里有相当一部分属于「配套」，不属于「模型」。</p>
+
+  <h3>3. 微软：把「便宜」做成产品路线</h3>
+
+  <p>同样在 11 月 17 日，微软在 Ignite 2026 上一次性发布了一批自研 MAI 模型，其中与企业日常最相关的是两款编程模型。据微软官方材料与多家媒体报道：</p>
+
+  <table>
+    <thead>
+      <tr><th>模型</th><th>四基准平均通过率</th><th>单任务成本（微软口径）</th><th>定价（每百万 Token）</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>MAI Code 2</strong></td>
+        <td>63.2%</td>
+        <td>0.309 美元</td>
+        <td>输入 0.50 / 输出 2.50 / 缓存 0.025（促销价）</td>
+      </tr>
+      <tr>
+        <td>GPT-6.1 Sol</td>
+        <td>64.1%</td>
+        <td>0.761 美元</td>
+        <td>输入 2 / 输出 10</td>
+      </tr>
+      <tr>
+        <td>Claude Opus 5.5</td>
+        <td>65.3%</td>
+        <td>6.306 美元</td>
+        <td>输入 4 / 输出 20</td>
+      </tr>
+      <tr>
+        <td><strong>MAI Code 2 Flash</strong></td>
+        <td>61.0%（三基准）</td>
+        <td>0.052 美元</td>
+        <td>输入 0.05 / 输出 0.25</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>表里的三项对比基准为 DeepSWE 1.1、Terminal-Bench 2.1、SWE-Atlas 与 FrontierCode v1.1，均在 GitHub Copilot 环境中以最高推理强度运行，分数与费用部分来自 Artificial Analysis。这里有三个必须同时说清的限定：</p>
+
+  <p><strong>第一，0.309 美元是按五折促销价算出来的。</strong> 微软的促销定价执行至 2027 年 5 月 17 日，之后标准价翻倍（Code 2 为输入 1 美元、输出 5 美元）。做三年 TCO 时若用促销价外推，结论会系统性偏乐观约一半。</p>
+
+  <p><strong>第二，短板是微软自己写的。</strong> 官方明确两款模型优先服务客户日常的编程工作，基础科学研究和超长链条的智能体任务「暂未专门调优」。数据也印证了这一点：需要整仓库推理的 SWE-Atlas 上，MAI Code 2 为 43.1%，Claude Opus 5.5 为 57.5%。</p>
+
+  <p><strong>第三，同场还有一条对信创客户特别重要的发布。</strong> 微软推出了 Licensed Weights：企业可以拿到 MAI 模型权重，用自己的数据定制，然后在自己的 Azure 环境里运行，谁能访问、何时升级由企业决定，数据与定制成果归企业所有。这是「模型可私有化」第一次从开源模型的专利，变成商业闭源模型的可选项。</p>
+
+  <p>但请注意它的边界：它落地的位置是<strong>企业自己的 Azure 环境</strong>，不是企业自己的机房。对必须满足数据不出域、全栈信创的政企客户来说，这一条仍然是「境内公有云的私有实例」，而不是「内网私有化」。</p>
+
+  <h3>4. 顺手纠正两个容易记错的数字</h3>
+
+  <p>这一周的新闻量很大，传播中已经出现了几处口径漂移，写作时务必要对齐原始出处：</p>
+
+  <ul>
+    <li><strong>Neon「单任务成本比 Carbon 低 17%」与「低 32%」不是同一件事。</strong> 官方给的是「默认 High 档位下单任务成本比 Carbon 低约 32%」；而 Artificial Analysis 按自家方法测得的每任务花费为 6.44 美元对比 7.76 美元（约 -17%）。两者测试条件不同，不应混用。</li>
+    <li><strong>Anthropic 上市、英伟达财报这类资本事件，与本篇的选型判断无关。</strong> 它们说明的是「算力供给与资本开支会不会持续」，而不是「你的场景该用哪一档模型」。把资本叙事和采购决策混在一起，是今年企业 AI 预算最容易失控的地方。</li>
+  </ul>
+
+  <h2>二、解读：为什么单价降了两成，预算一分没少</h2>
+
+  <p>先看第一份研究。哈佛研究者 Fiona Chen 与 James Stratton 的工作论文《Artificial Intelligence in the Firm: Bottlenecks in Software Production》，基于工程分析平台 Jellyfish 的数据，覆盖 2021 年 1 月至 2026 年 3 月、数百家企业、数十万研发人员、约 3 亿条工作事件，用交错双重差分模型区分 AI 编码助手与 AI 编码智能体两类工具。</p>
+
+  <p>结论可以概括成一句话：<strong>产量全线上升，交付几乎没有变化。</strong></p>
+
+  <ul>
+    <li><strong>产量侧</strong>：导入 AI 编码智能体后，代码行数约 +30%（人均每月多 1,494 行，基线 5,017 行）、提交 +20%、PR +23%；偏辅助的编码助手增幅更小，代码行数约 +12%，且只有提交数达到统计显著；</li>
+    <li><strong>交付侧</strong>：以「已解决的 Jira 工单」衡量，每月仅多 0.12 个（基线 3.67，标准误 0.17），统计上与零无法区分；不同修订版本给出的工单增幅口径在 12%—13.7% 之间，仍远低于代码量涨幅；</li>
+    <li><strong>瓶颈迁移</strong>：PR 从提交到合并的耗时增加约 49%（约 7 天到 10.5 天），收到正式修改请求的 PR 占比从约 13% 接近翻倍，每 PR 评论数增加约 35%，企业约多抽 14% 的人力进评审。</li>
+  </ul>
+
+  <p>论文自己的解释是约束理论：工程师只有 30%—40% 的时间在写代码，其余在评审、需求对齐、测试与部署。AI 把「编码」压到接近零成本，压力立刻全部挤到下一个固定容量的闸门——评审。</p>
+
+  <p>再看第二份研究。arXiv 论文《Higher-Scoring Coding Models Did Not Get More Work Done》（arXiv:2611.23216，作者 Yining Hua，2026 年 11 月 17 日）抓住了一个天然实验：2026 年 6 月 12 日，出口管制导致 Claude Fable 5 的访问中断 19 天，297 名原用户被迫切换到 Opus 4.8（SWE-Bench Pro 低约 11 分），对照组是 8,908 名始终使用 Opus 4.8 的开发者。人没换、项目没换，只有模型变了。</p>
+
+  <ul>
+    <li>被迫降级期间，PR 的 7 日合并率提升 1.4 个百分点，95% 置信区间 [-1.4, +4.3]，不显著；</li>
+    <li>扩展到另外五次模型升级（1,208 名开发者、15,442 个 PR），加权平均为 -0.9 个百分点，五个点估计全部为负；</li>
+    <li>机制探查给出了原因：抽样 2,019 个 PR 中 95% 由作者本人合并、90% 没有他人批准，各阶段中位开合间隔不足半小时——<strong>换模型前，开发者已把 94.5% 的 PR 在 7 天内合并完，天花板效应让新模型无处提升</strong>。</li>
+  </ul>
+
+  <h2>三、判断：账单上真正贵的三项，都不在价目表里</h2>
+
+  <p>把两份研究和三家的定价放在一起，可以得到一个对采购决策更直接的结论：<strong>价目表上的单价，只覆盖了企业真实成本的一小部分。</strong> 剩下的大部分藏在这三处：</p>
+
+  <h3>第一项：返工与回滚</h3>
+
+  <p>分数与产出之间没有稳定传导，意味着「换更强的模型」并不能自动减少返工。判断一个模型能不能进生产，唯一可靠的办法是在企业自己的任务集上跑一遍前后对照——而不是看榜单。这件事的成本，通常是一个模型单价降幅的若干倍。</p>
+
+  <h3>第二项：配套（Harness）</h3>
+
+  <p>Neon 从 12.8% 到 39.0% 的跃升，和 Sol 从 11.6% 到 8.3% 的下滑，是同一件事的两面：<strong>模型能力有一大半由运行框架兑现或抵消。</strong> 一个企业如果只是把 API 接进自己的老系统，拿到的往往是 mini-SWE 那一档的成绩；只有当工具编排、上下文管理、子智能体调度与验证环节一起建起来，才可能接近厂商演示的效果。私有化部署的意义正在这里——框架在谁手里，成绩就在谁手里。</p>
+
+  <h3>第三项：计价条件的组合</h3>
+
+  <p>前文列出的长上下文溢价、缓存租期、延迟档位、促销价到期日，都会让实际账单偏离标价。举一个常见的组合：一份三万字的技术方案 + 一个需要多轮修改的智能体工作流，如果每轮都重新灌入全文、且不命中共缓存，实际成本可能是标价的数倍；反过来，把稳定不变的部分做成可缓存的前缀，成本可能只有标价的三成。这两者的差别不在模型，在工程。</p>
+
+  <table>
+    <thead>
+      <tr><th>成本项</th><th>价目表上有没有</th><th>企业该怎么管</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Token 单价</td>
+        <td>有</td>
+        <td>只在同等上下文长度、同等延迟档位下横向比较</td>
+      </tr>
+      <tr>
+        <td>缓存命中率与租期</td>
+        <td>部分有</td>
+        <td>把稳定前缀结构化，实测命中率；写入缓存的 12 小时租期要算进账</td>
+      </tr>
+      <tr>
+        <td>促销价到期</td>
+        <td>有（容易被忽略）</td>
+        <td>TCO 按标准价算，促销价只作一年期预算</td>
+      </tr>
+      <tr>
+        <td>返工与回滚</td>
+        <td>无</td>
+        <td>自建回归集，每次换模型跑前后对照，返工工时折价计入</td>
+      </tr>
+      <tr>
+        <td>评审与人审工时</td>
+        <td>无</td>
+        <td>把评审人效作为交付指标，而不是把「生成了多少」当成果</td>
+      </tr>
+      <tr>
+        <td>配套框架建设</td>
+        <td>无</td>
+        <td>一次性投入，按三年摊销；它决定能不能拿到厂商演示的那一档成绩</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>四、方法：把「按任务选档」做成一套可以签字的东西</h2>
+
+  <p>三档模型同时存在，理论上给了企业一个很大的优化空间：日常高频任务走中档，最难的留给旗舰。但要让这件事真正省钱，需要一套流程，而不是一个采购决定。以下是我们给客户做这件事的顺序，通常四周内能跑完第一轮。</p>
+
+  <h3>第 1 步：把场景按「容错」而不是按「难度」分层</h3>
+
+  <p>大多数企业分层的依据是「这个任务难不难」，这是错的起点。正确的分层依据是「错了会怎样」：</p>
+
+  <ul>
+    <li><strong>可自动回滚层</strong>：代码补全、单测生成、日志归类、表格字段映射。错了能立刻发现、能一键撤销，适合走最低档模型 + 自动校验；</li>
+    <li><strong>有明确判据层</strong>：合同条款抽取、工单分类、报销单据核验、设备告警归因。错误有客观判据，适合走中档模型 + 抽检；</li>
+    <li><strong>高后果层</strong>：对外发布的公文与公告、财务口径测算、生产参数调整、涉密材料处理。错误代价不可逆，必须走最高档 + 人工签批，且不因价格调整而降档。</li>
+  </ul>
+
+  <h3>第 2 步：建一套自己的回归集，规模不大但必须真实</h3>
+
+  <p>回归集的全部意义，是让「换模型」变成一次可验证的实验，而不是一次信仰升级。经验上，一个场景 60—120 条真实历史任务就足够形成判断，关键是三条：<strong>任务必须来自真实业务、判据必须客观、样本要覆盖已知的困难子类</strong>。</p>
+
+  <p>每次换档，只记两笔账：<strong>同批任务的总花费</strong>与<strong>需要人工返工的条数</strong>。这两笔账的乘积就是「单位成功任务成本」，其余指标一律不看。哈佛那篇研究已经证明了：只看产量，结论一定是乐观的。</p>
+
+  <h3>第 3 步：用「一周 A/B」代替一次性评估</h3>
+
+  <p>分数在静态基准上区分不出差别，但真实使用中差异会以摩擦的形式暴露出来——模型是不是反复读同一个文件、长会话中会不会丢掉前文、改一处会不会顺手改坏别处。这些问题只在线上一周的使用中显现。建议做法是让同一批人在真实工作中交替使用两档模型，只记录返工次数与主观可用性评价。</p>
+
+  <h3>第 4 步：把结论写进合同与验收标准</h3>
+
+  <p>这一步最容易被跳过，但它决定了下一年的预算。至少要在技术协议里写清六件事：</p>
+
+  <ol>
+    <li><strong>计价单位</strong>：单位成功任务成本，而非 Token 单价；并注明样本量与统计口径；</li>
+    <li><strong>价格锁定条款</strong>：区分促销价与标准价，写明到期日与到期后的价格上限；</li>
+    <li><strong>上下文与缓存口径</strong>：长上下文溢价、缓存租期、缓存命中率的承诺下限；</li>
+    <li><strong>降档/换模型的告知义务</strong>：模型版本变更须提前告知，并允许甲方在变更后两周内无责退出；</li>
+    <li><strong>返工责任</strong>：因模型或框架缺陷导致的批量返工，如何计价、由谁承担；</li>
+    <li><strong>自建回归集的准入权</strong>：甲方有权用自有任务集做验收，结果作为付款条件。</li>
+  </ol>
+
+  <h2>五、信创与私有化：为什么内网里反而更容易把这件事做成</h2>
+
+  <p>很多客户认为「私有化部署」意味着放弃最新的模型能力。今年以来这个判断正在被两边同时改写。</p>
+
+  <p><strong>一方面，商业模型开始有条件地允许私有</strong>。前文提到，微软的 Licensed Weights 允许企业拿权重、用自己的数据定制、在自己的 Azure 环境运行，并承诺数据与定制成果归企业所有。这至少说明一件事：把模型放进企业可控环境里，不再是开源模型的专利。</p>
+
+  <p><strong>另一方面，模型选型的自由度在内网里其实更高</strong>。公有云客户被厂商锁定在一条模型谱系上，换模型意味着换整套 API 与计费方式；而私有化部署的客户可以在同一套编排框架下同时挂载国产开源模型、商业模型的私有实例、以及面向特定场景微调的小模型，按任务分流。三档定价这件事，在内网里可以真正做到「一档都不浪费」。</p>
+
+  <p>但内网做这件事有三个额外的坑，需要提前处理：</p>
+
+  <ul>
+    <li><strong>评测集的敏感性</strong>：回归集来自真实业务，本身可能含敏感信息。它必须留存在内网，且评测过程不能调用外网 API——这意味着评测框架本身也要私有化；</li>
+    <li><strong>模型版本的可追溯</strong>：内网模型往往由不同团队陆续引入，版本混乱。每一次上线都要记录模型版本、量化位数、推理框架版本，否则出了问题无法定位是模型变了还是环境变了；</li>
+    <li><strong>算力与档位的匹配</strong>：中档模型的价值在于「用更少的算力跑通更多任务」，如果内网的推理资源调度还是按峰值预留，那么降档省下的算力根本体现不到账单上。这一层的价值，只有在资源池化与按需调度之后才会显现。</li>
+  </ul>
+
+  <h2>六、风险提示：这些数字先当作「待复现」</h2>
+
+  <p>写这类文章最大的风险，是把厂商的自测数字当成行业事实。以下几条请务必带着限定读：</p>
+
+  <ul>
+    <li><strong>三家的对比表都由厂商自己发布。</strong> 微软的 63.2% / 0.309 美元出自自家测试平台，费用按五折促销价计算；谷歌的 39.0% 出自与模型联合训练的运行框架；OpenAI 的降本数字同样是自测。目前没有第三方在同一批企业任务上做过交叉复跑。</li>
+    <li><strong>哈佛那篇是未经同行评审的工作论文。</strong> 数据来自商业分析平台的客户样本、仅覆盖软件业、观察窗口约一年，且做了多次修订（样本口径、指标口径均有调整）。它的价值在于指出了「产量与交付脱节」这个方向，不在于某个具体百分比。</li>
+    <li><strong>arXiv 那篇的天花板效应限制了外推。</strong> 样本里的开发者本来就已经把 94.5% 的 PR 在 7 天内合并完，新模型几乎没有提升空间。这个结论对「已经很顺畅的精英团队」成立，对「还在为交付发愁的团队」未必成立。</li>
+    <li><strong>价格是会变的。</strong> Carbon 已在 12 月 1 日由 2/10 调整为 4/20 美元；微软促销价 2027 年 5 月 17 日到期翻倍。任何以当前价目表做的三年测算，都必须附上价格假设。</li>
+  </ul>
+
+  <h2>七、云安华通 View：先建尺子，再谈省钱</h2>
+
+  <p>回到开头那位 CIO 的问题。我们的回答通常是这样一句：<strong>单价降了两成，预算没少，说明你的成本根本不在单价上。</strong></p>
+
+  <p>我们给这类客户做的第一件事，从来不是换模型，而是先把「尺子」造出来：</p>
+
+  <ul>
+    <li><strong>场景分层与分流</strong>：按容错度把现有智能体分成三层，各自绑定默认档位，并在 LinkClaw 的编排层做成可切换的路由策略——换档不改业务代码；</li>
+    <li><strong>私有化回归评测台</strong>：把客户的真实历史任务沉淀成回归集，留在内网，模型版本变更时自动跑前后对照，输出「单位成功任务成本 + 返工条数」两栏报告；</li>
+    <li><strong>成本口径仪表盘</strong>：把 Token 花费、缓存命中率、长上下文溢价、失败重试、人审工时合并成一张表，让每一次降档或升档都能看到账单变化；</li>
+    <li><strong>合同附件</strong>：把前文那六条验收条款做成标准附件，随交付文档一并提交，避免验收阶段对「什么叫降本」各说各话；</li>
+    <li><strong>全栈信创适配</strong>：模型、推理框架、评测台、审计日志全部运行在国产 CPU / 操作系统 / 数据库之上，数据与评测集不出内网。</li>
+  </ul>
+
+  <p>我们想给出的判断很朴素：<strong>2026 年之后，企业 AI 的竞争不在于谁能拿到最强的模型，而在于谁能用最低的单位成功任务成本，稳定地交付可验收的结果。</strong> 模型半年一换，这套尺子却可以用三年。先建尺子的人，每次换模型都是净收益；没有尺子的人，每次换模型都是一次赌。</p>
+
+  <p>如果你正在为明年的 AI 预算做准备，建议从一次「选型与成本诊断」开始：拿你现有的智能体清单、过去一个月的调用日志，以及三到五个最痛的业务场景，我们帮你算出当前的单位成功任务成本，并给出按容错度分三档的对照方案。这份诊断通常一次评审就能完成，但它会决定你明年该批多少预算、以及该向厂商提哪些条款。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">模型分层定价</span>
+    <span class="article-tag">单位成功任务成本</span>
+    <span class="article-tag">按任务选档</span>
+    <span class="article-tag">回归评测集</span>
+    <span class="article-tag">信创私有化</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="always-on-agent-idle-cost-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-12-08</div>
+        <div class="blog-body">
+          <h4>常驻智能体的账单真相：从「一直跑」到「事件唤醒」，企业 AI 的计费口径正在重写</h4>
+          <p>常驻智能体大部分时间在睡觉，「一直跑」的计费模型正在被事件驱动 + 按量计费替换。哪些任务不能休眠，信创内网怎么落地。</p>
+        </div>
+      </a>
+      <a href="agent-skill-governance-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-12-02</div>
+        <div class="blog-body">
+          <h4>从「装得上」到「算得清」：20 万个技能上架之后，企业智能体的第三条采购线</h4>
+          <p>技能层成为第三条采购线，三级门禁怎么接进 CI，单位任务成本怎么算，信创内网技能仓怎么建。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

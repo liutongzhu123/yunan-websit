@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常驻智能体的账单真相：从「一直跑」到「事件唤醒」，企业 AI 的计费口径正在重写 | 云安华通</title>
+  <meta name="description" content="Anthropic 公开全天候智能体五原语架构，微软 Azure 推智能体休眠快照、闲置近乎零计费，谷歌 Agent Compute Engine 早已按 microVM 暂停计费。常驻智能体大部分时间在睡觉，「一直跑」的计费模型正在被事件驱动 + 按量计费替换。本文拆解单位任务成本怎么算、哪些任务不能休眠、信创私有化下这套架构如何落地，附六条可写进合同的验收条款。">
+  <meta name="keywords" content="常驻智能体,事件驱动架构,智能体闲置成本,按量计费,单位任务成本,智能体TCO,信创私有化部署,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/always-on-agent-idle-cost-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN",
+    "addressRegion": "北京市",
+    "addressLocality": "北京市海淀区",
+    "streetAddress": "银谷大厦809"
+  },
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "常驻智能体的账单真相：从「一直跑」到「事件唤醒」，企业 AI 的计费口径正在重写",
+  "description": "Anthropic 公开全天候智能体五原语架构，微软 Azure 推智能体休眠快照与闲置近乎零计费，谷歌 Agent Compute Engine 按 microVM 暂停计费。常驻智能体大部分时间在睡觉，「一直跑」的计费模型正被事件驱动加按量计费替换。本文拆解单位任务成本怎么算、哪些任务不能休眠、信创私有化下如何落地。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/always-on-agent-idle-cost-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "常驻智能体的账单真相：计费口径正在重写", "item": "https://www.yunanht.com/blog/always-on-agent-idle-cost-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul, .article-content ol { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li, .article-content ol li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+    .article-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 24px;
+      font-size: 14.5px;
+    }
+    .article-content table th,
+    .article-content table td {
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: left;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    .article-content table th {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "什么是常驻智能体（Always-on Agent）？它需要 7×24 一直调用大模型吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要。Anthropic 在 2026 年 11 月 13 日发布的《Building always-on agents》明确指出，常驻智能体绝大多数时间在休眠、不消耗 Token，只有事件或定时器触发时才唤醒跑一轮，跑完写回状态再睡回去。它由五个外围部件构成：事件收件箱、定时器、持久记忆、权限、发件箱。所谓常驻是用户体验，底层是断续唤醒。把常驻理解成每隔几秒调一次模型，既昂贵又难以处理重复事件、并发与授权边界。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "智能体的闲置成本到底有多高，为什么现在才被重视？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "智能体的成本结构与传统软件截然不同：它可能几分钟内密集调用模型和工具，也可能连续数小时等一个人审批。如果按持续运行的服务器或沙箱计费，大部分开销都浪费在等待上。2026 年 10 月起，谷歌 Agent Compute Engine、微软 Azure 智能体休眠快照、Anthropic 五原语架构先后把空闲状态做成可暂停、可从快照恢复的形态，闲置期间几乎不产生计算费用。这也是扎克伯格所说 Meta 因服务器资源限制而推迟 Muse 代理全球上线的同一类问题。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业采购智能体时，报价该按 Token 单价还是按单位任务成本？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "应该按单位成功任务成本，并强制附注口径。Token 单价只反映输入输出计量，不反映缓存命中率、忙闲时差异、工具调用与编排开销、重试与失败循环、以及等待审批期间的闲置时长。厂商自报的降本幅度（如长任务成本降 78%）多为特定基准或自测，尚无第三方复现。合同里应写明：计价单位、缓存与闲时是否计入、失败重试如何计费、闲置是否单独收费、以及一个可被甲方抽样复算的样本量。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>常驻智能体的账单真相：从「一直跑」到「事件唤醒」，企业 AI 的计费口径正在重写</h1>
+    <div class="article-meta">
+      <span>2026-12-08</span>
+      <span class="dot"></span>
+      <span>阅读约 12 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule">
+    <strong>直接回答：</strong>常驻智能体绝大部分时间在睡觉，不消耗算力也不该被计费。当主流云厂商与模型厂商同时把「闲置可暂停、快照可恢复、按实际工作量计费」做成产品能力，企业采购智能体的计价单位就必须从「每百万 Token 单价」换成「单位成功任务成本 + 闲置费率」，否则省下的单价会被等待时间吃回去。
+  </div>
+
+  <p>上个季度，一家省属投资集团的科技部负责人给我看了一张内部账单，问了一个让我们都没预料到的问题：</p>
+
+  <p>「<strong>我们这批智能体，每天真正干活的时间加起来不到 3 个小时，为什么云上资源账单是 7×24 的？</strong>」</p>
+
+  <p>账单不复杂：12 个业务智能体，全部按「常驻运行」的方式部署在容器里，每个容器挂着固定内存、固定并发，等着外部系统调它。白天有几波高峰，晚上基本空转，周末更空。但因为在等——等一封邮件进来、等一张工单流转、等一个部门经理点「同意」——所以进程不能停，资源不能还，钱照付。</p>
+
+  <p>这不是这家集团才有的问题。过去两年，所有把智能体从「试用」推向「生产」的企业，都会撞上同一堵墙：<strong>智能体的成本结构和传统软件完全不一样，而大多数企业的采购口径还停留在传统软件那一套。</strong> 传统系统是「人来了才开机」，智能体是「一直开着等人来」。当部署数量从 3 个涨到 300 个，这一层空转就成了账单上最大的一项。</p>
+
+  <p>有意思的是，2026 年 10 月到 11 月，海外的三家关键玩家——谷歌云、微软、Anthropic——在同一个方向上先后落子，而且用的几乎是同一个动作：<strong>把「空闲」变成一个可以被暂停、被快照、不被计费的状态。</strong> 这篇我们就讲清楚三件事：这条曲线是怎么走过来的、企业算账时到底该换掉哪个参数、以及哪些任务根本不能休眠——最后一件事，才是真正决定项目会不会在验收阶段翻车的地方。</p>
+
+  <h2>一、事实：三周之内，三家公司把「闲置」做成了一个产品特性</h2>
+
+  <h3>1. 谷歌云：给每个智能体一台会睡觉的电脑</h3>
+
+  <p>2026 年 10 月 22 日，谷歌云在 Linux 基金会主办的 AGNTCon + MCPCon 大会上发布 <strong>Agent Compute Engine</strong>。它的做法是给每个智能体分配一台硬件隔离的 microVM（微型虚拟机），跑在 Cloud Hypervisor 上、由谷歌自研 Titanium 芯片承载。</p>
+
+  <p>核心设计有两条，都直接指向成本与安全：</p>
+
+  <ul>
+    <li><strong>空闲即检查点</strong>：谷歌把沙箱的命令运行时和宿主机做在一起，所以宿主机能准确知道「这个智能体的工具调用已经结束、正进入思考阶段、手上没有在跑的东西」。此刻它给 microVM 打检查点、移入空闲态，官方表述是此时不消耗活跃资源；下一次工具调用到来时从快照快速恢复。</li>
+    <li><strong>凭证不进沙箱</strong>：microVM 内部不持有任何真实凭据，服务凭据在出口处、由网关在策略校验后注入。也就是说，一个被提示词注入骗到的智能体，手上没有可偷的钥匙。</li>
+  </ul>
+
+  <p>需要说清的边界是：这项服务当时已经跑了谷歌自己的 Gemini 工作智能体和 Antigravity 编码智能体，但<strong>面向客户的预览「在未来数月内开放」，官方未公布定价</strong>。同批发布的开源版 <strong>Agent Substrate</strong>（面向 Kubernetes）给出了一组谷歌自测数据：20 万个智能体规模下每秒 500 次激活、挂起与恢复均在 500 毫秒以内、密度最高提升 10 倍。这些是谷歌自家基准，不是第三方复现结果，引用时应标注口径。</p>
+
+  <h3>2. 微软：从「一直开着」到「存快照、关掉、再叫醒」</h3>
+
+  <p>三周后的 11 月 17 日，微软 Ignite 大会在旧金山开幕。会前据三位微软员工向媒体披露，Azure 云部门开发了一套新的智能体托管系统，并计划在 Ignite 上正式推出：<strong>智能体可以把自己的工作状态保存成快照并进入关闭状态，直到再次被调用时基于快照重新激活；这意味着闲置期间客户几乎不需要付费</strong>。快照存放在 Azure 的安全沙盒内，沙盒与互联网隔离、与其他租户数据切分。</p>
+
+  <p>同一场会上，计费口径也在变。据会前公开信息，微软计划在通过云解决方案提供商渠道销售的新购 Microsoft 365 Copilot Business 许可中<strong>默认启用按用量计费</strong>，并设置每用户每月 4000 个 Copilot Credits 的默认额度，该安排逐步在 2027 财年第三季度（2027 年 1—3 月）推出；同时推出的 Microsoft 365 E7 套餐为每用户每月 99 美元，整合 E5、Copilot、Agent 365 与 Entra。微软第三财季披露，按量付费 AI 客户数环比增长 75%。</p>
+
+  <p>值得注意的是，推动这件事的不只是竞争，还有真实的资源压力。Meta 首席执行官扎克伯格在财报电话会上明确表示，Meta 之所以尚未在全球范围推出其 Muse 代理，就是因为运行该代理需要消耗大量服务器资源。而据同一批报道，至少两家大型私募股权机构在 Copilot 按量计费工具上的支出，已经超过它们过去在 Office 365 订阅上的总花费——他们越来越多地用智能体自动完成数据分析。</p>
+
+  <h3>3. Anthropic：把「常驻」拆成五个可以单独实现的部件</h3>
+
+  <p>第三条线来自模型厂商自身的方法论。需要先纠正一个容易传错的细节：Anthropic 的《Building always-on agents》<strong>发表于 2026 年 11 月 13 日，作者 William Hu</strong>，而不是 11 月 17 日——日期差四天不影响判断，但引用时应当写准。</p>
+
+  <p>这篇文章的核心结论近乎悖论：<strong>常驻智能体大多数时间都在睡觉，并不「一直运行」。</strong> 官方把这种体验拆成五个外围原语：</p>
+
+  <table>
+    <thead>
+      <tr><th>原语</th><th>解决什么</th><th>企业落地含义</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>事件收件箱</strong></td>
+        <td>所有触发源（用户消息、Webhook、定时任务、审批结果、上一轮遗留待办）统一入队，由工作进程按序取出</td>
+        <td>崩溃不丢事件、并发不打架；它是唯一真实数据源，不是聊天记录</td>
+      </tr>
+      <tr>
+        <td><strong>定时器</strong></td>
+        <td>分「跟进」与「计划」两类，独立于收件箱存储；调度器轮询到期项，投递事件唤醒</td>
+        <td>主动跟进靠设闹钟，不靠每几秒问一次模型</td>
+      </tr>
+      <tr>
+        <td><strong>持久记忆</strong></td>
+        <td>用户指令、用户笔记、已告知过的内容、任务进度，独立存储，寿命长于工作进程</td>
+        <td>记忆与会话解耦，是有状态智能体与无状态聊天机器人的本质区别</td>
+      </tr>
+      <tr>
+        <td><strong>权限</strong></td>
+        <td>凭证代理（密钥不进智能体环境）、自动模式分类器拦截高危调用、延迟工具调用挂起等人批准</td>
+        <td>无人值守下风险最大的一环；批准期间工作进程去处理别的事件，不阻塞</td>
+      </tr>
+      <tr>
+        <td><strong>发件箱</strong></td>
+        <td>每轮运行三种收尾：写一条消息、判定无事可报保持沉默、挂起请示</td>
+        <td>从「话痨式流式输出」转向克制交付，控制推送频次与失败重试</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>官方给出的成本逻辑只有一句：智能绝大部分时间在睡，不消耗 Token。配套的降本数字是「在一项长程编码基准上，Opus 5.5 每个解决任务的成本比 Opus 5 低 78%，典型负载上约低 40%」——这两个数字出自官方对自家成本优化文档的引用，属于厂商自报，尚无第三方复现。</p>
+
+  <p>还有一条容易被忽略的时间线：Anthropic 在 <strong>11 月 12 日</strong>推出了 Claude Managed Agents 的自托管版本，企业可以把沙箱与执行框架放在自己的云账户或数据中心，智能体配置与会话记录存在企业自己的 PostgreSQL 16+ 数据库中，模型可选 Anthropic API、Amazon Bedrock、Google Cloud、Microsoft Foundry 或企业自建的模型中继服务器。这意味着「事件驱动 + 自托管」第一次在同一个产品里同时出现。</p>
+
+  <h2>二、解读：账单上真正贵的那一项，叫「等待」</h2>
+
+  <p>把三件事放在一起看，指向同一个结论：<strong>智能体的成本结构里，「计算」不是主体，「等待」才是。</strong></p>
+
+  <p>传统软件的计费直觉是「用了多少 CPU 小时」。但智能体的一天大致是这样的：</p>
+
+  <ul>
+    <li><strong>密集推理的几分钟</strong>：读文件、调工具、写结论，模型调用密集，这是真正在「算」的部分；</li>
+    <li><strong>等模型的几十秒</strong>：请求发出去了，等返回；</li>
+    <li><strong>等工具回执的几秒到几分钟</strong>：查数据库、跑脚本、调外部接口；</li>
+    <li><strong>等人的几小时到几天</strong>：审批、确认、补材料——这才是最长的一段。</li>
+  </ul>
+
+  <p>如果按「持续运行的服务器或沙箱」计费，最后那一段的每一分钟都在付钱，而且付的是最贵的钱（因为资源被独占、无法复用）。一家企业部署 300 个智能体，每个平均每天等待 6 小时，那么这 1,800 小时的等待全部进了账单——而它没有产出任何业务价值。</p>
+
+  <p>这也解释了为什么三家厂商会不约而同往同一个方向走：<strong>谁能把等待时间从账单里拿掉，谁的平台成本就更低，客户就更愿意在上面堆更多智能体。</strong> 换句话说，这不是一个「优化技巧」，而是一个会直接改变客户部署规模上限的产品能力——部署 30 个和部署 3,000 个，成本曲线是不是同一条，取决于这件事有没有做。</p>
+
+  <blockquote>
+    过去两年企业问的是「这个智能体能不能干成这件事」；从 2026 年底开始，能进生产的那批项目，问的都是第二个问题：<strong>「它一天干几件活，每件活多少钱，中间空转的那段时间算谁的？」</strong>
+  </blockquote>
+
+  <h2>三、企业落地：把计价单位从「Token 单价」换掉</h2>
+
+  <p>这是本文最实用的一节。绝大多数政企项目的漏算，都发生在采购与预算这一层——不是技术选错，而是<strong>算错</strong>。</p>
+
+  <h3>1. 三个必须区分的成本项</h3>
+
+  <ul>
+    <li><strong>单位任务成本</strong>：完成一个「业务上被验收通过」的任务，总共花了多少钱。注意是「成功任务」，失败重试、返工、人工补做的成本都要摊进去。</li>
+    <li><strong>闲置费率</strong>：智能体处于等待状态时，每小时（或每 GB·小时）收多少钱。这一项在传统报价单里通常根本没有，但它可能占到总成本的一半以上。</li>
+    <li><strong>唤醒延迟</strong>：从事件到达、到智能体真正开始干活，中间有多久。休眠不是免费的——恢复要时间，而业务是有 SLA 的。</li>
+  </ul>
+
+  <p>贵的不一定是最贵，便宜的不一定真便宜。一个单价只有对手 1/8 的模型，如果它的休眠恢复需要 8 秒、而你的业务要求 2 秒内响应，那它在你的场景里就不能用休眠；而一个单价高 20% 但支持快照秒级恢复的，反而可能让整个系统的 TCO 更低。</p>
+
+  <h3>2. 一张能直接用的对照表</h3>
+
+  <p>下面这张表，是我们给客户做架构评审时用的「双轨成本表」，把常驻轮询与事件驱动两条路线并排放在同一张纸上算：</p>
+
+  <table>
+    <thead>
+      <tr><th>成本项</th><th>常驻轮询（旧架构）</th><th>事件驱动（新架构）</th><th>合同里要问清什么</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>模型调用费</td>
+        <td>高：为了「不漏事」而缩短轮询间隔，空转也调</td>
+        <td>低：只有事件触发才调，空转不调</td>
+        <td>缓存命中是否单独计价、忙闲时是否有差异</td>
+      </tr>
+      <tr>
+        <td>闲置资源费</td>
+        <td>全额承担（进程不能停）</td>
+        <td>接近零（快照暂停）</td>
+        <td>快照存储是否另收、恢复是否另收</td>
+      </tr>
+      <tr>
+        <td>工具与编排开销</td>
+        <td>每轮都要重新加载工具描述</td>
+        <td>可按仓库/场景裁剪，只带用得到的</td>
+        <td>工具描述与系统提示是否计入输入 Token</td>
+      </tr>
+      <tr>
+        <td>失败与重试</td>
+        <td>失败后从头再跑一遍，成本翻倍</td>
+        <td>检查点可回退，从断点续跑</td>
+        <td>失败重试如何计费、有无上限</td>
+      </tr>
+      <tr>
+        <td>等待审批</td>
+        <td>资源被占，全程付费</td>
+        <td>挂起结束本轮，工作进程处理其他事件</td>
+        <td>挂起期间是否计费、挂起时长上限</td>
+      </tr>
+      <tr>
+        <td>响应时效</td>
+        <td>最快（随时在跑）</td>
+        <td>取决于唤醒延迟</td>
+        <td>需写明 P95 唤醒延迟与超时降级策略</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>这张表的价值不在于「新架构一定更好」，而在于它强迫采购方把两档成本都算出来。<strong>只报一档的报价单，本质上是不完整的报价单。</strong></p>
+
+  <h3>3. 一个容易被忽略的第三方数据点</h3>
+
+  <p>预算分配也要跟着变。UC 伯克利、微软研究院与微软安全团队联合开源的 <strong>TokenEconomizer</strong> 提供了一个很具体的拆解：他们先用 Claude Code 在 SWE-Bench 的 60 个任务上做了剖析，按仓库顺序执行，发现三种反复出现的浪费——</p>
+
+  <ul>
+    <li><strong>重复发现同一件事</strong>：一个仓库累计至少 5 个已完成任务后，<strong>30% 的工具调用在重复该仓库此前任务中的动作</strong>，而只有 7% 与另一个仓库的历史动作匹配；</li>
+    <li><strong>为用不上的工具付费</strong>：每轮收到 23 个工具描述，其中<strong>16 个从未被调用</strong>；</li>
+    <li><strong>卡在失败上</strong>：<strong>失败任务只占 17%，却花掉约 32% 的钱</strong>。</li>
+  </ul>
+
+  <p>在 277 个真实缺陷修复任务、6 个仓库、5 组智能体与模型组合上，这个不改模型、只在外围学习经验的开源插件把平均成本降低 <strong>18.4%–30.9%</strong>，30 个「仓库 × 组合」全部变便宜，Pass@1 有四组上升。但研究方自己给了两条重要限制：节省随经验积累，<strong>多数仓库要到第 6 个任务起累计费用才低于默认水平</strong>；而且相比单纯调低推理强度（成功率会掉 1.8–10.3 个百分点），这种按场景适应的外部策略只是「省钱且大体保住成功率」，不是免费午餐。</p>
+
+  <p>对企业的含义很直接：<strong>一个刚上线的智能体，头几个任务是亏的。</strong> 所以在做 TCO 测算时，不要拿「稳态单位任务成本」去推第一年的预算，否则一定超支。</p>
+
+  <h2>四、哪些任务不能休眠：这份「反面清单」比正面清单更值钱</h2>
+
+  <p>前面讲的都是收益。但作为一名做过交付的人，我更想强调的是风险侧——<strong>把事件驱动写成万能架构，几乎一定会在验收阶段翻车。</strong></p>
+
+  <p>事件驱动 + 休眠唤醒有三个结构性代价，每一个都能在具体场景里变成事故：</p>
+
+  <ul>
+    <li><strong>状态不完整</strong>：快照保存的是智能体的上下文、工具连接与外部系统状态。如果某个外部系统在休眠期间发生了变化（票据状态被改、库存被占用、审批人换了），恢复后的智能体拿的是过期认知。</li>
+    <li><strong>唤醒有延迟</strong>：从快照恢复到真正开始执行，是一个需要被测量的量。业务要求「告警到达后 30 秒内出处置建议」，而恢复要 90 秒，这个方案就是不合格的，哪怕它便宜一半。</li>
+    <li><strong>长时监控失效</strong>：需要「一直盯着」的任务，本质上不适合休眠。盯盘、舆情监测、产线异常连续追踪、跨日的项目风险跟踪——它们要的就是持续在场，休眠等于丢掉职责。</li>
+  </ul>
+
+  <p>所以我们的做法是把场景分成三类，不同类别的架构不同、交付标准也不同：</p>
+
+  <table>
+    <thead>
+      <tr><th>类别</th><th>典型场景</th><th>架构选择</th><th>关键指标</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>必须常驻</strong></td>
+        <td>实时告警处置、产线异常追踪、值守型监控、交易时段的实时风控</td>
+        <td>常驻进程 + 高频轮询，接受成本</td>
+        <td>端到端时延、可用性</td>
+      </tr>
+      <tr>
+        <td><strong>可休眠唤醒</strong></td>
+        <td>工单分派、采购申请初审、合同条款比对、日报周报生成、知识检索问答</td>
+        <td>事件收件箱 + 定时器 + 快照</td>
+        <td>单位任务成本、P95 唤醒延迟</td>
+      </tr>
+      <tr>
+        <td><strong>纯批量</strong></td>
+        <td>月度对账、批量合规筛查、年度报告归集</td>
+        <td>离线调度，跑完即销毁</td>
+        <td>单批总成本、可重跑性</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>这份分类还有一个额外作用：它是<strong>向业务方解释成本差异的最好抓手</strong>。当业务部门坚持「这个场景必须 7×24 实时」时，让他们看到常驻架构的成本是休眠架构的几倍，讨论就会从「技术选型」变成「业务权衡」——而权衡是业务方该做的决定，不是技术团队背的锅。</p>
+
+  <h2>五、信创与私有化：这件事在内网里更难，也更重要</h2>
+
+  <p>上面三家公司提供的都是公有云的托管能力。对一个必须私有化部署的国央企来说，这几条能力没有一条可以「开箱即用」——快照、暂停、凭证外置、事件队列，全都要在自家机房里自己搭。而这恰恰是内网环境里最容易被忽略的一段工程量。</p>
+
+  <p>我们在信创环境下落地这套架构时，踩过的坑大致可以归成五条：</p>
+
+  <ul>
+    <li><strong>状态必须落在企业自己的存储里</strong>。事件收件箱、定时器、记忆、发件箱，这四张表都要建在国产数据库上，且要能承受「工作进程崩溃后事件不丢」。这一条决定了系统能不能通过灾备评审。</li>
+    <li><strong>凭证必须彻底离开智能体环境</strong>。内网里最危险的做法，是把数据库账号写进智能体的环境变量或者配置文件。正确做法是在模型与业务系统之间放一个凭证代理，智能体发不带凭据的请求，代理在转发前注入，并把每一次注入记进审计日志。</li>
+    <li><strong>快照要能被审计</strong>。休眠快照里装的是上下文和中间结果，其中可能包含涉密或敏感信息。快照存在哪、谁有权恢复、保留多久、销毁如何留痕，这些在公有云上是厂商的事，在私有化环境里全部是甲方的事。</li>
+    <li><strong>唤醒延迟要在国产算力上实测</strong>。同一套架构，在 x86 上恢复 300 毫秒，在国产 CPU 上可能是 1.5 秒。这个数字不进实测报告，方案在会上就站不住。</li>
+    <li><strong>模型可替换要提前设计</strong>。事件驱动的架构让「换模型」这件事变得更容易（因为状态与流程不在模型里），但前提是你的编排层没有把某个模型的特殊返回格式写死。</li>
+  </ul>
+
+  <p>把这五条揉在一起，其实就是一句话：<strong>公有云上「买得到」的能力，在私有化环境里必须「建得出来」，而建得出来的前提是架构一开始就按「无状态执行、有状态存储、凭据外置」来设计。</strong></p>
+
+  <h2>六、六条可以写进合同的验收条款</h2>
+
+  <p>下面这六条，是我们建议直接写进招标文件或验收标准里的动作项。它们都能被测量、被抽样复算，不需要双方在会议室里辩论：</p>
+
+  <ul>
+    <li><strong>① 计价单位写成「单位成功任务成本」</strong>：并注明是否含缓存命中、忙闲时差异、工具调用与编排开销、失败重试。只报每百万 Token 单价的方案视为不完整报价。</li>
+    <li><strong>② 闲置费率单列</strong>：休眠/挂起状态下每小时（或每 GB·小时）的费用必须单列，快照存储费用与恢复次数费用单独说明；不得以「已包含」含糊处理。</li>
+    <li><strong>③ 唤醒延迟给 P95 而非平均值</strong>：写明在甲方实测环境（含国产 CPU/OS/数据库）下的 P95 唤醒延迟，以及超时后的降级策略（转人工、排队、还是直接失败）。</li>
+    <li><strong>④ 状态持久化可验证</strong>：验收时由甲方指定一次「工作进程强杀」场景，验证事件不丢、任务可从检查点续跑，且续跑不重复执行业务动作（幂等）。</li>
+    <li><strong>⑤ 凭据不进智能体环境可核查</strong>：现场演示一次凭据代理注入，确认智能体运行环境中不含任何明文账号、令牌或密钥；注入行为可在审计日志中按次查询。</li>
+    <li><strong>⑥ 场景分类清单随交付提交</strong>：交付方须提交「必须常驻 / 可休眠 / 纯批量」三类场景清单与判定依据，甲方有权对任一场景的判定提出复测要求。</li>
+  </ul>
+
+  <p>这六条加起来不到两页纸，但它们把「智能体省钱」这件听上去很虚的话，变成了可以在验收会上当场举证的条件。<strong>能举证的成本优化，才是真的成本优化；只在 PPT 上存在的降本，最后都会变成预算超支。</strong></p>
+
+  <h2>七、风险提示：那些漂亮的百分比，先当作「待复现」</h2>
+
+  <p>写到这里必须泼一盆冷水。本文引用的降本数字，绝大多数来自厂商自报或特定基准：</p>
+
+  <ul>
+    <li><strong>长任务成本降 78%、典型负载降 40%</strong>：出自 Anthropic 官方对自家成本优化文档的引用，属厂商口径；</li>
+    <li><strong>每秒 500 次激活、500 毫秒内挂起恢复、密度提升 10 倍</strong>：出自谷歌 Agent Substrate 的自家基准，测试方法未完整公开；</li>
+    <li><strong>闲置「几乎零费用」</strong>：微软该能力的正式定价与会后细节仍需以官方公告为准，会前信息来自媒体转述；</li>
+    <li><strong>成本降 18.4%–30.9%</strong>：这是目前引用链条里最扎实的一个——有论文、有 277 个任务、有 30 个「仓库 × 组合」的全覆盖，但研究方自己说明它针对的是编码智能体与同一仓库的重复任务，向其他场景外推需要谨慎。</li>
+  </ul>
+
+  <p>还有一条容易被误读的：Copilot 从订阅转向按量计费，并不等于「一定更便宜」。据同一批报道，至少两家大型私募股权机构在按量计费工具上的支出已经超过了原来的 Office 365 订阅总额。按量计费的真正含义是<strong>「用得多付得多、用得少付得少」</strong>——它把成本控制权交回给了客户，同时也把成本失控的风险交给了客户。</p>
+
+  <h2>八、云安华通 View：让智能体按「干活」计费，而不是按「在场」计费</h2>
+
+  <p>回到开头那家投资集团的问题。我们最后给的不是一张折扣单，而是一次架构改造：把 12 个智能体从「常驻容器」改成「事件收件箱 + 定时器 + 快照休眠 + 发件箱」四件套，同时把凭证从配置文件里挪到一个独立的凭证代理后面。三周后重新出的账单，资源占用降到了原来的三成多一点，而 12 个场景的响应时效没有一个超出原定 SLA。</p>
+
+  <p>这套做法在 LinkClaw 上是这样落地的：</p>
+
+  <ul>
+    <li><strong>事件收件箱作为唯一真实数据源</strong>：外部系统的 Webhook、企业内部的定时任务、审批回执，全部入同一张持久化表，工作进程按序消费；崩溃不丢事件，并发不打架。</li>
+    <li><strong>场景分三档，架构不同</strong>：必须常驻、可休眠、纯批量三类场景在交付时就要判定并写进文档，不给客户一个「一套架构打天下」的方案。</li>
+    <li><strong>凭证代理 + 延迟工具调用</strong>：密钥不进智能体环境；高风险动作在挂起状态等待人工批准，等待期间工作进程腾出手去处理别的事件，不占资源也不阻塞。</li>
+    <li><strong>记忆与流程沉淀在企业自己的本体层</strong>：用户指令、任务进度、业务规则都以可版本化的形式存在企业自己的数据库里，换模型、换执行器时流程不重写。</li>
+    <li><strong>全私有化与信创适配</strong>：事件队列、记忆存储、快照仓库、审计日志全部留在企业内网，运行在国产 CPU / OS / 数据库之上，满足等保与数据不出域要求。</li>
+  </ul>
+
+  <p>我们想回答的，其实是 CIO 最关心的那个问题：<strong>「我部署的智能体从 30 个涨到 300 个，账单会不会跟着涨 10 倍？」</strong> 在按「在场」计费的架构里，答案是会；在按「干活」计费的架构里，答案是不一定——因为闲置的那部分不再进账单。</p>
+
+  <p>如果你的组织正在为智能体的成本曲线发愁，不妨从一次成本诊断开始：我们拿你现有的智能体清单和一个月的历史调用日志，把「单位成功任务成本」「闲置费率」「唤醒延迟」三项算出来，再给出常驻与事件驱动两档的对照表。这份表通常一次评审就能做完，但它会决定你明年该批多少预算。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">常驻智能体</span>
+    <span class="article-tag">事件驱动架构</span>
+    <span class="article-tag">单位任务成本</span>
+    <span class="article-tag">按量计费</span>
+    <span class="article-tag">信创私有化</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">什么是常驻智能体（Always-on Agent）？它需要 7×24 一直调用大模型吗？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">不需要。Anthropic 在 2026 年 11 月 13 日发布的《Building always-on agents》明确指出，常驻智能体绝大多数时间在休眠、不消耗 Token，只有事件或定时器触发时才唤醒跑一轮，跑完写回状态再睡回去。它由五个外围部件构成：事件收件箱、定时器、持久记忆、权限、发件箱。所谓常驻是用户体验，底层是断续唤醒。把常驻理解成每隔几秒调一次模型，既昂贵又难以处理重复事件、并发与授权边界。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">智能体的闲置成本到底有多高，为什么现在才被重视？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">智能体的成本结构与传统软件截然不同：它可能几分钟内密集调用模型和工具，也可能连续数小时等一个人审批。如果按持续运行的服务器或沙箱计费，大部分开销都浪费在等待上。2026 年 10 月起，谷歌 Agent Compute Engine、微软 Azure 智能体休眠快照、Anthropic 五原语架构先后把空闲状态做成可暂停、可从快照恢复的形态，闲置期间几乎不产生计算费用。这也是扎克伯格所说 Meta 因服务器资源限制而推迟 Muse 代理全球上线的同一类问题。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业采购智能体时，报价该按 Token 单价还是按单位任务成本？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">应该按单位成功任务成本，并强制附注口径。Token 单价只反映输入输出计量，不反映缓存命中率、忙闲时差异、工具调用与编排开销、重试与失败循环、以及等待审批期间的闲置时长。厂商自报的降本幅度（如长任务成本降 78%）多为特定基准或自测，尚无第三方复现。合同里应写明：计价单位、缓存与闲时是否计入、失败重试如何计费、闲置是否单独收费、以及一个可被甲方抽样复算的样本量。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="sop-as-code-agent-delivery-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-12-05</div>
+        <div class="blog-body">
+          <h4>智能体交付 SOP-as-Code：把企业制度变成可签批、可回放的交付工件</h4>
+          <p>腾讯开源 LoopForge 把 SOP 做成了产品：脚本节点不走模型、退出码说了算；Thoughtworks 第一次给「多一道流程」标了价。附六条可改写进合同的验收清单。</p>
+        </div>
+      </a>
+      <a href="agent-skill-governance-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-12-02</div>
+        <div class="blog-body">
+          <h4>从「装得上」到「算得清」：20 万个技能上架之后，企业智能体的第三条采购线</h4>
+          <p>技能层成为第三条采购线，三级门禁怎么接进 CI，单位任务成本怎么算，信创内网技能仓怎么建。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

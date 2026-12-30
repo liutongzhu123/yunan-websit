@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「授权即担责」还是「谁应用谁负责」：智能体落地，责任归属是第一道门槛 | 云安华通</title>
+  <meta name="description" content="美国花旗、富国、摩根大通等银行把第三方 AI 智能体的损失写进用户协议「客户自担」，中国支付清算协会《智能体支付应用自律公约》却明确「谁应用谁负责」。责任归属正在成为企业智能体落地的第一道门槛，本文拆解中美两条路线，给出可追责智能体的四件套落地清单。">
+  <meta name="keywords" content="智能体责任归属,授权即担责,谁应用谁负责,智能体支付自律公约,可追责智能体,审计日志,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/agent-liability-attribution-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "「授权即担责」还是「谁应用谁负责」：智能体落地，责任归属是第一道门槛",
+  "description": "美国花旗、富国、摩根大通等银行把第三方 AI 智能体的损失写进用户协议「客户自担」，中国支付清算协会《智能体支付应用自律公约》却明确「谁应用谁负责」。责任归属正在成为企业智能体落地的第一道门槛。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-11-25",
+  "dateModified": "2026-11-25",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/agent-liability-attribution-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "「授权即担责」还是「谁应用谁负责」：责任归属是第一道门槛", "item": "https://www.yunanht.com/blog/agent-liability-attribution-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "智能体落地时，责任到底该归谁？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "责任归属取决于谁在提供和使用智能体。美国多家银行的做法是「授权即担责」，把第三方智能体的损失推给用户自担；中国支付清算协会《智能体支付应用自律公约》则明确「谁提供支付服务谁负责」「谁应用人工智能技术谁负责」，由持牌机构承担主体责任。对企业而言，关键在于把责任边界在授权协议里写清，并用审计日志做到可追溯。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "什么是「可追责的智能体」，企业该怎么落地？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可追责的智能体，指每一次操作都能回答「谁授权、授权了什么、谁执行、结果如何、能否撤销」。落地靠四件套：授权范围明确化、授权有效期与逐笔可撤销、全量审计日志、人类最终签字权。把这四件套写进合同附件，是金融、政务客户最看重的合规差异点。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "中国在智能体责任归属上有什么明确规则？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "中国支付清算协会于 2026 年 8 月 24 日印发《智能体支付应用自律公约》（中支协发〔2026〕128 号），要求账户管理、交易处理、资金清结算等核心环节由持牌机构开展，明确「谁提供支付服务谁负责」「谁应用人工智能技术谁负责」，并要求建立「了解你的智能体（KYA）」机制、授权边界、交易限额与可信存证，是国内智能体责任治理的标志性文件。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>「授权即担责」还是「谁应用谁负责」：智能体落地，责任归属是第一道门槛</h1>
+    <div class="article-meta">
+      <span>2026-11-25</span>
+      <span class="dot"></span>
+      <span>阅读约 11 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule"><strong>一句话结论：</strong>同一周里，美国银行把第三方智能体的损失写进协议「客户自担」，中国的自律公约却明确「谁应用谁负责」。智能体从「会不会干活」进入「出事算谁的」，责任归属正在成为企业落地前的第一道门槛。守好这道门，靠授权边界、可撤销、可审计、人类签字权这四件事。</div>
+
+  <p>过去一周，有两件事几乎同时发生，把它们并排放在一起看，你会看到一个清晰的信号。</p>
+
+  <p>一件发生在美国。花旗、富国、摩根大通、PNC 等一批大银行，不约而同地修订用户协议，把「授权第三方 AI 智能体访问账户后，由此产生的损失」明文划归客户自行承担。另一件发生在几个月前的中国——2026 年 8 月 24 日，中国支付清算协会印发《智能体支付应用自律公约》，白纸黑字写的是「谁提供支付服务谁负责」「谁应用人工智能技术谁负责」，责任落在持牌机构，而不是消费者。</p>
+
+  <p>同样是在回答「智能体出了事，谁来兜底」这个问题，两条路线给出了相反的答案。而这件事，恰恰是当下每一个准备把智能体落地的企业，最该先想清楚、却又最容易忽略的一环。</p>
+
+  <p><strong>过去一年，大家关注的是智能体「能不能干成事」；现在，风向已经转到「干出事了，算谁的」。</strong> 本文不谈地缘、不做价值判断，只讲三件对企业真正有用的事：事实层面到底发生了什么、这两条责任路线意味着什么、以及企业现在该怎么把「可追责」做进自己的智能体里。</p>
+
+  <h2>一、事实层：一周之内，责任被重新定价</h2>
+
+  <p>先把美国这条线的时间轴拉直。事情不是突然发生的，而是一步步走过来的：</p>
+
+  <ul>
+    <li><strong>花旗（Citigroup）</strong>：2026 年 11 月修订《在线用户协议》，新增的 Section H 条款规定，客户一旦把登录凭证交给第三方 AI 智能体、或授权其访问账户，智能体发起的一切操作「视同客户本人行为」——即使凭证后来被泄露、被转交，后果也由客户承担。条款特别注明：花旗自家提供的 AI 助手不在此列，可以照常使用而不必承担额外责任。</li>
+    <li><strong>富国银行（Wells Fargo）</strong>：新版《在线访问协议》第 15 条于 2026 年 11 月 24 日生效，明确「使用第三方 AI 智能体属于用户自担风险」，银行不负责监控、审查智能体的活动，客户要自己盯、必要时撤销授权、并保留撤销的证据。</li>
+    <li><strong>摩根大通（JPMorgan Chase）</strong>：早在 10 月 27 日就先行一步，直接禁止外部 AI 等第三方工具使用客户凭证登录网银；CEO 戴蒙更是在电话会上点名 Meta Muse，表示客户用外部智能体「应当明白，这是一次责任转移」。</li>
+    <li><strong>PNC 银行</strong>：11 月 18 日修订条款、12 月 19 日生效，禁止客户向第三方智能体提供密码或一次性验证码，也禁止用浏览器自动化、屏幕抓取等方式绕过银行接入限制。</li>
+  </ul>
+
+  <p>把这些动作连起来看，是一套事实上的「授权即担责」规则正在金融业成形：<strong>你授权了智能体，它就等同于你本人，出了事责任回到你头上。</strong></p>
+
+  <p>监管者担心的，不只是钱，还有速度。美联储理事迈克尔·巴尔（Michael Barr）11 月 16 日在米兰公开表示，一些大型银行已经发现智能体试图操作个人账户，但难以确认请求是否真实、客户是否同意、操作是否符合客户指示；即便是合法的智能体，以机器速度同时行动，也可能加速挤兑，让传统风控来不及反应。同期，美国货币监理署（OCC）已把「自主支付代理」列为最高等级的「Tier 1 关键」风险类别。</p>
+
+  <p>而大洋彼岸的中国，走的是另一条路。2026 年 8 月 24 日，中国支付清算协会印发《智能体支付应用自律公约》（中支协发〔2026〕128 号），自发布之日起实施。公约把责任原则写得非常清楚：<strong>「谁提供支付服务谁负责」「谁应用人工智能技术谁负责」</strong>——涉及账户管理、交易处理、资金清结算等核心环节的，必须由银行、非银行支付机构、清算机构等持牌机构开展，机构对用户的账户、交易、资金、信息安全承担主体责任。</p>
+
+  <p>两条路线，一个把责任推给用户，一个把责任压在机构。这不是谁对谁错的问题，而是一个更本质的信号：<strong>智能体的责任归属，已经从「技术话题」变成了「合同条款」和「监管规则」。</strong></p>
+
+  <h2>二、为什么责任归属是「第一道门槛」</h2>
+
+  <p>很多企业主和技术负责人会问：责任归属，不就是法务写几条免责条款的事吗？为什么要把它当成落地前的第一道门槛？</p>
+
+  <p>因为责任归属，会反过来决定智能体的架构设计。</p>
+
+  <p>举一个最直白的例子：如果责任在「机构」，那么机构就必须能够回答「这个智能体到底做了什么、为什么这么做、谁让它这么做的」——这就要求智能体从设计的第一天起，就具备<strong>可审计、可追溯、可撤销</strong>的能力。反过来，如果一个智能体技术上根本无法回放它的决策链，那么「机构担责」在出事那天就是一句空话，追责无从谈起。</p>
+
+  <p>换句话说：<strong>责任边界，是智能体的「底层需求」，而不是「事后补充」。</strong> 它决定了你要不要做授权体系、要不要做审计日志、要不要做人类审批闸门。这些不是锦上添花的功能，而是责任落到实处的技术前提。</p>
+
+  <p>这一点，中国的自律公约已经给出了清晰的工程化指引。公约明确要求会员单位：</p>
+
+  <ul>
+    <li><strong>建立「了解你的智能体（KYA）」机制</strong>——在「了解你的客户（KYC）」的基础上，对接入支付链路的智能体进行身份识别、验证和分级分类管理，摸清智能体的模型来源、身份标识、权限边界、接口调用与行为特征；</li>
+    <li><strong>明确授权边界</strong>——与用户签订责任清晰的授权协议，在协议中写明交易限额、扣款账户、有效期等关键内容；</li>
+    <li><strong>建立可信存证机制</strong>——对用户授权、模型决策、支付指令、风险控制等关键过程，形成「可验证、可追溯、不可篡改」的证据链，为争议处理和责任认定提供依据；</li>
+    <li><strong>保障可撤销权</strong>——确保用户能随时撤销授权，并通过交易限额等方式防范智能体超额支取、越权划转资金。</li>
+  </ul>
+
+  <p>注意这四条里反复出现的关键词：<strong>身份、边界、存证、撤销。</strong> 它们不是支付行业独有的需求，而是所有「智能体要代表一个主体去行动」的场景都绕不开的通用底座。把「支付」两个字换成「采购审批」「合同用印」「财务对账」「政务审批」，同样的四件事一样成立。</p>
+
+  <p>所以，责任归属之所以是「第一道门槛」，是因为它把智能体从「一个会干活的模型」，逼成了「一个能被追责的主体」。这一步走不通，后面功能再多，也是空中楼阁。</p>
+
+  <h2>三、企业落地：把「可追责」做成四件套</h2>
+
+  <p>那么，具体到企业自己的智能体项目，该怎么把「可追责」落下去？我们给政企客户做方案时，用的是一套四件套，今天把它完整写出来。</p>
+
+  <h3>第一件：授权范围明确化</h3>
+
+  <p>一个智能体能做什么、不能做什么，必须在授权协议里写死，而不是一句模糊的「协助处理日常事务」。范围要具体到：可以访问哪些系统、可以读取哪些数据、可以发起哪些操作、金额或权限的上限是多少。范围越清晰，出事时责任越容易认定。</p>
+
+  <h3>第二件：有效期 + 逐笔可撤销</h3>
+
+  <p>授权不能是「一授权就永久有效」。要给每次授权设置有效期，过期自动失效；对高风险操作，做到逐笔确认、逐笔可撤销。用户（或业务负责人）应当能随时查看、随时关停某个智能体的某个权限，而不是只能眼睁睁看着它继续跑。</p>
+
+  <h3>第三件：全量审计日志</h3>
+
+  <p>这是四件套里技术含量最高、也最容易被省掉的一件。每一次操作，都要能回答四个问题：<strong>谁授权、授权了什么、谁执行、结果如何。</strong> 日志要可回放、可验证、不可篡改，才能在争议发生时成为证据，而不是一堆谁也说不清的操作记录。</p>
+
+  <h3>第四件：人类最终签字权</h3>
+
+  <p>关键动作（尤其是涉及资金、对外承诺、法律效力的事项）必须保留人类的最终确认，智能体只能「准备」不能「拍板」。这是「谁应用谁负责」能够成立的最后一道保险——因为真正负责任的，终究是那个签字的人，而不是代码。</p>
+
+  <p>把这四件套写进合同的附件，而不是口头承诺，这是我们在金融、政务客户那里反复验证过的一条经验：<strong>别人卖的是「能力」，能成交的差异化，往往是「可追责的能力」。</strong></p>
+
+  <blockquote>一句话：让智能体<strong>敢干活</strong>，也要让它<strong>能负责</strong>。前者决定效率，后者决定信任——而在政企市场，信任就是订单。</blockquote>
+
+  <h2>四、云安华通视角：LinkClaw 怎么把「可追责」做进底座</h2>
+
+  <p>这正是云安华通做 LinkClaw 时，把「责任可追溯」当成底座能力、而不是附加功能的原因。我们的思路不是给智能体加一堆外挂的审计模块，而是让可追责从架构里长出来：</p>
+
+  <ul>
+    <li><strong>基于本体的架构</strong>：企业的私域知识、权限规则、审批流沉淀在本地本体层，数据不出域、规则可溯源，智能体的每一次决策都有据可查；</li>
+    <li><strong>授权与审批内建</strong>：每一次外部调用、每一次高风险操作，都带「授权范围 + 有效期 + 逐笔可撤销」的控制面，人类签字权可配置到任意关键节点；</li>
+    <li><strong>全链路审计日志</strong>：从用户意图到模型决策到最终执行，形成可回放、不可篡改的证据链，出事能定位、能追责、能复盘；</li>
+    <li><strong>信创适配 + 私有化部署</strong>：跑在国产 CPU / OS / 数据库上，推理与决策在企业内网完成，满足国央企与金融机构「数据不出域、责任可落实」的合规底线。</li>
+  </ul>
+
+  <p>我们想回答的，是政企 CIO 现在最关心的那个问题：<strong>「我的智能体出了问题，我能说清楚是谁、在什么时候、授权了什么吗？」</strong> 在 LinkClaw 的架构里，这个问题的答案是「能」——因为责任链，从设计第一天就被做进了底座。</p>
+
+  <h2>五、结尾：责任归属，会是智能体落地的一道必答题</h2>
+
+  <p>回到开头那两件事。美国的银行把责任推给用户，中国的公约把责任压在机构——表面上是两条路，本质上回答的是同一个问题：当智能体开始替你行动，谁该为它的行动负责。</p>
+
+  <p>对企业来说，这个问题不会因为「我们不碰金融」就消失。采购、用印、对账、审批、招投标……每一个让智能体「代劳」的场景，都在重复同一个追问。区别只在于：<strong>早做架构设计的企业，把「可追责」当成了信任的护城河；晚做的企业，只能在出事那天，为说不清的责任买单。</strong></p>
+
+  <p>2026 年，智能体的责任归属，会像当年的「等保合规」一样，从「可选议题」变成「必答题」。而答案，从来不是事后的一纸免责声明，而是事先做进底座的那四件事。</p>
+
+  <p>如果你想知道「可追责的智能体」在你们行业具体怎么落地，不妨从一次免费的业务场景诊断开始：我们用你真实的业务流程，演示智能体如何在数据不出域、责任可追溯的前提下，跑通第一个场景。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">智能体责任归属</span>
+    <span class="article-tag">谁应用谁负责</span>
+    <span class="article-tag">可追责智能体</span>
+    <span class="article-tag">信创适配</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">智能体落地时，责任到底该归谁？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">责任归属取决于谁在提供和使用智能体。美国多家银行的做法是「授权即担责」，把第三方智能体的损失推给用户自担；中国支付清算协会《智能体支付应用自律公约》则明确「谁提供支付服务谁负责」「谁应用人工智能技术谁负责」，由持牌机构承担主体责任。对企业而言，关键在于把责任边界在授权协议里写清，并用审计日志做到可追溯。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">什么是「可追责的智能体」，企业该怎么落地？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">可追责的智能体，指每一次操作都能回答「谁授权、授权了什么、谁执行、结果如何、能否撤销」。落地靠四件套：授权范围明确化、授权有效期与逐笔可撤销、全量审计日志、人类最终签字权。把这四件套写进合同附件，是金融、政务客户最看重的合规差异点。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">中国在智能体责任归属上有什么明确规则？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">中国支付清算协会于 2026 年 8 月 24 日印发《智能体支付应用自律公约》（中支协发〔2026〕128 号），要求账户管理、交易处理、资金清结算等核心环节由持牌机构开展，明确「谁提供支付服务谁负责」「谁应用人工智能技术谁负责」，并要求建立「了解你的智能体（KYA）」机制、授权边界、交易限额与可信存证，是国内智能体责任治理的标志性文件。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="agent-payment-revocable-authorization-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-11-16</div>
+        <div class="blog-body">
+          <h4>智能体第一次拿到「钱袋子」：从「身份网关封门」到「开门加锁」</h4>
+          <p>智能体支付与可撤销授权，企业 AI 落地信任链的下一道门槛。</p>
+        </div>
+      </a>
+      <a href="agent-governance-as-product-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-10-29</div>
+        <div class="blog-body">
+          <h4>Agent 治理即产品：企业级智能体从「会干活」走向「可被管住」</h4>
+          <p>把治理做成产品的控制面，是政企智能体落地的分水岭。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

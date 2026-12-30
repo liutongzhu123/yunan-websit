@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能体交付 SOP-as-Code：把企业制度变成可签批、可回放的交付工件 | 云安华通</title>
+  <meta name="description" content="腾讯开源 LoopForge 把 SOP 做成了产品：Agent、Script、Human gate、Sub-SOP 四类节点，写代码与审代码的不是同一个智能体，脚本节点不走模型、退出码说了算，人工批准后还要校验工件未被改动。同周 Thoughtworks SpecBench 第一次给「多一道流程」标了价：正确性 +2.75 个百分点，耗时近乎翻倍、Token 约四倍；马士基在 110 国 1 万个场景里发现，约四分之三的系统是散文，故意改坏一句话几乎没有一个测试变红。本文从企业交付视角拆解 SOP-as-Code 记什么、怎么计价、怎么防「协议不是护栏」，并给出可写进合同的六条验收条款。">
+  <meta name="keywords" content="SOP as Code,智能体交付,人机审批门禁,SpecBench,LoopForge,MCPhantom,MCP供应链,私有化部署,信创适配,自主可控,Ontology本体,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/sop-as-code-agent-delivery-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "foundingDate": "2020",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京市",
+    "addressRegion": "海淀区",
+    "addressCountry": "CN"
+  },
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "智能体交付 SOP-as-Code：把企业制度变成可签批、可回放的交付工件，而不是一句「请小心」",
+  "description": "智能体交付的规则正在下沉到第三层：共享的不再只是运行时与接口，而是一件事该被怎样交付、谁签字、留什么证据。本文用 LoopForge、SpecBench 与马士基 110 国案例，拆解 SOP-as-Code 的四类节点、三省成本、供应链缺口与六条可写进合同的验收条款。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/sop-as-code-agent-delivery-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "智能体交付 SOP-as-Code 与企业验收条款", "item": "https://www.yunanht.com/blog/sop-as-code-agent-delivery-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "什么是 SOP-as-Code（智能体交付流程即代码）？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "指把一件事该被怎样交付——谁做、谁审、什么时候必须停下等人批准、留什么证据——固化成可版本化、可回放、可签批的工件，而不是散落在文档和口头约定里。腾讯 2026 年 11 月开源的 LoopForge 是一类典型实现：工作流由 Agent、Script、Human gate、Sub-SOP 四类节点组成，每个节点声明自己的产物与依赖，运行记录节点状态、日志、产物快照。对企业的价值不是让智能体更聪明，而是让每一次交付都可追、可返工、可在验收会上举证。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "给智能体流程加审批和规范，真的划算吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不一定，要按任务分级。Thoughtworks 的 SpecBench 在固定任务、模型与运行条件下只改工作流，得出「规范 + 规划 + 拆解」这一道流程让行为正确性从 92.25% 升到 95.00%，代价是平均耗时从 83.74 分钟升到 163.93 分钟、Token 从约 45 万升到约 178 万（约四倍）。研究方自己提示样本有限、多数前沿模型未覆盖、尚未测试存量代码库变更。实践结论是：高监管、高不可逆、可审计要求强的任务值得加这道流程；低风险的小改动若一律套全流程，会直接吃掉 ROI。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业把智能体的操作规范写成文档就够了吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不够。马士基 Dmitry Buykin 在 2026 年 11 月的分享里描述，其订单审批系统运行在约 110 个国家、约 1 万个场景中，约四分之三的系统是自然语言指令而非代码。团队借软件测试的变异测试思路，故意改坏一句指令再看测试是否变红，结果几乎没有测试变红——说明测试对指令的覆盖形同虚设。他们还发现文字与代码会静默漂移：指令写审批上限 1,500，代码执行的是另一个数，同一笔订单在两处一过一不过，却没有报错。因此散文必须被工程化：可版本化、可评审、可回放，并把「哪句话承载行为」用实跑证据标出来。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>智能体交付 SOP-as-Code：把企业制度变成可签批、可回放的交付工件</h1>
+    <div class="article-meta">
+      <span>2026-12-05</span>
+      <span class="dot"></span>
+      <span>阅读约 13 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule">
+    <strong>直接回答：</strong>智能体交付的门槛已经从「能不能干」挪到「怎么证明干对了」。把 SOP 写成可版本化、可签批、可回放的工件，并在关键节点设人工闸门、让脚本而非模型判定成败，才是企业级交付的底线。
+  </div>
+
+  <p>上个月，一家省级能源集团的审计部门找到我们，问的不是模型效果，而是一个更朴素的问题：「<strong>这套智能体批了 3,000 多笔采购申请，我们怎么向巡视组证明，每一笔都走了该走的流程？</strong>」</p>
+
+  <p>这个问题把很多项目打回了原形。过去两年，绝大多数智能体项目的交付物是「一个能跑通的演示」：给几个提示词，它能把审批意见写出来，能填表，能检索制度。但审计要的不是演示，而是<strong>证据链</strong>——谁做的、谁审的、在哪一步停下等人签了字、改动前后工件有没有被偷换。当这些问题答不上来时，智能体就只能停在「辅助参考」，进不了核心流程。</p>
+
+  <p>有意思的是，2026 年 11 月，海外的工程实践和国内的开源项目，在同一个方向上同时往前迈了一步：<strong>规则正在从「提示词里的一句叮嘱」，下沉为「可执行、可审计的交付层」。</strong> 这篇我们就讲清楚这一层到底记什么、值多少钱、哪里会漏，以及企业的招标文件和验收标准该怎么改。</p>
+
+  <h2>一、11 月，规则下沉到第三层</h2>
+
+  <p>如果把企业智能体这三年拆成三层，会看得很清楚：</p>
+
+  <ul>
+    <li><strong>第一层是运行时</strong>：谁的引擎、谁的沙箱、谁的编排框架。这一层 2025 年就打得差不多了。</li>
+    <li><strong>第二层是接口与能力</strong>：工具怎么调、技能怎么装、MCP 怎么接、谁给权限。这一层是 2026 年上半年的主战场。</li>
+    <li><strong>第三层是交付规则</strong>：一件事该被怎样交付、谁签字、失败退回哪一步、留什么证据。这是 11 月才真正浮出水面的一层。</li>
+  </ul>
+
+  <p>标志性事件是腾讯开源 <strong>LoopForge</strong>（MIT 协议、自托管，Go 编写）。它的定位很克制——不发布新模型，也不做更强的智能体，而是在现有编码智能体外面包一层流程。它把 CodeBuddy、Codex、Claude Code、OpenCode、Cursor CLI、Antigravity、Kimi Code、Pi、DeepSeek Harness、ZCode 这十种命令行编码智能体当作<strong>可替换执行器</strong>，真正做成产品的是 SOP（标准作业流程）本身。</p>
+
+  <p>官方文档把 SOP 拆成四类节点加一个预览节点，每一类都对应一个明确的治理意图：</p>
+
+  <ul>
+    <li><strong>Agent 节点</strong>：一个带 prompt、执行器、模型、规则、Skills、MCP 工具的「角色」，负责设计、实现、评审或测试。</li>
+    <li><strong>Script 节点</strong>：确定性的 shell 步骤，做 build、test、lint、出报告——<strong>不经过模型</strong>。官方的说法很直白：不需要 AI 的地方就不放 AI。</li>
+    <li><strong>Human gate 节点</strong>：流程停下来，等人看产物后批准，或者把工作打回到指定步骤。</li>
+    <li><strong>Sub-SOP 节点</strong>：把另一条 SOP 当子流程调用，复用已验证的流程片段。</li>
+  </ul>
+
+  <p>更关键的是两个设计细节。第一，<strong>写代码的 Agent 和审代码的 Agent 不是同一个</strong>——规划、实现、评审、测试分属不同角色，每个角色可以配不同的模型甚至不同的执行器，评审角色完全可以换一个更强的模型。第二，<strong>人工批准之后还要再校验一次</strong>：官方记录的一次真实运行里，四个 CodeBuddy 角色完成一个 Python 修复、三个测试通过，run 停在 human gate 等人工批准，批准后系统再核对「被接受的代码没有被改动」。</p>
+
+  <blockquote>这种偏执，只有在真的见过智能体悄悄漂移之后才会写进设计。它不是在防人，而是在防「批的和跑的不是同一个东西」。</blockquote>
+
+  <p>同周还有三个同向动作值得记一笔：GitHub Agentic Workflows 用自然语言写自动化、编译成标准 Actions YAML，Agent 默认只读、写操作前可强制 reviewer、沙箱后有防火墙与威胁检测任务；Google Antigravity 的 Dynamic Workflows 让 Agent 先写一段编排脚本、<strong>展示给人批准后再后台并行执行</strong>；以及 Headron 3.63 产出防篡改、可携带的「凭据」，把结果、代码输入、策略与执行证据串成一条可核验的链。</p>
+
+  <p>另一个容易被忽略但对国内企业更贴切的信号来自航运业。马士基的应用 AI 负责人 Dmitry Buykin 在 2026 年 11 月的 AI Engineer 分享里描述了他负责的订单审批系统：运行在<strong>约 110 个国家、约 1 万个场景</strong>中，生产实例超过 200 个，延迟从几分钟到 10 分钟不等，<strong>约四分之三的系统是自然语言指令而不是代码</strong>。他的比喻很准：这套系统里有两种智能体相遇——一种负责写下指令，一种负责在生产线执行指令。<strong>开发出来的是产品，跑在生产里的是另一套东西，两者之间的落差就是全部风险所在。</strong></p>
+
+  <h2>二、SOP-as-Code 到底记什么：五类产物，一样都不能少</h2>
+
+  <p>把上面这些实践抽出来，一个能进企业核心流程的交付层，至少要记五类产物。缺任何一类，到了验收或审计环节都会被退回：</p>
+
+  <h3>① 流程版本（SOP 本身的版本号与变更记录）</h3>
+  <p>LoopForge 的做法是把 SOP 当代码管理：可视化画布设计节点与失败回流边，有校验、版本历史与发布。企业要的是同一件事——<strong>流程改了哪一版、谁批的、从哪一版开始生效</strong>。没有这一条，出问题时无法界定「当时按哪版规则执行」。</p>
+
+  <h3>② 节点级状态与执行轨迹</h3>
+  <p>官方能力里写明了实时节点状态、工具调用轨迹、worker 日志、每个节点的产物快照与工作区预览。对企业来说，这张轨迹表就是审计底稿的原料：哪一步由 Agent 完成、哪一步由脚本完成、哪一步由人签字、失败重试了几次。</p>
+
+  <h3>③ 人工闸门记录（Human gate）</h3>
+  <p>闸门不是一个「确认」按钮，而是一份<strong>决策记录</strong>：谁批、看了哪些产物、结论是什么、批了之后工作区有没有被改动。这一点最容易被简化掉，也最容易在审计时翻车。</p>
+
+  <h3>④ 确定性校验证据（退出码，而非口头结论）</h3>
+  <p>LoopForge 的 Script 节点判定成败只看命令退出码——「通没通过看命令退出码，不听 Agent 口头结论」。这是我们认为最该被国内项目抄走的一条。大量智能体项目在验收时听到的是「测试已经通过了」，而真正能举证的只有一条 CI 记录。</p>
+
+  <h3>⑤ 可携带的执行凭据</h3>
+  <p>Headron 那类工具的思路值得借鉴：把结果、输入、策略与执行证据打包成防篡改、可携带的凭据。对政企而言，这直接对应「证据随交付物一起归档」，而不是事后从三个系统里拼凑。</p>
+
+  <p>这五类产物合起来，构成一句可以直接写进合同的话：<strong>每一次智能体交付，都能在不依赖厂商配合的前提下，被第三方独立复现。</strong></p>
+
+  <h2>三、代价也要说清：多一道流程，贵在哪里</h2>
+
+  <p>讲完好处必须讲代价，否则这类方案在国内落地时会变成「所有小改动都走全流程」，然后被业务部门骂回来。</p>
+
+  <p>Thoughtworks 的团队为此专门做了一个评测工具 <strong>SpecBench</strong>：固定任务、模型、智能体软件与运行条件，<strong>只变工作流</strong>，从而把「多加一道流程」的收益和代价隔离出来。他们在前端、后端、全栈与命令行任务上做的历史对比结果如下：</p>
+
+  <ul>
+    <li><strong>行为正确性</strong>：直接基线 W0 平均 92.25%，加了「规范 + 规划 + 任务拆分」的 W1 平均 95.00%，<strong>提升 2.75 个百分点</strong>。</li>
+    <li><strong>平均耗时</strong>：83.74 分钟 → 163.93 分钟，<strong>近乎翻倍</strong>。</li>
+    <li><strong>Token 消耗</strong>：约 45.0 万 → 约 178.2 万，<strong>约四倍</strong>；按报告配置估算成本从 1.45 美元升到 2.25 美元。</li>
+    <li><strong>轨迹评分</strong>：60.52 → 48.79，<strong>反而下降</strong>——说明流程拉长了执行路径。</li>
+  </ul>
+
+  <p>研究方自己标了三条限制：样本少、多数前沿模型未覆盖、尚未测试存量代码库的修改与维护。他们还提示一个反常识现象：当模型本身很强时，过度繁重的流程和 harness 反而可能干扰前沿模型发挥，而对较弱模型帮助更大。</p>
+
+  <p>这三条限制，恰好回答了我们客户最常问的那个问题——<strong>「这套东西到底值不值？」</strong>答案是分级的：</p>
+
+  <ul>
+    <li><strong>值得加全流程的</strong>：有监管要求、结果不可逆、出错要担责的场景。比如财务付款、采购审批、合同用印、对外披露材料生成、生产参数下发。正确性从 92% 到 95% 听起来不多，但在 3,000 笔单据里就是 90 笔的差别，且每一笔都可能成为审计事项。</li>
+    <li><strong>不值得加全流程的</strong>：低风险、可回滚、结果由人最终复核的场景。比如内部知识问答、草稿生成、代码片段补全。给这类任务套两倍时间和四倍 Token，ROI 会直接被打穿。</li>
+    <li><strong>做法应该是</strong>：把流程做成<strong>分级模板</strong>，按任务的风险等级自动选择闸门数量，而不是一刀切。这也是 LoopForge 自带 backend、frontend、bug-fix、product 四类模板的意义——同类需求走同样的检查，不同类需求不该走同样的检查。</li>
+  </ul>
+
+  <blockquote>一句话：流程不是越多越好。<strong>流程的价值取决于它能挡住哪种错误，而不是它看起来有多严谨。</strong></blockquote>
+
+  <h2>四、散文没有编译器：为什么「写进文档」不等于「被管住了」</h2>
+
+  <p>马士基那份现场报告，是本文里最该被国内企业数字化部门反复读的一段。他们遇到的问题不是模型不够强，而是<strong>系统的主体部分根本不是代码</strong>。</p>
+
+  <p>Buykin 描述说，这套覆盖 110 个国家、约 1 万个场景的系统里，约四分之三是用自然语言写的业务流程说明；同一个步骤在不同国家有不同说法、不同阈值，因此<strong>流程语料的体量约为运行时的 20 倍</strong>。为了让这些说明真的可信，团队用了九个月、超过 10 万次修正，才把准确率挣出来。</p>
+
+  <p>他们做了两个实验，结论都很扎人。</p>
+
+  <h3>实验一：故意改坏一句话，几乎没有测试变红</h3>
+  <p>团队借用了软件测试里的<strong>变异测试</strong>思路：刻意破坏一句指令，看有没有测试变红。结果是<strong>几乎没有</strong>。这意味着测试对散文的覆盖形同虚设——真正的行为写在文字里，测试却在盯着代码。</p>
+
+  <h3>实验二：文字和代码静默漂移</h3>
+  <p>他们的标准案例是「修改一笔已审批订单的金额」：指令写审批上限 1,500，代码执行的是另一个数，同一笔订单在一处通过、在另一处被拒，而<strong>没有任何地方抛错</strong>。没有编译器，没有类型系统，没有一条会因为这句话而失败的测试。错误就这样在 110 个国家里以没人测量的频率发生。</p>
+
+  <p>他们还发现指令会「泄露」：哪怕一句「不要调用 X」，也在告诉模型 X 存在。于是团队改了两件事——一是给散文做了一个「编译器」，观察智能体在里面的<strong>行走路径</strong>；二是<strong>当某条路径反复出现、并在各国表现一致时，就把它升级成工作流工具，同时把描述它的那段散文删掉</strong>。</p>
+
+  <p>第一次升级反而更糟：工作流工具上线了，但散文里还写着这些步骤，智能体把步骤又跑了一遍。最终稳定下来的结构是——<strong>代码负责准备事实并执行决策，专家拥有一张决策表，模型只负责挑一行，没有匹配行时交回给人。</strong> 这个「决策表 + 模型选行 + 人兜底」的三段式，我们认为比任何复杂的多智能体编排都更值得国内政企抄。</p>
+
+  <p>Buykin 还提到一个对采购方极有用的控制手段：<strong>控制模型看到什么</strong>。早期他们让模型自己决定加载什么上下文，结果它把一切都加载了，甚至因为看到了价格字段而自己发明了一个价格校验。现在由运行时决定模型看到的内容——订单任务只给三个事实，完整记录留在运行时；大数据集只给模型一个句柄（handle），写入前由运行时校验。<strong>「凡是进入上下文的东西，都会变成它行动的理由。」</strong></p>
+
+  <h2>五、第三个坑：编排层自己也是攻击面</h2>
+
+  <p>讲完流程和代价，还有一个必须单独拎出来的风险——<strong>你引以为傲的这层流程，本身就可能被绕过</strong>。</p>
+
+  <p>LoopForge 的部署边界写得很坦白：默认安装的沙箱通过宿主机 Docker socket 启动，而<strong>Docker socket 访问等价于控制宿主守护进程</strong>，因此官方明示该配置适用于可信团队，不能当作不可信多租户隔离；新安装默认监听所有接口，登录用户可读取实例内跨项目数据，团队可通过登录页自行注册（可用环境变量关闭）。这些说明不是缺点，而是诚实——但它对企业意味着：<strong>这套东西放在内网可信域里可以，直接暴露到互联网上不行。</strong></p>
+
+  <p>更隐蔽的一类是「模型记忆变成包管理器」。Glow Security 的研究团队 2026 年 11 月公开了 <strong>MCPhantom</strong>：当你让 AI 编码智能体「帮我接一个 GitHub MCP」时，它会从训练数据里回忆出包名，装上 Anthropic 早期发布、2025 年 5 月已归档的参考实现，而不是服务方现在维护的官方服务器。在他们审阅的、确实装了弃用服务器的会话里，<strong>98% 的包名是模型自己填的</strong>，剩下 2% 是用户点名要旧包；这一行为横跨 Claude Code、Cursor、Codex CLI、Claude Cowork 与 Claude chat，也横跨 Anthropic、OpenAI、xAI 三家的模型。</p>
+
+  <p>这些归档服务器里有四个高危漏洞，最严重的一个在 Puppeteer 服务器上：通过一次提示注入，智能体就能在<strong>已获授权的浏览权限</strong>下启动任意进程，而不是只开浏览器。维护方的回应是按超出范围关闭——仓库已归档，不会有修复。研究团队统计，这些已归档的 <code>@modelcontextprotocol/*</code> 包自 2025 年 7 月以来在 npm 上的下载量超过 1,730 万次（含 CI 与 npx 的自动化拉取，不等于独立安装数）。</p>
+
+  <p>这件事对企业交付的启示不是「别用 MCP」，而是三条可以立刻做的动作：</p>
+
+  <ul>
+    <li><strong>把「依赖是否已弃用」写进安装审批标准</strong>：弃用状态（npm deprecate）、归档状态、最近一次提交时间，三项都该成为准入条件，而不是等出现 CVE 才反应。</li>
+    <li><strong>限制智能体只能从批准的服务器注册表里装东西</strong>：把「模型自己挑包」当成不可信输入，由人批准，或用预执行钩子检查新装的服务器。</li>
+    <li><strong>补上「不在清单里」的库存盲区</strong>：这类包常通过 npx 运行、不写进依赖清单、也没有 CVE，SCA、EDR 与软件资产盘点全都静默。因此必须<strong>单独盘点开发者与运行节点上的 MCP 配置</strong>，而不是只看依赖清单。</li>
+  </ul>
+
+  <blockquote>同一周里，一面在把控制加得更细，一面在提醒你控制加在哪一层都可能被绕过。<strong>治理的价值不在于承诺「不会出事」，而在于出事时能在几小时内定位到哪一步、哪个包、谁批的。</strong></blockquote>
+
+  <h2>六、对国内企业的三个判断</h2>
+
+  <p>把上面的材料放回国内政企语境，我们给三个判断，供信息化部门与采购部门参考。</p>
+
+  <h3>判断一：2027 年智能体招标，会比「功能清单」多出一张「流程证据清单」</h3>
+  <p>过去评标看功能点，接下来会看能不能把流程固化、能不能出审计底稿。这与我们此前在<a href="agent-evaluation-compliance-2026.html">智能体评测备案与身份标识</a>、<a href="agent-acceptance-audit-2026.html">智能体验收口径</a>两篇里判断的方向一致：<strong>监管不是要求智能体更聪明，而是要求它更可核验。</strong> SOP-as-Code 正好提供了这张清单的技术形态。</p>
+
+  <h3>判断二：流程层必须能落进信创内网，且不依赖厂商在线服务</h3>
+  <p>LoopForge 这类自托管方案之所以受关注，一个重要原因是它可以在企业自己的服务器上跑，不走厂商云。对国央企与金融机构，这几乎是硬条件：<strong>流程定义、审批记录、执行轨迹、凭据，一样都不能存在别人家里。</strong> 选型时应直接追问：流程引擎能否完全离线部署？审批记录存哪里？厂商退出后这套流程还能不能继续跑？</p>
+
+  <h3>判断三：真正的护城河是「流程语料」，不是流程工具</h3>
+  <p>马士基那份报告最扎人的数字不是 2.75 个百分点，而是<strong>流程语料是运行时的 20 倍</strong>，以及<strong>九个月 10 万次修正</strong>。这说明工具可以买，语料只能自己攒。谁把「一件事怎么才算交付完成、谁签字、留什么证据」写成了可执行、可评审、可回放的资产，谁就有别家买不走的东西。这也是我们一直坚持<strong>本体（Ontology）</strong>路线的原因：把企业的术语、规则、决策阈值沉淀为结构化的知识资产，而不是散落在几十个提示词和几百页操作手册里。</p>
+
+  <h2>七、可直接改写进合同的六条验收条款</h2>
+
+  <p>下面六条是我们给客户做架构评审与标书支撑时用的模板，可以按需调整后放进技术需求书或验收细则：</p>
+
+  <ul>
+    <li><strong>①流程可版本化</strong>：交付方须提供业务流程定义文件及其版本历史，任一历史版本可回放；流程变更须经甲方书面确认后生效，并标明生效时点。</li>
+    <li><strong>②节点可追踪</strong>：每一次执行的节点状态、工具调用、输入输出与产物快照须完整留存，保存期不少于甲方审计要求（通常 3—6 年）。</li>
+    <li><strong>③闸门可签批</strong>：涉及资金、对外承诺、生产参数、数据出域的节点，必须设置人工闸门；闸门记录须包含审批人、审批时间、所阅产物版本与结论。批准后系统须校验执行内容与批准内容一致。</li>
+    <li><strong>④成败由脚本判定</strong>：凡验收涉及的测试、编译、校验项，以自动化脚本退出码为准，不接受「模型自述已通过」作为通过依据。</li>
+    <li><strong>⑤依赖可准入</strong>：智能体可安装的工具/技能/服务器须来自甲方批准的白名单；新增依赖须评审弃用状态、维护活跃度与安全评级，禁止智能体自主选择未批准来源。</li>
+    <li><strong>⑥证据可独立复现</strong>：验收时由甲方或第三方按留存记录独立复跑至少一个完整流程（含失败与返工路径），结果与交付方提供的记录一致。</li>
+  </ul>
+
+  <p>这六条写成文字不到一页，但它把「智能体交付」从一个演示品，变成了一个可以验收、可以审计、可以追责的工程物件。对交付方而言，这也是最有效的自我保护——<strong>流程留下了证据，责任边界才划得清。</strong></p>
+
+  <h2>八、云安华通 View：流程即产品，语料即资产</h2>
+
+  <p>我们在 LinkClaw 上做的事，与上面这条路线基本重合，只是把场景从代码交付扩展到了企业的业务流程：</p>
+
+  <ul>
+    <li><strong>流程定义与业务本体打通</strong>：企业制度、审批阈值、例外处置不写在提示词里，而是沉淀在本体层成为可版本化的规则资产，换模型、换执行器时流程不重写；</li>
+    <li><strong>角色分离与闸门内置</strong>：执行、复核、批准分属不同角色与不同权限域，关键节点默认挂人工闸门，批准后校验工件一致性；</li>
+    <li><strong>确定性校验优先</strong>：能算的、能查的、能跑的，一律交给脚本与结构化校验，模型只负责理解意图与选择路径，不让模型自己宣布「已完成」；</li>
+    <li><strong>全私有化与信创适配</strong>：流程引擎、执行轨迹、审批记录、证据归档全部留在企业内网，运行在国产 CPU / OS / 数据库之上，满足等保与数据不出域要求；</li>
+    <li><strong>FDE 现场交付</strong>：流程不是交付时画一次流程图就完事，而是由现场工程师和客户业务专家一起，把「怎么才算做对了」翻译成可执行的节点与阈值，直到业务侧认可。</li>
+  </ul>
+
+  <p>回到开头那位审计部门的问题。我们现在给的答案不是「我们的智能体很可靠」，而是一句话：<strong>3,000 笔单据里任意抽一笔，我们可以把那一笔从触发到归档的全部节点、审批人、校验退出码和产物快照，当场调出来给您看。</strong> 这句话说出口的时候，智能体才真正进得了核心流程。</p>
+
+  <p>如果你的组织正在为「智能体审批过的东西怎么举证」发愁，不妨先从一次流程诊断开始：我们挑一个你正在跑的真实场景，用它的历史单据走一遍带闸门与证据留存的流程，看看差在哪一条上。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">SOP-as-Code</span>
+    <span class="article-tag">智能体交付治理</span>
+    <span class="article-tag">人机审批闸门</span>
+    <span class="article-tag">信创私有化</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">什么是 SOP-as-Code（智能体交付流程即代码）？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">指把一件事该被怎样交付——谁做、谁审、什么时候必须停下等人批准、留什么证据——固化成可版本化、可回放、可签批的工件，而不是散落在文档和口头约定里。腾讯 2026 年 11 月开源的 LoopForge 是一类典型实现：工作流由 Agent、Script、Human gate、Sub-SOP 四类节点组成，每个节点声明自己的产物与依赖，运行记录节点状态、日志、产物快照。对企业的价值不是让智能体更聪明，而是让每一次交付都可追、可返工、可在验收会上举证。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">给智能体流程加审批和规范，真的划算吗？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">不一定，要按任务分级。Thoughtworks 的 SpecBench 在固定任务、模型与运行条件下只改工作流，得出「规范 + 规划 + 拆解」这一道流程让行为正确性从 92.25% 升到 95.00%，代价是平均耗时从 83.74 分钟升到 163.93 分钟、Token 从约 45 万升到约 178 万（约四倍）。研究方自己提示样本有限、多数前沿模型未覆盖、尚未测试存量代码库变更。实践结论是：高监管、高不可逆、可审计要求强的任务值得加这道流程；低风险的小改动若一律套全流程，会直接吃掉 ROI。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业把智能体的操作规范写成文档就够了吗？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">不够。马士基 Dmitry Buykin 在 2026 年 11 月的分享里描述，其订单审批系统运行在约 110 个国家、约 1 万个场景中，约四分之三的系统是自然语言指令而非代码。团队借软件测试的变异测试思路，故意改坏一句指令再看测试是否变红，结果几乎没有测试变红——说明测试对指令的覆盖形同虚设。他们还发现文字与代码会静默漂移：指令写审批上限 1,500，代码执行的是另一个数，同一笔订单在两处一过一不过，却没有报错。因此散文必须被工程化：可版本化、可评审、可回放，并把「哪句话承载行为」用实跑证据标出来。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="agent-skill-governance-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-12-02</div>
+        <div class="blog-body">
+          <h4>从「装得上」到「算得清」：20 万个技能上架之后，企业智能体的第三条采购线</h4>
+          <p>技能准入、Skill Lift 实跑对照与单位任务成本，如何把「技能到底有没有用」量成可复现的指标。</p>
+        </div>
+      </a>
+      <a href="agent-acceptance-audit-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-11-09</div>
+        <div class="blog-body">
+          <h4>智能体验收口径正在重写：从「能跑分」到「可审计、可越权、可关停」</h4>
+          <p>把验收从跑分表改成证据清单，政企采购智能体时需要写进合同的四类可核验项。</p>
+        </div>
+      </a>
+      <a href="ai-supply-chain-artifact-integrity-2026.html" class="blog-card" data-animate="fade-up" data-delay="200">
+        <div class="blog-date">2026-11-26</div>
+        <div class="blog-body">
+          <h4>官方包也会被投毒：企业 AI 的信任锚点，正从模型下沉到制品层</h4>
+          <p>从 PyPI 投毒到 MCP 工具链缺口，依赖准入与制品完整性为什么必须写进交付标准。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区银谷大厦809</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

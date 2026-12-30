@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能体第一次拿到「钱袋子」：从「身份网关封门」到「开门加锁」，企业 AI 落地的信任下一道门槛 | 云安华通</title>
+  <meta name="description" content="OpenAI 上线 ChatGPT Wallet 让智能体代用户付款，靠「支付令牌 + 逐笔生物识别批准」守住安全底线；同时 Amazon、美联航反向封杀 AI 代理。当智能体开始替你登录、划款、下单，企业级 AI 的信任问题从「能不能进」升级为「进来了能做什么、能不能撤回」。本文拆解可撤销授权机制，并给出政企落地的准入清单。">
+  <meta name="keywords" content="智能体支付,可撤销授权,ChatGPT Wallet,Agent授权,支付令牌,agentic commerce,LinkClaw,政企AI合规">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/agent-payment-revocable-authorization-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "智能体第一次拿到「钱袋子」：从「身份网关封门」到「开门加锁」，企业 AI 落地的信任下一道门槛",
+  "description": "OpenAI 上线 ChatGPT Wallet 让智能体代用户付款，靠「支付令牌 + 逐笔生物识别批准」守住安全底线；同时 Amazon、美联航反向封杀 AI 代理。当智能体开始替你登录、划款、下单，企业级 AI 的信任问题从「能不能进」升级为「进来了能做什么、能不能撤回」。本文拆解可撤销授权机制，并给出政企落地的准入清单。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-11-16",
+  "dateModified": "2026-11-16",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/agent-payment-revocable-authorization-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "智能体第一次拿到「钱袋子」：可撤销授权与企业信任", "item": "https://www.yunanht.com/blog/agent-payment-revocable-authorization-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "什么是智能体的「可撤销授权」？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "指企业或个人把某项权限（登录、下单、划款、读写数据）授予智能体时，能随时看见它做了什么、随时修改边界、随时一键撤回。核心是凭证不进智能体、动作前人工批准、只读边界可关闭、每次授权留痕可追责，让信任成为可撤回、可管理的对象。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业为什么必须把「凭证不进智能体」写成硬约束？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一旦把真实账号密码、支付凭证或额度直接交给智能体，共享凭证泄露、擅自购买、绕过真人确认这三类风险就会以真实资金损失的形式重演。ChatGPT Wallet 用支付令牌替代真实卡号、Google Wallet 用只读边界，都印证了同一原则：真凭证永远不落进智能体，才能守住安全底线。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "政企采购智能体平台时，授权与支付能力要看哪几条？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "建议把「凭证不进 Agent、动作前审批闸门、只读边界可随时关闭、每次授权留痕、随时可撤回、争议与退款责任划分」六条写成准入条件而非合规建议；并检查平台是否支持额度—权限—审计—撤销四映射、模型可替换与私有化部署，确保信任机制沉淀在本地本体层而非锁死在单一厂商。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>智能体第一次拿到「钱袋子」：从「身份网关封门」到「开门加锁」，企业 AI 落地的信任下一道门槛</h1>
+    <div class="article-meta">
+      <span>2026-11-16</span>
+      <span class="dot"></span>
+      <span>阅读约 9 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule"><strong>一句话结论：</strong>当智能体第一次被允许替你付款，企业级 AI 的信任问题从「能不能进门」升级为「进来了能做什么、能不能随时撤回」。真正的安全不是一次性授权，而是「凭证不进智能体、动作前审批、只读边界、可撤销授权」这四件套能否被做成产品标准。</div>
+
+  <p>2026 年 11 月 13 日，OpenAI 上线了 ChatGPT Wallet——让它的常驻智能体 dots 替用户下单、结账。这件事在技术圈刷屏，但真正值得企业 CIO 关注的，不是「AI 能花钱了」，而是它背后那套小心翼翼的安全设计：<strong>真卡号从头到尾不落进智能体，每一笔都要真人用指纹或面容点头，每一笔授权都留下记录。</strong></p>
+
+  <p>同一天，谷歌把 Google Wallet 接进了 Gemini，权限被明确限定为「只读消费数据、可随时关闭」。而就在同一周，Amazon 继续禁止 AI 代理下单，美联航开始封杀第三方 AI 代理订票。</p>
+
+  <p>一边在「开门」，一边在「封门」。这两种看似相反的动作，指向的是同一条边界——这正是本文想讲清楚的事：<strong>企业级 AI 落地的信任，正在从「身份」这道门槛，升级到「授权」这道门槛。</strong></p>
+
+  <h2>一、趋势事实：智能体第一次拿到了「钱袋子」，但拿到的是「令牌」不是「卡」</h2>
+  <p>先看清楚 ChatGPT Wallet 到底做了什么，因为它的机制设计比「能不能付」更值得企业借鉴：</p>
+  <ul>
+    <li><strong>凭证不进智能体</strong>：用户只需录入一次符合条件的信用卡，之后每笔交易由支付网络（美国运通、万事达、Visa）签发一枚「支付令牌」——一个限定用途的卡号、安全码和有效期。智能体与商家接触到的，只有这枚一次性令牌，<strong>永远看不到真实卡号</strong>。</li>
+    <li><strong>动作前逐笔批准</strong>：每次付款前，用户要先复核商家、商品、总价和所用卡片，再用 Face ID 或指纹批准。每批准一次，就留下一条「真人授权买了什么」的记录。</li>
+    <li><strong>只读边界 + 随时撤回</strong>：谷歌的 Gemini 接入 Google Wallet 走的是另一条路——只读消费数据、给出随时关闭的开关。两个巨头的共识是：<strong>信任不是一次授权，而是随时能看见、能修改、能撤回。</strong></li>
+  </ul>
+  <p>这套设计的潜台词很清楚：AI 厂商自己也不敢把真实凭证直接交给智能体。因为一旦交出，风险就从一个「技术问题」变成「真金白银的损失问题」。</p>
+
+  <h2>二、反面信号：为什么 Amazon 和美联航要「封门」</h2>
+  <p>与 OpenAI、谷歌的「开门加锁」形成对照的，是商户侧的「关门」。美联航本周起封杀第三方 AI 代理订票，理由指向三类具体风险：</p>
+  <ul>
+    <li><strong>共享凭证泄露</strong>：如果用户把账号密码交给智能体，就等于把身份凭证扩散给了第三方；</li>
+    <li><strong>擅自购买</strong>：智能体可能在你不知情、或理解有偏差的情况下「自作主张」下了单；</li>
+    <li><strong>绕过真人确认</strong>：自动化流程一旦跑起来，真人那道「最后确认」的闸门就被跳过了。</li>
+  </ul>
+  <p>Amazon 则干脆禁止 AI 代理下单，把用户导向自家的 Alexa。OpenAI 自己也承认，部分网站会「无意拦截」智能体的签名请求，欺诈风控也可能拒绝合法交易——所以它同步发布了一份《Commerce Partner Playbook》，教商家怎么识别并放行合规的智能体购买。</p>
+  <p>这些「封门」动作说明一件事：<strong>智能体支付还处在制度空白期，授权粒度、退款责任、纠纷归属都没有定论。</strong>在规则补齐之前，「每笔生物识别批准」是当前唯一的一道硬保障。</p>
+
+  <h2>三、企业落地解读：信任从「身份」升级到「授权」，是三道新门槛</h2>
+  <p>如果把时间线拉直，这条演化路径非常清晰：</p>
+  <ul>
+    <li><strong>第一阶段是「身份」</strong>：你是谁、能不能进系统——对应过去一年大家做的身份网关、账号隔离、最小权限；</li>
+    <li><strong>第二阶段是「动作」</strong>：进来了之后能做什么、能碰哪些数据、能动哪些钱——对应现在的授权与支付；</li>
+    <li><strong>第三阶段是「撤回」</strong>：授权出去之后，能不能随时看见、随时修改、随时一键收回——这是下一轮治理冲突的确定位置。</li>
+  </ul>
+  <p>ChatGPT Wallet 和 Gemini×Wallet 把问题从「能不能进」改写成了「进来了能做什么、能不能撤回」。三条新标准同时浮出水面：<strong>凭证不进智能体（支付令牌）、动作前人工批准（Face ID）、只读边界可随时关闭（Google Wallet）。</strong></p>
+  <p>但有一个值得警惕的苗头：厂商路线图已经指向「预授权后无需逐笔确认」——允许用户设置消费限额、品类、时段，让智能体在授权范围内自行下单。这在体验上是进步，在治理上却是倒退：<strong>一旦撤掉了「逐笔批准」这道闸门，昨天美联航列出的三类风险，就会以支付金额的形式原样重演。</strong></p>
+
+  <h2>四、企业该怎么办：把「可撤销授权」写成准入条件，而不是合规建议</h2>
+  <p>对企业，尤其是国央企、金融机构和大型制造企业来说，智能体支付的启示远不止「要不要让 AI 花钱」这么简单。它揭示的是一个更普适的原则——<strong>任何把「关键凭证、关键权限、关键动作」交给智能体的场景，都必须套用同一套授权机制。</strong></p>
+  <p>我们建议，在采购或自建智能体平台时，把下面这几条写进准入条件，而不是当成事后补的合规建议：</p>
+
+  <h3>准入清单 · 授权与支付六条</h3>
+  <ul>
+    <li>① <strong>凭证不进 Agent</strong>：真实账号、密钥、卡号一律令牌化，智能体只拿到限定用途、限定次数、限定金额的替代凭证；</li>
+    <li>② <strong>动作前审批闸门</strong>：涉及资金、签约、数据导出的关键动作，必须有真人在动作前点头；</li>
+    <li>③ <strong>只读边界可随时关闭</strong>：任何「替你看数据」的能力，都要有只读开关和随时关闭的入口；</li>
+    <li>④ <strong>每次授权留痕</strong>：每一次授权都记录「谁、在什么时间、授权了什么」，可审计、可回溯；</li>
+    <li>⑤ <strong>随时可撤回</strong>：授权不是一锤子买卖，要支持额度、权限、审计、撤销的「四映射」管理；</li>
+    <li>⑥ <strong>争议与责任划分</strong>：退款责任、纠纷归属、异常拦截的兜底机制要事先写清，别等出事再扯皮。</li>
+  </ul>
+  <blockquote>一句话：让智能体<strong>替你干活</strong>，但把<strong>缰绳</strong>——尤其是那根控制「钱和权限」的缰绳——牢牢握在你自己手里。</blockquote>
+
+  <h2>五、云安华通视角：把「授权与支付层」做成产品，而不是功能补丁</h2>
+  <p>这正是云安华通 LinkClaw 在做的事。我们不做「再训一个大模型」，而是做一套企业能真正握住缰绳的智能体平台，其中「授权与支付」被当成独立的一层来设计，而不是某个功能的补丁：</p>
+  <ul>
+    <li><strong>基于本体的架构</strong>：业务对象、动作、权限都被显式建模，私域知识本地化、可溯源，数据不出域；</li>
+    <li><strong>授权与支付层独立成层</strong>：把原来的「额度—权限—审计」三映射，升级为「额度—权限—审计—撤销」四映射，直接对标 ChatGPT Wallet 的做法——凭证令牌化不进智能体、动作前审批闸门、只读边界、每次授权留痕、随时可撤回；</li>
+    <li><strong>模型可替换 + 私有化部署</strong>：平台不锁死在单一模型，国产模型可灵活接入与热替换，全栈信创适配，推理不出内网；</li>
+    <li><strong>FDE 现场交付</strong>：派驻式交付，附《Agent 授权与支付清单》，到客户现场把平台真正接进业务，直到业务侧说「真的好用」。</li>
+  </ul>
+  <p>我们想回答的是企业真正睡不着的那句话：<strong>「如果智能体某天自己下单了、划款了、把数据导出去了，我能不能第一时间拦下、看到、撤回？」</strong> 在 LinkClaw 的架构里，答案是「能」——因为授权这件事，从来都是显式的、可审计的、可撤回的。</p>
+
+  <h2>六、结尾：信任的下一道门槛，是谁先把「可撤销」做成标准</h2>
+  <p>回到开头那个对照：OpenAI 在「开门」，Amazon 在「封门」。它们并不矛盾，而是在共同验证一个结论——<strong>智能体的信任，不可能靠一次性授权建立，只能靠「随时能看见、能修改、能撤回」来持续建立。</strong></p>
+  <p>对企业而言，这带来的不是焦虑，而是一个清晰的行动信号：在智能体大规模进入「登录、下单、划款」这些关键动作之前，先把「可撤销授权」这门课补上。谁先把「可撤销的授权」做成产品标准，谁就拿到了企业级 AI 下一阶段的门票；谁还在把真实凭证直接喂给智能体，谁就在为未来的损失埋单。</p>
+  <p>如果你想看看「授权可撤销 + 私有化部署」在你们行业具体怎么落地，不妨从一次免费的业务场景诊断开始：我们用你真实的业务流程，演示智能体如何在「凭证不进智能体、动作前审批、随时可撤回」的前提下，把第一个关键场景跑通。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">智能体支付</span>
+    <span class="article-tag">可撤销授权</span>
+    <span class="article-tag">agentic commerce</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">什么是智能体的「可撤销授权」？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">指企业或个人把某项权限（登录、下单、划款、读写数据）授予智能体时，能随时看见它做了什么、随时修改边界、随时一键撤回。核心是凭证不进智能体、动作前人工批准、只读边界可关闭、每次授权留痕可追责，让信任成为可撤回、可管理的对象。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业为什么必须把「凭证不进智能体」写成硬约束？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">一旦把真实账号密码、支付凭证或额度直接交给智能体，共享凭证泄露、擅自购买、绕过真人确认这三类风险就会以真实资金损失的形式重演。ChatGPT Wallet 用支付令牌替代真实卡号、Google Wallet 用只读边界，都印证了同一原则：真凭证永远不落进智能体，才能守住安全底线。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">政企采购智能体平台时，授权与支付能力要看哪几条？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">建议把「凭证不进 Agent、动作前审批闸门、只读边界可随时关闭、每次授权留痕、随时可撤回、争议与退款责任划分」六条写成准入条件而非合规建议；并检查平台是否支持额度—权限—审计—撤销四映射、模型可替换与私有化部署，确保信任机制沉淀在本地本体层而非锁死在单一厂商。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="agent-identity-authorization-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-10-23</div>
+        <div class="blog-body">
+          <h4>Agent 身份授权层：企业级 AI 落地的新一道门槛，政企如何握住「权限缰绳」</h4>
+          <p>1Password 推出 Agent 专属密钥、沃尔玛上线智能体网关、摩根士丹利等大行集体封禁第三方 Agent。当智能体开始替你登录、划款、下单，决定它能否进核心系统的，是身份、授权、审批与可恢复这套信任机制。</p>
+        </div>
+      </a>
+      <a href="agent-governance-as-product-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-10-29</div>
+        <div class="blog-body">
+          <h4>Agent 治理即产品：企业级智能体从「会干活」走向「可被管住」</h4>
+          <p>Claude 越权事件、Agent Skills 捐赠 Linux 基金会、Oracle 与微软把控制面做成生意——企业级 Agent 的竞争焦点已从「会不会干活」转向「能不能被管住」。附治理能力四层清单。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

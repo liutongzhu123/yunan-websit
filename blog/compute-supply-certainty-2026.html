@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>从「买得到卡」到「供得上货」：国产算力纵向整合，正在改写企业 AI 的选型标准 | 云安华通</title>
+  <meta name="description" content="2026 年 11 月 19 日，阿里首次确认千问下一代模型已在平头哥自研芯片上训练、百炼基于国产芯片提供推理，并给出 M890/V900/J900 三代路线图与「2027—2028 中国算力最紧缺」判断。本文从企业采购视角拆解：为什么「算力供给确定性」正在取代峰值算力成为选型第一问，配额分层、涨价传导、断供预案该怎么写进合同，以及信创话术为何要从「能私有化」升级为「受限条件下稳定交付」。">
+  <meta name="keywords" content="国产算力,供给确定性,算力保障条款,信创适配,私有化部署,自主可控,平头哥V900,企业AI选型,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/compute-supply-certainty-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "foundingDate": "2020",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京市",
+    "addressRegion": "海淀区",
+    "addressCountry": "CN"
+  },
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "从「买得到卡」到「供得上货」：国产算力纵向整合，正在改写企业 AI 的选型标准",
+  "description": "阿里首次确认千问下一代模型已在自研芯片上训练，并给出三代芯片路线图与「2027—2028 中国算力最紧缺」判断。企业 AI 采购的第一问，正从峰值算力转向供给确定性。本文给出配额分层识别、算力保障条款与断供预案的可执行清单。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/compute-supply-certainty-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "国产算力纵向整合与企业 AI 选型标准", "item": "https://www.yunanht.com/blog/compute-supply-certainty-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么「算力供给确定性」比单卡峰值算力更该写进采购标准？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为峰值算力只决定理论上限，供给确定性决定业务能否持续运行。2026 年 11 月 19 日阿里在财报电话会上明确，2027—2028 年中国市场算力将持续紧缺，且旗舰芯片优先保障自家模型迭代与少数深度合作伙伴。紧缺期里，采购方真正会遇到的不是「算力不够快」，而是「排队拿不到」。因此在招标文件中约定算力配额、供应优先级、替代路径与价格调整上限，比比较 TOPS 更实用。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "国产芯片目前只能做推理，还是已经能撑住大模型训练？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "已经进入训练环节，但仍在早期。阿里 CEO 吴泳铭 2026 年 11 月 19 日确认，千问下一代模型已在平头哥自研芯片上训练，百炼平台已基于国产芯片提供推理服务，这是国产算力首次同时承接训练与推理两类核心负载。支撑训练的硬件条件是 V900 的 216GB 显存与 1200GB/s 片间互联，而该芯片 2027 年一季度才量产，因此现阶段多数企业的生产负载仍应以推理侧为主，训练侧按试点验证推进。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业如何设计架构，才不会被单一算力供应商卡住？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三条做法：一是训练集中、推理分散，推理侧同时接入两到三家不同品牌的国产芯片，避免单一供货节奏决定业务节奏；二是把模型与业务解耦，知识沉淀在企业本体的知识层而非某个模型或某家云的专有能力里，换模型、换算力时业务不重写；三是把单位任务成本作为验收指标，用同一批真实任务在不同芯片环境实测，而不是比较厂商标称的单卡性能。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>从「买得到卡」到「供得上货」：国产算力纵向整合，正在改写企业 AI 的选型标准</h1>
+    <div class="article-meta">
+      <span>2026-11-29</span>
+      <span class="dot"></span>
+      <span>阅读约 12 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule">
+    <strong>直接回答：</strong>企业 AI 选型的第一问，已从「算力够不够快」变成「算力供不供得上」。国产芯片—模型—云的纵向整合，让供给确定性第一次成为可承诺、可写进合同的技术指标。
+  </div>
+
+  <p>上周跟一家装备制造集团的数字化负责人吃饭，他问了我一个和半年前完全不同的问题。半年前他问：「我们该买多少张卡？」上周他问的是：「<strong>我明年要上的产线质检智能体，能不能签一个保证供得上的合同？</strong>」</p>
+
+  <p>这两个问题的差别，不是钱多钱少，而是关注点从「性能」挪到了「可得性」。而 2026 年 11 月 19 日发生的一件事，恰好把这种关注点的迁移，从企业内部的焦虑，变成了厂商在财报电话会上的公开判断。</p>
+
+  <h2>一、11 月 19 日，一条被财报确认的因果链</h2>
+
+  <p>阿里巴巴发布 2027 财年第二季度财报（截至 2026 年 9 月 30 日止季度），集团收入 2715.19 亿元、同比增长 10%，经调整 EBITA 326.36 亿元、同比增长 260%。真正值得做 AI 落地的人反复读的，是电话会上关于算力的三段表述：</p>
+
+  <ul>
+    <li><strong>训练侧第一次被官方确认</strong>：集团 CEO 吴泳铭明确，千问已经在平头哥自研芯片上训练下一代模型，阿里云百炼也已基于国产芯片提供模型推理服务。这是国产算力第一次同时承接「训练」与「推理」两类最核心的大模型负载，而不只是推理补位。</li>
+    <li><strong>紧缺期被明确点名</strong>：他判断全球 AI 算力供不应求的格局未来几年不会改变，而中国市场的紧缺尤为严重，<strong>2027—2028 年国内算力将处于紧缺状态</strong>，整体算力价格与毛利有较好的保障基础。</li>
+    <li><strong>供给结构被写成了路线图</strong>：2027 年之后，新增 AI 芯片供给绝大部分来自平头哥，同时采购部分其他国产芯片用于推理；三代 GPU 加速推进——真武 M890 今年 8 月上线并规模化销售，V900 于 2027 年一季度量产（算力为 M890 的 3 倍、216GB 显存、1200GB/s 片间互联、原生支持 FP8/FP4、单集群可扩至 50 万卡），2027 年二季度超节点规模化上市，J900 排在 2028 年。</li>
+  </ul>
+
+  <p>配套的财务读数也支持这条链是「真金白银在推」的：本季度 AI 云与算力服务收入 609.73 亿元、同比增长 53%，外部客户收入同比增长 64%，剔除算力设备解决方案后的外部经常性收入同比增长 67%；AI 相关产品收入 179.18 亿元，连续第 13 个季度三位数增长，占外部经常性收入 49%，年化规模超过 100 亿美元。同期资本开支 504.77 亿元、同比增长 60%，自由现金流净流出 344.72 亿元，半年维度净流出约 791.42 亿元。</p>
+
+  <p>这些数字本身并不新鲜。<strong>新鲜的是它们的组合方式</strong>：过去讲国产算力，讲的是「我们也能做」；这一次讲的是「我们的模型在这个底座上训出来了，而且这个底座接下来会决定我们能不能交货」。</p>
+
+  <h2>二、真正该被企业读懂的，是那句「优先保障」</h2>
+
+  <p>所有报道里，最容易被轻轻放过、但对采购方最要命的一句是：<strong>「我们会优先保障我们自己的模型迭代」</strong>——在满足自身大模型训练需求的基础上，才考虑重要合作伙伴的需求；推理层面则尽量采购更多不同类型、不同品牌的国产芯片。</p>
+
+  <p>这句话翻译成采购语言，就是一次公开的<strong>配额分层</strong>。在算力紧缺的两年里，供给大致会排成三层：</p>
+
+  <ul>
+    <li><strong>第一层：厂商自用</strong>。自家旗舰模型的预训练与后训练，优先级最高，不参与对外分配。</li>
+    <li><strong>第二层：深度合作伙伴</strong>。有联合项目、有资本或战略关系、有长期承诺的客户，能进入「重要合作伙伴」序列。</li>
+    <li><strong>第三层：普通客户</strong>。按公开价格、按排队顺序拿卡，涨价与延迟先传导到这里。</li>
+  </ul>
+
+  <p>要说明的是，<strong>这不是某一家厂商的问题，而是紧缺期的普遍规律</strong>。任何一个自研芯片、自研模型的厂商，在自己的模型还没训完的时候，都不可能把最好的卡先卖给你。指望厂商「大公无私」是幻想，能做的是<strong>在签合同的时候，就知道自己站在第几层</strong>。</p>
+
+  <blockquote>算力紧缺期最贵的成本，不是单价上涨，而是<strong>你的业务节奏被别人家的模型训练排在后面</strong>。这件事不会写在报价单上，只会写在你上线延期的会议纪要里。</blockquote>
+
+  <h2>三、「最缺两年」这四个字，会怎样穿透到你的预算表</h2>
+
+  <p>很多企业把「算力紧缺」当成一个宏观新闻听，觉得离自己的采购单很远。实际上它有四条非常具体的传导路径，每一条都会落在明年的预算里。</p>
+
+  <h3>路径一：单价不降反升，且难以锁价</h3>
+  <p>管理层把「紧缺」直接表述为「有利于云服务维持价格和毛利率」。这是极其坦诚的一句话：<strong>供给紧张，就是定价权的转移</strong>。企业如果按过去三年「算力年年降价」的假设做三年 TCO 模型，很可能第一年就被打偏。合同里需要约定价格调整的触发条件与上限，而不是只谈首年折扣。</p>
+
+  <h3>路径二：产能节奏决定你的上线节奏</h3>
+  <p>V900 排在 2027 年一季度量产、二季度超节点规模化上市，J900 在 2028 年。这意味着 2027 年上半年仍要靠 M890 与外部供给顶住。企业如果把「百万级并发质检」这类重负载场景排在 2027 年一季度上线，就要先问一句：那时候能拿到的，是哪个型号的卡、多少张、什么价格、什么时候交付。</p>
+
+  <h3>路径三：厂商的长期承诺正在变得谨慎</h3>
+  <p>同一场电话会上还有两个容易被忽略的降温信号：下一财年云收入增速指引落在 30%—45% 区间（此前更高），以及此前提出的长期 20GW 算力规模目标可能下调，资本开支结构会更聚焦国产芯片与相关供应链。这不是坏消息，但它说明一件事：<strong>连厂商自己都在按「供给受限」重排计划</strong>。客户的容量承诺，自然也会跟着变紧。</p>
+
+  <h3>路径四：短缺会把「隐性成本」放大</h3>
+  <p>拿不到卡的时候，企业通常会做两件事：一是降配（用更小的模型顶上去），二是跨云调度。前者伤效果，后者伤成本——跨云调度的出网流量、数据同步与合规评估，往往比省下的算力钱更贵。这笔账很少有人在下单前算，都是在上线后算。</p>
+
+  <h2>四、但别急着悲观：国产闭环已经在产线上跑出了数字</h2>
+
+  <p>讲完压力，必须讲另一半事实。<strong>2026 年国产算力最实质的进步，不是参数，而是「跑出了可核验的业务数字」。</strong></p>
+
+  <p>硬件侧，一个信号值得注意：公开报道显示，龙芯中科基于 3B6000M 完成了 OpenClaw 的本地化部署，是一套纯国产芯片方案。这件事的技术含量未必最高，但它的意义在于<strong>把「国产替代」从 PPT 上的一行字，变成了一个可以开机、可以运行、可以演示的小盒子</strong>。对政企客户来说，「能不能在纯国产芯片上把智能体跑起来」这个问题，从 2026 年开始有了肯定答案。</p>
+
+  <p>业务侧的证据更硬。以下是 2026 年公开报道中被反复引用的几个制造业与金融业案例：</p>
+
+  <ul>
+    <li><strong>北汽福田长沙超级卡车工厂「长超小福」</strong>：运营日报过去要 6 个人跨系统找数、汇总、分析，快则 2 小时、慢则半天；现在 2 分钟自动输出。跨部门任务闭环率提升约 40%，预计每年节约人工成本及减少隐性损失约 200 万元。</li>
+    <li><strong>五征集团「企微大圆」</strong>：月底盘库时间从 3 小时压缩到 5 分钟，从一线工程师到副总经理形成「全员使用、高频使用、深度使用」。</li>
+    <li><strong>奇瑞汽车</strong>：基于 WPS 365 为 6 万名员工上线超 4000 个办公智能体，全年节约成本超 3000 万元；「天使技师」把维修技师单次故障查询从 10 分钟压到 1 分钟，年节省超 500 万元。</li>
+    <li><strong>宁波银行</strong>：依托智能体平台搭建「智能化决策流水线」，复杂问答准确率从 68% 提升到 91%。</li>
+    <li><strong>广东省「湾擎」</strong>：全国首个省级政务智能中枢上线试运行，已归集超 100 个政务场景，接入超 20 款成熟智能体应用。</li>
+  </ul>
+
+  <p>这里面有一个细节，比所有数字都更值得学。<strong>北汽福田的做法是「不让智能体直接连工厂业务系统」</strong>——他们把业务数据定时同步到受治理的表格，只给智能体开放这一层，智能体拿不到原系统的账号密码。这就是最小权限原则在生产环境里的具体形态：不是靠提示词约束，而是靠架构上「它根本碰不到」。</p>
+
+  <p>换句话说，<strong>今天真正的门槛已经不是「国产能不能跑」，而是「你敢不敢让它连生产系统」</strong>。前一问 2026 年基本有了答案，后一问才是 2027 年的主战场。</p>
+
+  <h2>五、给企业的六条动作，可以直接拿去改招标文件</h2>
+
+  <p>如果你正在准备 2027 年的 AI 采购，下面这六条建议按优先级排过序，都可以变成招标文件或合同里的具体条款：</p>
+
+  <h3>1. 增加「算力供给条款」，而不只是「性能条款」</h3>
+  <p>至少写清四件事：算力配额（保证的最低可用卡数/卡时）、供应优先级（你是否属于被优先保障的客户序列）、替代路径（拿不到 A 型号时提供什么等效方案）、价格调整上限（涨价触发条件与幅度上限）。缺这四项，等于把交付风险全部留给了自己。</p>
+
+  <h3>2. 训练集中、推理分散</h3>
+  <p>训练任务集中在一到两个稳定供给方，减少迁移成本；推理任务同时接入两到三家不同品牌的国产芯片。理由很实际：推理负载相对标准化、可迁移，是最适合做多源冗余的部分；而训练负载迁移成本高，集中反而更经济。</p>
+
+  <h3>3. 用「单位任务成本」代替「单卡峰值」做验收</h3>
+  <p>同一批真实任务，在不同芯片、不同模型上跑一遍，比较每万次任务的总成本与准确率，而不是比较标称 TOPS。厂商口径里的「性能提升 3 倍」「单位成本下降六成」都需要你自己复现一次——注意，这些都还是厂商口径，缺第三方独立验证。</p>
+
+  <h3>4. 软硬协同要供应商自证，不能只听故事</h3>
+  <p>「模型反过来优化芯片软件栈」是这轮国产闭环最核心的成本逻辑——公开资料提到千问曾在真武 M890 上自主完成推理内核优化，相较官方参考实现取得显著加速（属厂商披露口径）。这条逻辑如果真的成立，那它对你的意义是：<strong>同一张卡，跑不同模型的效率可能差数倍</strong>。所以在选型时，要要求供应商给出「你的模型 + 这个芯片」的联合实测，而不是「这个芯片很强」的单独跑分。</p>
+
+  <h3>5. 把知识放在本体层，不放在某个模型或某家云里</h3>
+  <p>这是唯一能让「换算力」变成「换零件」而不是「换系统」的架构选择。业务规则、术语、指标口径、审批逻辑沉淀在企业自己的知识层与本体层，模型和算力只是执行层。这样 2029 年换一代芯片，业务侧不需要重写。</p>
+
+  <h3>6. 断供预案要做成演练，不是文档</h3>
+  <p>真正有效的预案至少要回答：如果明天拿不到卡，哪三个场景能降级到小模型继续跑？降级后准确率损失多少、业务能不能接受？切换需要几小时、谁有权决定？做过一次演练的团队，和只写了十页预案的团队，出事那天的表现完全不同。</p>
+
+  <h2>六、信创话术要升级：从「能私有化」到「受限条件下稳定交付」</h2>
+
+  <p>这几年的信创叙事，主流表达是「我们支持私有化部署」。这句话在 2026 年已经不够用了，因为它只回答了「能不能装在你家」，没有回答「装在你家以后，算力从哪来、能不能持续」。</p>
+
+  <p>新的表达应该是三句话：</p>
+
+  <ul>
+    <li><strong>「我们在算力全链受限的条件下，仍然能稳定交付」</strong>——因为芯片、模型、平台三层都做了国产适配，不依赖某一条被管制的供应链。</li>
+    <li><strong>「我们能给出单位算力成本的可核验口径」</strong>——不是「便宜」，而是「在这个场景、这个模型、这个芯片上，每千次任务多少钱」。</li>
+    <li><strong>「我们的架构允许你在两年内换一次底座，而业务不用重写」</strong>——这是对「2027—2028 缺芯」最直接的风险对冲。</li>
+  </ul>
+
+  <p>这三句话，比任何一句「自主可控」的口号都更能打动 CIO。因为它们回答的是同一个问题：<strong>在最坏的情况下，我的业务还能不能转。</strong></p>
+
+  <h2>七、三个必须提醒的风险</h2>
+
+  <p>写这类文章，最怕把厂商口径当成行业事实。所以最后必须把反面的话说清楚：</p>
+
+  <ul>
+    <li><strong>量产不等于可用。</strong> V900 是 2027 年一季度量产、二季度超节点规模化上市。在它真正大规模交付之前，2027 年上半年的供给仍要靠 M890 与外部采购顶着。任何「明年就有充裕国产算力」的乐观预期，都应该打折。</li>
+    <li><strong>路线图可以调整。</strong> 同一场电话会上，长期 20GW 算力规模目标已被表述为「可能下调」，下财年云收入增速指引也收窄到 30%—45%。这意味着供给释放的节奏本身带有不确定性，企业的排期要留缓冲。</li>
+    <li><strong>性能与成本数字需要独立验证。</strong> 「算力为前代 3 倍」「单任务费用降约六成」「推理内核优化十倍加速」目前都属厂商披露，缺第三方复现。选型时应要求在自己的真实负载上实测，不要直接引用宣传页。</li>
+  </ul>
+
+  <h2>八、结语：这一轮竞争的奖品，是「确定性」</h2>
+
+  <p>把视角拉远一点看，2026 年国产算力这条线走过的路径很清楚：模型可用 → 开源放量 → 按用量计价 → 资本开支账单 → <strong>供给确定性</strong>。每一步都在把「技术能力」翻译成「商业承诺」。</p>
+
+  <p>对厂商来说，自研芯片加自研模型的协同，从成本项变成了供给确定性资产；对客户来说，这意味着选型标准必须跟着改——<strong>从「谁最强」改成「谁能一直供货」，从「买一次」改成「供三年」</strong>。</p>
+
+  <p>如果你正在为 2027 年的 AI 预算发愁，我建议先做一件很小的事：把现在这份采购清单拿出来，看看里面有没有一条写着「如果拿不到卡怎么办」。如果没有，那可能是比价格更需要先补的一页。</p>
+
+  <p>想具体聊聊「算力受限条件下怎么保证业务不断」，或者想看看在你们真实的业务场景里，一个智能体从算力到场景要经过哪几道验收——可以从一次业务场景诊断开始。我们用你真实的数据跑一遍，不谈 PPT，只谈跑通与跑不通。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">国产算力</span>
+    <span class="article-tag">供给确定性</span>
+    <span class="article-tag">信创适配</span>
+    <span class="article-tag">私有化部署</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">为什么「算力供给确定性」比单卡峰值算力更该写进采购标准？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">因为峰值算力只决定理论上限，供给确定性决定业务能否持续运行。2026 年 11 月 19 日阿里在财报电话会上明确，2027—2028 年中国市场算力将持续紧缺，且旗舰芯片优先保障自家模型迭代与少数深度合作伙伴。紧缺期里，采购方真正会遇到的不是「算力不够快」，而是「排队拿不到」。因此在招标文件中约定算力配额、供应优先级、替代路径与价格调整上限，比比较 TOPS 更实用。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">国产芯片目前只能做推理，还是已经能撑住大模型训练？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">已经进入训练环节，但仍在早期。阿里 CEO 吴泳铭 2026 年 11 月 19 日确认，千问下一代模型已在平头哥自研芯片上训练，百炼平台已基于国产芯片提供推理服务，这是国产算力首次同时承接训练与推理两类核心负载。支撑训练的硬件条件是 V900 的 216GB 显存与 1200GB/s 片间互联，而该芯片 2027 年一季度才量产，因此现阶段多数企业的生产负载仍应以推理侧为主，训练侧按试点验证推进。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业如何设计架构，才不会被单一算力供应商卡住？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">三条做法：一是训练集中、推理分散，推理侧同时接入两到三家不同品牌的国产芯片，避免单一供货节奏决定业务节奏；二是把模型与业务解耦，知识沉淀在企业本体的知识层而非某个模型或某家云的专有能力里，换模型、换算力时业务不重写；三是把单位任务成本作为验收指标，用同一批真实任务在不同芯片环境实测，而不是比较厂商标称的单卡性能。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="training-xinchuang-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-11-04</div>
+        <div class="blog-body">
+          <h4>从「推理信创」到「训练信创」：国产算力首次挺进旗舰大模型预训练</h4>
+          <p>国产算力从推理补位走向预训练主战场，训练侧的信创适配为何是更难的一道关。</p>
+        </div>
+      </a>
+      <a href="agent-platform-private-deployment-selection-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-10-13</div>
+        <div class="blog-body">
+          <h4>智能体平台私有化部署怎么选：政企与金融的五道硬门槛</h4>
+          <p>从信创适配、数据不出域到可审计与可回滚，拆解私有化部署真正需要验收的环节。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

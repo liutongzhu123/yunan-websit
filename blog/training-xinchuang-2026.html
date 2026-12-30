@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>从"推理信创"到"训练信创"：国产算力首次挺进旗舰大模型预训练，政企 AI 自主可控最后一公里正在打通 | 云安华通</title>
+  <meta name="description" content="DeepSeek V5 拟基于昇腾 950 做预训练，国产算力首次从推理走向训练；CNNIC 报告显示全球大模型调用榜前六全部来自中国团队、首个全国产 10 万卡超集群投用。国产 AI 闭环从政策驱动转向工程自证，政企私有化部署的最后一公里正在打通。附企业落地四条建议。">
+  <meta name="keywords" content="训练信创,推理信创,国产算力,昇腾,DeepSeek V5,自主可控,私有化部署,信创适配,LinkClaw,全栈国产化">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/training-xinchuang-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "从「推理信创」到「训练信创」：国产算力首次挺进旗舰大模型预训练，政企 AI 自主可控最后一公里正在打通",
+  "description": "DeepSeek V5 拟基于昇腾 950 做预训练，国产算力首次从推理走向训练；CNNIC 报告显示全球大模型调用榜前六全部来自中国团队、首个全国产 10 万卡超集群投用。国产 AI 闭环从政策驱动转向工程自证。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-11-04",
+  "dateModified": "2026-11-04",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/training-xinchuang-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "从推理信创到训练信创：国产算力挺进旗舰大模型预训练", "item": "https://www.yunanht.com/blog/training-xinchuang-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 28px;
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.85;
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "「推理信创」和「训练信创」有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "推理信创指国产芯片承担已训练好模型的推理服务，检验的是「模型能不能跑」；训练信创指用国产芯片从头做基础预训练，检验的是「模型能不能造」。预训练需要万卡级集群长时间稳定运行，对卡间互联、并行训练效率、故障容错和软件栈成熟度的要求比推理高一个量级。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DeepSeek V5 用昇腾做预训练这件事，可信吗、意味着什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "该信息来自《科创板日报》等多家媒体对产业链知情人士的报道，DeepSeek 与华为双方均未公开回应，训练仍处选型阶段，落地节奏大概率在 2027 年。若顺利推进，它将首次通过工程实践回答「中国顶尖大模型能否在国产算力上完成基础预训练」这一核心问题，标志国产算力从推理适配迈向全流程训练支撑。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "国产 AI 闭环打通后，政企私有化部署还需要担心什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "算力、模型、数据的国产化打通，解决了「有没有」的问题，但企业落地还要解决「用不用得好」的问题：平台层是否支持模型可替换、是否完成信创环境适配（国产CPU/OS/数据库）、知识是否沉淀在本地本体层、推理是否数据不出域且全程可审计。这些正是 LinkClaw 平台的设计重点。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">信创 × 自主可控 × 企业落地</span>
+    <h1>从"推理信创"到"训练信创"：国产算力首次挺进旗舰大模型预训练，政企 AI 自主可控最后一公里正在打通</h1>
+    <div class="article-meta">
+      <span>2026-11-04</span>
+      <span class="dot"></span>
+      <span>阅读约 9 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule">
+    <strong>一句话结论：</strong>2026 年 11 月初，两条信号把「国产 AI 闭环」从口号变成了工程事实——DeepSeek V5 拟基于昇腾 950 做<strong>预训练</strong>（国产算力首次从推理走向训练），CNNIC 报告显示全球大模型调用榜前六全部来自中国团队、首个全国产 10 万卡超集群投用。对政企而言，这意味着<strong>算力、模型、数据三层的「有没有」正在解决，私有化部署的最后一公里正在打通</strong>，接下来真正要拼的是「用不用得好」。
+  </div>
+
+  <p>过去几年，和国央企、金融机构的技术负责人聊「自主可控」，总绕不开一个尴尬：大家心里都清楚，国产 AI 的「推理」这一环，基本已经能用了；但「训练」这一环，尤其是指标级大模型的基础预训练，一直是个悬而未决的软肋。</p>
+
+  <p>推理和训练，一字之差，本质完全不同。推理验证的是<strong>「模型能不能跑」</strong>，训练检验的是<strong>「模型能不能造」</strong>。前者是服务交付，后者是生产上游，需要万卡级集群长时间稳定运行，对卡间互联、节点通信、并行训练效率、故障容错和软件栈成熟度的要求，都不在一个量级上。</p>
+
+  <p>而这个软肋，正在被填上。11 月初传来的两个信号，放在一起看，足够让「自主可控」这四个字，从一句立场表态，变成一份可以落到采购清单上的工程判断。</p>
+
+  <h2>一、关键跨越：国产算力首次挺进旗舰大模型预训练</h2>
+
+  <p>第一个信号，来自《科创板日报》等多家媒体 11 月 3 日的报道：据产业链知情人士透露，<strong>DeepSeek 下一代大模型 V5，计划基于华为昇腾 950 芯片开展基础预训练</strong>。此前，昇腾主要承担 DeepSeek 模型的推理任务；若 V5 顺利推进，它将是 DeepSeek 首款原生依托昇腾开展训练的大模型。</p>
+
+  <p>需要先给这条消息「降降温」，把事实边界讲清楚：</p>
+  <ul>
+    <li><strong>这是产业链消息口径，不是官方公告</strong>：DeepSeek 与华为双方均未公开回应，V5 的训练目前仍处于选型阶段，模型参数、能力亮点和具体发布节点都尚未披露，产业链普遍预判落地节奏大概率在 2027 年。</li>
+    <li><strong>它回答了真问题，但还没给出最终答案</strong>：如果最终成真，它将首次通过工程实践正面回答「中国顶尖大模型能否在国产算力上完成基础预训练」——这个问题此前一直被搁置，因为推理可用不等于训练可支撑。</li>
+    <li><strong>不是外力推动，是算力供给现实的自然选择</strong>：受出口管制约束，可合规流入的海外高端芯片性能已难以支撑 V4、V5 这一代新模型的训练需求，国产算力由此从「可选项」变成了「必选项」。</li>
+  </ul>
+
+  <p>把时间轴拉回来看，这条「训练信创」的路，其实是三步走出来的：</p>
+  <ul>
+    <li><strong>第一步，部署与推理（2025 年春节前后）</strong>：华为与 DeepSeek 在除夕到大年初二完成 3000 多张昇腾芯片的部署验证，把 DeepSeek-V3/R1 部署到华为云贵安数据中心，解决的是「模型在国产算力上能不能稳定服务」。</li>
+    <li><strong>第二步，芯模技术协同（2026 年 4 月起）</strong>：DeepSeek V4 发布后，华为表示通过双方「芯模技术协同」，昇腾超节点全系列已全面支持 V4 系列模型；9 月 30 日，DeepSeek 进一步开源面向昇腾的基础设施组件（TileLang 编译工具、计算库与通信库），与面向英伟达平台的开源组件一一对应，把适配延伸到了训练和推理的基础设施底层。</li>
+    <li><strong>第三步，走向预训练（当下）</strong>：V5 拟基于昇腾 950 开展预训练，意味着国产算力从「推理信创」迈向「训练信创」，这是自主可控叙事的一次实质性升级。</li>
+  </ul>
+
+  <blockquote>推理验证的是「模型能不能跑」，预训练检验的是「模型能不能造」。从「能跑」到「能造」，才是国产 AI 真正意义上的全流程闭环。</blockquote>
+
+  <h2>二、另一条腿：份额叙事与能力叙事，同时落地</h2>
+
+  <p>第二个信号，来自中国互联网络信息中心（CNNIC）9 月 29 日在「2026（第七届）中国互联网基础资源大会」上发布的<strong>《生成式人工智能应用发展报告（2026）》</strong>。这份报告给国产 AI 的「成绩单」补上了几组硬数据：</p>
+  <ul>
+    <li><strong>模型层</strong>：深度求索、月之暗面等本土企业先后发布多个万亿级参数开源大模型，<strong>全球主流大模型调用榜单上排名前六的模型，全部来自中国团队</strong>，国产模型与国产算力芯片加速适配。</li>
+    <li><strong>算力层</strong>：截至 2026 年 6 月，我国智能算力规模达 <strong>2185 EFLOPS</strong>，同比增长 177%；<strong>首个全国产 10 万卡人工智能超集群正式投用</strong>，在芯片、计算、存储、网络、散热等核心软硬件均采用国产自主可控技术，实现从底层硬件到上层服务的全栈国产化。</li>
+    <li><strong>数据层</strong>：我国已建成高质量数据集超过 12 万个，加速形成算力、模型、数据互促共进的良性循环。</li>
+    <li><strong>应用层</strong>：生成式人工智能用户规模突破 7 亿人、普及率超 50%；截至 2026 年 6 月累计 988 款生成式 AI 服务完成国家备案、598 款应用完成地方登记。</li>
+  </ul>
+
+  <p>这两条信号，一条是「份额叙事」——调用榜前六全是中国团队；一条是「能力叙事」——国产算力挺进旗舰模型预训练。<strong>两条腿同时落地后，国产 AI 闭环第一次从「政策驱动」转向「工程自证」。</strong> 换句话说，过去我们讲自主可控，多少要靠政策背书；现在，是算力、模型、数据自己拿工程结果说话。</p>
+
+  <p>当然，也要冷静看待二级市场的错位：与这条产业利好几乎同一天，寒武纪股价单日下跌 10.81%、自高点接近腰斩。产业叙事与市场情绪出现分化，说明资本市场对「训练信创」的兑现节奏，仍有自己的疑虑。这对我们做落地的人反而是个提醒：<strong>方向对了，但别把「预期」当「事实」，把「计划」当「交付」。</strong></p>
+
+  <h2>三、对政企意味着什么：私有化部署的最后一公里正在打通</h2>
+
+  <p>把这两条信号翻译成政企客户真正关心的问题，其实是一句话：<strong>过去做私有化 AI，最大的障碍不是「想不想」，而是「能不能」——能不能在国产软硬件底座上，跑出可用的、可控的、可审计的 AI。</strong></p>
+
+  <p>这条障碍正在一层层瓦解：</p>
+  <ul>
+    <li><strong>算力层通了</strong>：从「推理可用」到「训练可支撑」，全国产 10 万卡超集群投用，意味着企业要的算力底座，不必再绑定海外高端芯片。</li>
+    <li><strong>模型层通了</strong>：调用榜前六全是中国团队、万亿级参数开源模型密集发布，意味着企业可以选到能力足够、且来源可控的国产模型。</li>
+    <li><strong>数据层通了</strong>：高质量数据集超 12 万个、国产模型与国产算力加速适配，意味着企业私域知识与国产底座的结合成本在持续下降。</li>
+  </ul>
+
+  <p>但请注意，这解决的只是「有没有」，还没解决「用不用得好」。对一家真正要上生产的企业来说，算力、模型、数据齐了，还差最后一道关：<strong>怎么把这些东西，稳稳地、可控地、可审计地接进自己的核心业务。</strong></p>
+
+  <h2>四、落地建议：从「选对底座」到「握好缰绳」</h2>
+
+  <p>基于上面这些判断，我们给政企客户四条落地建议，按优先级排：</p>
+
+  <h3>建议一 · 把「训练信创」当成长期锚点，而不是短期采购理由</h3>
+  <p>DeepSeek V5 用昇腾预训练还只是计划，落地要到 2027 年。企业现在要做的是<strong>在选型时预留「国产训练底座可迁移」的架构空间</strong>，而不是等它落地了才临时抱佛脚。核心是别把业务逻辑写死在某一家算力或模型上。</p>
+
+  <h3>建议二 · 平台层做「模型可替换」，别直连单一模型</h3>
+  <p>调用榜前六全是中国团队，恰恰说明「一家独大」的时代还没到，模型格局仍在快速洗牌。企业的正确姿势，是通过平台层调用模型、支持多模型热替换，<strong>让换模型不重写业务、知识沉淀在本地而非锁死在某模型里</strong>。</p>
+
+  <h3>建议三 · 私有化部署 + 信创适配，一次到位</h3>
+  <p>既然算力、模型、数据的国产闭环都在打通，私有化部署的「成本借口」越来越站不住脚。对国央企和金融机构，<strong>数据不出域、推理在内网、底座全信创</strong>，应该从「可选项」直接写进采购的「准入门槛」。</p>
+
+  <h3>建议四 · 把「可审计」做进架构，而不是事后补日志</h3>
+  <p>自主可控的最后落点，是「可控」两个字。模型能替换、数据不出域之后，还要保证<strong>每一次推理与决策可溯源、异常行为可熔断、全程可审计</strong>。这不是合规的装饰，是出事当天能站得住脚的关键。</p>
+
+  <h2>五、云安华通视角：我们把「最后一公里」做成了平台能力</h2>
+
+  <p>这正是云安华通做 <strong>LinkClaw</strong> 的出发点。我们不去「再训练一个大模型」，而是做企业能真正握住缰绳的智能体平台，把上面四条建议落成产品能力：</p>
+  <ul>
+    <li><strong>模型可替换层</strong>：支持国产主流模型灵活接入与热替换，业务不直连某家 API，换模型不重写系统；</li>
+    <li><strong>基于本体的架构</strong>：企业私域知识本地化、可调用、可溯源，数据不出域，知识始终握在自己手里；</li>
+    <li><strong>全私有化 + 信创适配</strong>：满足国央企与金融机构的合规底线，能进核心业务而非停在边缘试点；</li>
+    <li><strong>全链路可审计</strong>：推理与决策可溯源、异常可熔断，让「自主可控」不止于部署形态，更落实到可控可查。</li>
+  </ul>
+
+  <p>我们想回答的，是那个 CIO 最关心的问题：「国产闭环打通之后，我的 AI 到底能不能稳稳落在自己的机房里、还不被任何一家厂商锁死？」 在 LinkClaw 的架构里，答案很明确——<strong>因为算力、模型、数据都可以替换，缰绳始终握在企业自己手里。</strong></p>
+
+  <h2>六、结尾：最后一公里，拼的是「用得好」</h2>
+
+  <p>回到开头那句「自主可控」。过去它是一句立场；今天，它正在变成一份可以逐项验收的工程清单——算力有国产 10 万卡集群、模型有调用榜前六、数据有 12 万个高质量数据集，训练这一环也首次看到了挺进旗舰模型的现实路径。</p>
+
+  <p>但对我们做落地的人而言，真正的分水岭不在「有没有」，而在「用不用得好」。国产 AI 闭环把「能不能」的问题解决之后，剩下的最后一公里，是<strong>平台能不能让企业真正把 AI 稳稳接进核心业务、且始终握在自己手里</strong>。这一步，才决定自主可控是落到报表上的成本，还是落到业务里的红利。</p>
+
+  <p>如果你想看看「模型可替换 + 私有化部署 + 信创适配」在你们行业具体怎么落地，不妨从一次免费的业务场景诊断开始：我们用你真实的业务流程，演示智能体如何在数据不出域、底座全信创的前提下，跑通第一个生产场景。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">训练信创</span>
+    <span class="article-tag">国产算力</span>
+    <span class="article-tag">自主可控</span>
+    <span class="article-tag">私有化部署</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">「推理信创」和「训练信创」有什么区别？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">推理信创指国产芯片承担已训练好模型的推理服务，检验的是「模型能不能跑」；训练信创指用国产芯片从头做基础预训练，检验的是「模型能不能造」。预训练需要万卡级集群长时间稳定运行，对卡间互联、并行训练效率、故障容错和软件栈成熟度的要求比推理高一个量级。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">DeepSeek V5 用昇腾做预训练这件事，可信吗、意味着什么？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">该信息来自《科创板日报》等多家媒体对产业链知情人士的报道，DeepSeek 与华为双方均未公开回应，训练仍处选型阶段，落地节奏大概率在 2027 年。若顺利推进，它将首次通过工程实践回答「中国顶尖大模型能否在国产算力上完成基础预训练」这一核心问题，标志国产算力从推理适配迈向全流程训练支撑。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">国产 AI 闭环打通后，政企私有化部署还需要担心什么？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">算力、模型、数据的国产化打通，解决了「有没有」的问题，但企业落地还要解决「用不用得好」的问题：平台层是否支持模型可替换、是否完成信创环境适配（国产CPU/OS/数据库）、知识是否沉淀在本地本体层、推理是否数据不出域且全程可审计。这些正是 LinkClaw 平台的设计重点。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="ai-subscription-vs-sovereignty-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-10-13</div>
+        <div class="blog-body">
+          <h4>大模型厂商集体「弃私有化、转卖服务」，政企自主可控的最后一公里怎么守？</h4>
+          <p>智谱本地化部署收入占比从 73.7% 骤降至 13.5%，API 订阅升至 86.5%。当厂商自己都在收缩私有化业务，政企靠「平台层模型可替换 + 端侧本地推理」才能守住数据主权。</p>
+        </div>
+      </a>
+      <a href="xinchuang-ai-fullstack-landing-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-09-23</div>
+        <div class="blog-body">
+          <h4>信创 AI 从"能用"到"好用"：国产算力 Day 0 适配旗舰模型，企业级落地进入体系化阶段</h4>
+          <p>腾讯混元 Hy4 旗舰模型开源，海光 DCU 实现发布当天 Day 0 适配，长信基金签下公募行业首个「信创+AI」全栈合作。附企业信创 AI 落地四步清单。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

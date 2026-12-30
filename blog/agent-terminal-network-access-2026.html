@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能体有了「身份证」：工信部进网管理新规落地，政企部署智能体进入「可核验」时代 | 云安华通</title>
+  <meta name="description" content="工信部发布《关于加强智能体终端设备进网管理的通知》，智能体须配备唯一身份码、进网须做涉诈风险评估与反诈前置评测、OTA 升级须专家评估。当智能体从「能跑起来」进入「要办证、要验身」，政企落地智能体平台的合规门槛正在从「备案」走向「可核验」。附落地四条建议。">
+  <meta name="keywords" content="智能体进网管理,智能体唯一身份码,智能体终端,政企AI合规,信创适配,私有化部署,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/agent-terminal-network-access-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "智能体有了「身份证」：工信部进网管理新规落地，政企部署智能体进入「可核验」时代",
+  "description": "工信部发布《关于加强智能体终端设备进网管理的通知》，智能体须配备唯一身份码、进网须做涉诈风险评估与反诈前置评测、OTA 升级须专家评估。政企落地智能体平台的合规门槛正在从「备案」走向「可核验」。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-11-07",
+  "dateModified": "2026-11-07",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/agent-terminal-network-access-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "智能体有了「身份证」：工信部进网管理新规落地", "item": "https://www.yunanht.com/blog/agent-terminal-network-access-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 28px;
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.85;
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "工信部智能体进网管理新规，主要管的是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "主要管「智能体终端」——即预置安装智能体的手机、平板、可穿戴设备等电信终端。核心是四件事：智能体与终端的适配验证、进网检测中的涉诈风险评估与反诈前置评测、终端上智能体参考互联系列国标配备唯一身份码、OTA 现网升级须报工信部专家评估。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "这条新规和政企私有化部署智能体平台有什么关系？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "新规的直接对象是面向公众的智能体终端设备，但它释放的信号对整个智能体产业都成立：智能体正在从「软件功能」变成「需要身份、需要评估、需要可核验」的合规对象。政企在私有化部署智能体平台时，应提前对齐「唯一身份码、权限可控、全程可审计」的要求，把合规能力做进平台底座，而不是事后补。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "LinkClaw 平台如何帮助企业应对智能体合规要求？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LinkClaw 是私有化部署的企业智能体平台：知识沉淀在本地本体层、数据不出域，推理与决策全程可审计、可溯源；平台支持国产模型与信创底座（国产CPU/OS/数据库）适配，权限与审批流内置，天然契合「可核验、可管住」的监管方向，让企业合规成本前置而不是事后补。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">合规 × 信创 × 企业落地</span>
+    <h1>智能体有了「身份证」：工信部进网管理新规落地，政企部署智能体进入「可核验」时代</h1>
+    <div class="article-meta">
+      <span>2026-11-07</span>
+      <span class="dot"></span>
+      <span>阅读约 9 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule">
+    <strong>一句话结论：</strong>2026 年 11 月 6 日，工信部发布《关于加强智能体终端设备进网管理的通知》，明确智能体须<strong>参考互联系列国家标准配备唯一身份码</strong>、进网须做涉诈风险评估与反诈前置评测、OTA 升级须专家评估。这意味着智能体正在从「能跑起来的软件功能」变成<strong>「要办证、要验身、要可核验」的合规对象</strong>——政企部署智能体，合规门槛正从「备案」走向「可核验」，平台底座能不能「管得住、查得清」，将成为硬性选型标准。
+  </div>
+
+  <p>过去两年，政企圈子里聊智能体，问得最多的是「能不能落地、有没有场景、谁来交付」；最近这半年，问题的重心正在悄悄换位置，变成了「它到底是谁、谁在管它、出了事查不查得到」。</p>
+
+  <p>这种变化不是凭空来的。11 月 6 日，工业和信息化部办公厅发布《关于加强智能体终端设备进网管理的通知》（工信厅信管〔2026〕42号），这是继「智能体十条」「智能体发展自律公约」之后，监管部门对智能体从「鼓励发展」进一步走向「规范入网」的又一个明确动作。把它和 11 月 5 日乌镇世界互联网大会上发布的《智能体发展自律公约》放在一起看，一个清晰的信号浮出水面：<strong>智能体正在从「注册制」走向「注册制 + 进网许可」的双轨管理。</strong></p>
+
+  <p>这篇文章，我们不想只做政策搬运。我们想替正在选型、正在立项的政企客户，把这条新规翻译成三件事：它到底管了什么、它意味着什么、以及你现在该提前做点什么。</p>
+
+  <h2>一、新规到底管了什么：四个关键词，一个「身份码」</h2>
+
+  <p>先划重点。这份通知的核心对象是「智能体终端」——即<strong>预置安装智能体的手机、平板、可穿戴设备等电信终端设备</strong>。它把智能体明确界定为「具备自主感知、记忆、决策、交互与执行能力的智能系统」，并围绕它提出了四大工作任务：</p>
+
+  <ul>
+    <li><strong>开展智能体和终端适配</strong>：智能体开发者要加强与终端的适配验证，强化权限调用、通信能力、网络与数据安全、用户权益和任务执行等方面的管理，并在产品设置页面向用户公示适配验证列表。</li>
+    <li><strong>改进智能体终端进网管理</strong>：预置智能体的终端须在进网检测中做智能体适配验证，并依法开展涉诈风险安全评估和反诈能力前置性评测；<strong>终端上使用的智能体应参考智能体互联系列国家标准配备唯一身份码</strong>。</li>
+    <li><strong>强化智能体现网升级管理</strong>：通过 OTA 推送升级的，须向工信部提交现网升级方案，升级结束后提交报告，<strong>经工信部组织专家评估、征求意见后方可正式提供服务</strong>。</li>
+    <li><strong>健全智能体分发管理机制</strong>：应用分发平台要推动开发者通过电子签名声明「是否同意智能体调用」，未经声明同意的，智能体不得强制调用应用。</li>
+  </ul>
+
+  <p>四个任务里，最值得政企客户盯着看的是那个词——<strong>「唯一身份码」</strong>。它意味着，智能体不再只是一个「应用里的功能」，而是要有一个可追溯、可核验、在全网范围内唯一的身份标识。这和我们熟悉的逻辑高度一致：人要有身份证，设备要有进网许可证，现在<strong>智能体也要有「身份证」了</strong>。</p>
+
+  <blockquote>本质判断：这条新规的直接对象是面向公众的消费级智能体终端，但它释放的信号对全行业都成立——<strong>智能体正在从「软件」升级为「需要身份、需要评估、需要可核验的合规主体」</strong>。谁能在平台层面先把这个能力内置进去，谁就抢到了下一轮选型的先手。</blockquote>
+
+  <h2>二、对企业意味着什么：合规从「能备案」升级到「能核验」</h2>
+
+  <p>很多政企朋友第一反应可能是：这管的是手机、平板、可穿戴这些消费终端，和我们私有化部署的智能体平台关系不大吧？</p>
+
+  <p>恰恰相反，关系很大。因为监管的方向性是一致的，而政企客户往往是这条监管曲线的「先行者」——它今天对消费端提的要求，大概率就是明天对政企端采购和审计提的要求。把这条新规拆开，能提炼出三条会「传导」到政企侧的硬约束：</p>
+
+  <ul>
+    <li><strong>身份可核验</strong>：智能体要有唯一身份，能回答「它是谁、谁部署的、什么版本」。映射到政企场景，就是智能体实例要可注册、可溯源，出问题能一路查到责任人。</li>
+    <li><strong>行为可评估</strong>：进网要做涉诈风险与反诈前置评测。映射到政企场景，就是智能体的权限、行为边界要可审查，不能「自主感知、自主执行」却没有任何评估和约束。</li>
+    <li><strong>变更可管控</strong>：OTA 升级要专家评估。映射到政企场景，就是模型、知识库、工作流的任何变更都要留痕、要审批，不能「静默升级」。</li>
+  </ul>
+
+  <p>一句话总结：<strong>过去政企部署智能体，合规的及格线是「备案了没」；接下来，及格线会变成「核验得了吗」。</strong> 这中间的差距，正是智能体平台之间的差距。</p>
+
+  <h2>三、为什么「可核验」会成为下一道选型门槛</h2>
+
+  <p>我们判断，这不会是孤立的一条政策，而是一整套监管拼图的其中一块。把最近几个月的信号串起来看，脉络已经很清楚：</p>
+
+  <ul>
+    <li><strong>7 月</strong>：北京四部门印发「智能体十条」，从产业培育角度给钱给资源；</li>
+    <li><strong>10 月</strong>：AIIA 发布《人工智能产业链划分指引》，把产业链标准化成五层，智能体有了明确的「生态位」；</li>
+    <li><strong>11 月 5 日</strong>：乌镇发布《智能体发展自律公约》，强调行业自律与责任落实；</li>
+    <li><strong>11 月 6 日</strong>：工信部进网管理新规落地，「身份码 + 风险评估 + 专家评估」把可核验做实。</li>
+  </ul>
+
+  <p>这条线说明：<strong>监管对智能体的态度，已经从「先跑起来再看」，切换到「先立规矩再放行」。</strong> 对政企客户而言，这意味着两件事——一是合规不再是「可以以后再补」的软指标，而是「立项时就要答」的硬问题；二是智能体平台的「可审计、可溯源、可管控」能力，将和「性能强不强」并列，成为选型时的核心权重。</p>
+
+  <p>这恰好也是我们一直以来的判断：<strong>企业级智能体的竞争，从来不是「谁的模型更聪明」，而是「谁的智能体更能被管住、被查清、被替换」。</strong> 新规只是把这个判断，用政策语言重新确认了一遍。</p>
+
+  <h2>四、政企现在该做的四件事</h2>
+
+  <p>与其等政策完全传导过来再补，不如现在就把合规能力做进平台的选型标准里。我们给正在立项的政企客户四条建议，可以直接放进需求书或采购评审表：</p>
+
+  <h3>建议一 · 把「身份可溯源」写进需求</h3>
+  <ul>
+    <li>① 智能体实例是否支持唯一标识、版本留痕、部署主体可查？</li>
+    <li>② 出问题后，能否从一条决策反查到「哪个智能体、哪个版本、谁授权」？</li>
+  </ul>
+
+  <h3>建议二 · 把「权限可控」做进底座</h3>
+  <ul>
+    <li>① 智能体是否支持最小权限、审批流、异常熔断？</li>
+    <li>② 敏感操作（调接口、动数据、发消息）是否强制人工确认？</li>
+  </ul>
+
+  <h3>建议三 · 把「变更可审计」当作默认</h3>
+  <ul>
+    <li>① 模型、知识库、工作流的每次变更是否留痕、可回滚？</li>
+    <li>② 是否支持「先灰度、再专家评估、后全量」的升级流程？</li>
+  </ul>
+
+  <h3>建议四 · 把「私有化 + 信创」当作前提</h3>
+  <ul>
+    <li>① 数据是否不出域、推理是否在本地完成？</li>
+    <li>② 平台是否完成国产 CPU / OS / 数据库的信创适配？</li>
+  </ul>
+
+  <blockquote>一句话：<strong>别把合规当成「上线后补的文档」，而要当成「选型时的硬门槛」。</strong> 越早把「可核验」写进需求书，后面补的账就越少。</blockquote>
+
+  <h2>五、云安华通视角：我们把「可核验」做进了平台底座</h2>
+
+  <p>这恰恰是云安华通做 LinkClaw 的出发点。我们不追求「再训一个更聪明的大模型」，而是做一款<strong>企业真正能握在手里、也经得起核验的智能体平台</strong>：</p>
+
+  <ul>
+    <li><strong>基于本体的架构</strong>：企业私域知识本地化沉淀、可调用、可溯源，数据不出域，知识始终握在自己手里；</li>
+    <li><strong>全程可审计</strong>：智能体的每次决策、每次工具调用、每次知识引用都留痕，出问题能一路追溯到责任主体；</li>
+    <li><strong>权限与审批流内置</strong>：最小权限、人工确认、异常熔断是默认能力，而不是「要单独开发的定制项」；</li>
+    <li><strong>全私有化 + 信创适配</strong>：满足国央企与金融机构的合规底线，能进核心业务，而不是停在边缘试点；</li>
+    <li><strong>FDE 现场交付工程师</strong>：不是远程工单，而是到现场把平台真正接进业务，直到业务侧说「真的好用」。</li>
+  </ul>
+
+  <p>我们想回答的，是 CIO 最关心、也最容易被忽略的那个问题：<strong>「智能体在帮我干活的时候，我能不能证明——它做每一件事，都是被允许的、可追溯的、能兜底的？」</strong> 在 LinkClaw 的架构里，答案是「能」。因为「可核验」不是我们的附加功能，而是底座设计的一部分。</p>
+
+  <h2>六、结尾：可核验，会是智能体落地的下一道分水岭</h2>
+
+  <p>回到那条新规。它今天管的是手机、平板、可穿戴，但它划下的那道线——<strong>智能体要有身份、要能评估、要能核验</strong>——迟早会划到每一家认真做智能体的企业头上。</p>
+
+  <p>对企业来说，这既是门槛，也是机会。门槛在于，靠「裸奔」上线的智能体会越来越难通过采购和审计；机会在于，<strong>把「可核验」做成平台底座的厂商，会先一步赢得政企客户的信任</strong>。</p>
+
+  <p>智能体落地的下一道分水岭，大概率不再是「谁更聪明」，而是「谁更可被信任、可被核验」。如果你想看看「可审计、可溯源、可私有化」在你们行业具体怎么落地，不妨从一次免费的业务场景诊断开始：我们用你真实的业务流程，演示智能体如何在数据不出域、全程可审计的前提下，跑通第一个场景。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">智能体进网管理</span>
+    <span class="article-tag">唯一身份码</span>
+    <span class="article-tag">政企合规</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">工信部智能体进网管理新规，主要管的是什么？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">主要管「智能体终端」——即预置安装智能体的手机、平板、可穿戴设备等电信终端。核心是四件事：智能体与终端的适配验证、进网检测中的涉诈风险评估与反诈前置评测、终端上智能体参考互联系列国标配备唯一身份码、OTA 现网升级须报工信部专家评估。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">这条新规和政企私有化部署智能体平台有什么关系？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">新规的直接对象是面向公众的智能体终端设备，但它释放的信号对整个智能体产业都成立：智能体正在从「软件功能」变成「需要身份、需要评估、需要可核验」的合规对象。政企在私有化部署智能体平台时，应提前对齐「唯一身份码、权限可控、全程可审计」的要求，把合规能力做进平台底座，而不是事后补。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">LinkClaw 平台如何帮助企业应对智能体合规要求？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">LinkClaw 是私有化部署的企业智能体平台：知识沉淀在本地本体层、数据不出域，推理与决策全程可审计、可溯源；平台支持国产模型与信创底座（国产CPU/OS/数据库）适配，权限与审批流内置，天然契合「可核验、可管住」的监管方向，让企业合规成本前置而不是事后补。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="agent-procurement-standard-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-11-01</div>
+        <div class="blog-body">
+          <h4>从「智能体十条」到产业链五层标准：政企采购智能体的标准信号已清晰</h4>
+          <p>北京「智能体十条」最高 1 亿元支持、AIIA 五层标准落地，政企采购智能体正在从「看跑分」转向「看标准、看生态位、看可审计」。</p>
+        </div>
+      </a>
+      <a href="agent-evaluation-compliance-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-10-26</div>
+        <div class="blog-body">
+          <h4>智能体普及率入国家指标，评测备案与身份标识要来了：政企采购进入「可审计智能体」时代</h4>
+          <p>《国家信息化「十五五」规划》首次把「智能体普及率」写进主要指标，并提出评估备案、身份标识标准。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

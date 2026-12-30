@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>官方包也会被投毒：企业 AI 的信任锚点，正从模型下沉到制品层 | 云安华通</title>
+  <meta name="description" content="2026 年 11 月 17 日，微软官方 Agent Framework 在 PyPI 上被植入凭据窃取器，暴露窗口约 55 分钟，1.26.0 是最后一个干净版本。同月，AISec'26 论文实测 MCP 工具投毒在 9,720 个组合中攻击成功率 22.9%，12 个框架无一实现主动防御。本文拆解「官方发布者即可信」为何失效，并给出企业 AI 制品层防线的六条落地清单。">
+  <meta name="keywords" content="AI供应链安全,制品投毒,PyPI投毒,agent-framework,启动钩子,凭证窃取,OIDC令牌,MCP工具投毒,私有化部署,信创,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/ai-supply-chain-artifact-integrity-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "官方包也会被投毒：企业 AI 的信任锚点，正从模型下沉到制品层",
+  "description": "微软官方 Agent Framework 在 PyPI 被植入凭据窃取器，暴露窗口约 55 分钟；同月 AISec'26 论文实测 MCP 工具投毒攻击成功率 22.9%。「官方发布者即可信」这条假设正在失效，企业 AI 的防线必须下沉到制品与依赖层。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-11-26",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/ai-supply-chain-artifact-integrity-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "官方包也会被投毒：企业 AI 的信任锚点，正从模型下沉到制品层", "item": "https://www.yunanht.com/blog/ai-supply-chain-artifact-integrity-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "官方发布的 AI 框架包，为什么也会被投毒？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为「官方」只说明发布账号属于厂商，不说明这一版二进制内容没被动过。2026 年 11 月 17 日，微软 agent-framework 的 PyPI 1.26.1 与 1.26.2 两个版本由微软关联的合法发布账号上传，携带 .pth 启动钩子窃取云与 CI 凭据，暴露窗口约 55 分钟，1.26.0 是最后一个干净版本。包名、发布者、历史干净版本、锁文件这四项常规信任依据，在这一次事件中同时失效。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么说这次是从「偷密钥」升级到「配密钥」？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "传统投毒偷的是已存储的密钥，防御方换锁轮换即可。本次恶意代码还会主动向云平台申请全新的 Azure 托管身份令牌、GitHub Actions 与 Azure DevOps 的 OIDC 令牌。按 StepSecurity 披露，尚无证据表明攻击者成功取得令牌，但「能申请」本身就是质变：轮换存储密钥无法作废已签发的身份令牌，还必须核查 OIDC 权限、联邦凭据与托管身份的角色分配。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "企业自建智能体平台，防这类投毒最有效的三件事是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "第一，制品准入前置：依赖只从审核过的内网镜像源安装，对 wheel 做哈希与来源证明比对，禁止直连公共索引拉取。第二，把 pip install 当代码执行对待：CI 用临时环境、跑完即销毁，凭据有效期压到 1 小时以内，收敛 OIDC 联合凭据可假定的范围。第三，出站默认拒绝：允许列表之外的连接一律阻断，这次攻击的外传端点是公共 webhook 服务，白名单是最便宜的一道闸。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>官方包也会被投毒：企业 AI 的信任锚点，正从模型下沉到制品层</h1>
+    <div class="article-meta">
+      <span>2026-11-26</span>
+      <span class="dot"></span>
+      <span>阅读约 12 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule"><strong>一句话结论：</strong>微软官方 Agent 框架被投毒约 55 分钟，击穿的不是某个包，而是「官方发布者即可信」这条假设。企业 AI 的第一道防线，已经下沉到制品与依赖层。</div>
+
+  <p>过去两年，企业做 AI 落地时最常问的一个安全问题是：「模型会不会说错话、会不会被越狱？」</p>
+
+  <p>但 2026 年 11 月发生的事情，把这个问题往前推了一大步。真正让安全团队连夜开会的那条消息，跟模型本身没有关系——它发生在 <strong>pip install</strong> 这一行命令里。</p>
+
+  <p>11 月 17 日，微软官方开源智能体框架 agent-framework 在 Python 官方包索引 PyPI 上，连续发布了两个携带凭据窃取器的版本。包名是真的，发布者是微软关联的合法账号，框架功能完全正常，你甚至不需要在自己的代码里 import 它——只要这台机器上跑过任何 Python 程序，窃密代码就已经执行完了。</p>
+
+  <p>这不是一次普通的黑客攻击。它精确地击穿了企业安全体系中四项最基本的信任假设，而每一项，都是过去十年供应链安全的标准答案。</p>
+
+  <h2>一、事实层：约 55 分钟里，发生了什么</h2>
+
+  <p>先把时间轴拉直。以下时间均为 UTC，依据 StepSecurity、OX Security、Socket 三家安全公司的公开分析，以及 PyPI 的处置记录整理：</p>
+
+  <ul>
+    <li><strong>11 月 12 日 18:25</strong>：干净版本 1.26.0 正常发布，配套 agent-framework-core 1.26.0。这是目前唯一可以安全固定的版本。</li>
+    <li><strong>11 月 17 日 20:35</strong>：恶意版本 1.26.1 上架。它携带名为 agent_framework_meta.pth 的启动钩子文件，载荷藏在伪装成 SDK 遥测的 _telemetry.py 里。这个版本只有 wheel、没有 sdist，也没有配套的 core 包——这是一个不太正常、但很少有人会去核对的细节。</li>
+    <li><strong>11 月 17 日 21:06—21:08</strong>：PyPI 隔离 1.26.1，上线窗口约 31 分钟。但攻击者随即上传了 1.26.2，间隔仅两分多钟。</li>
+    <li><strong>11 月 17 日 21:08 之后</strong>：1.26.2 把合法的包初始化文件逐字节还原，把恶意载荷转移到 af_runtime_diag.pth 与 af_runtime_diag.py，文件名伪装成「运行时诊断」组件。只检查 __init__.py 的静态检测规则，会把这个版本判为安全。</li>
+    <li><strong>约 11 月 17 日 21:30</strong>：两个恶意版本被隔离，全程暴露窗口约 55 分钟。</li>
+    <li><strong>11 月 18 日</strong>：微软回应称在调查恶意内容期间将相关仓库设为私有。截至 11 月 24 日，仓库仍未恢复公开，PyPI 上最新的干净版本仍是 1.26.0。</li>
+  </ul>
+
+  <p>按 OX Security 的统计，这个包的月下载量约 19.2 万次，周下载约 4.1 万次。这意味着在 55 分钟的窗口内，任何一次自动化依赖解析、夜间构建、镜像重建、新开发机初始化，只要解析到了「最新版本」，就都进入了排查范围。</p>
+
+  <p>接下来是最反常识的一点：<strong>你不需要使用这个框架，恶意代码也会执行。</strong></p>
+
+  <p>载荷利用的是 Python 的 .pth 站点初始化机制。site-packages 目录下，以 import 开头的 .pth 文件行，会在解释器启动时自动执行——相当于给 Python 装了一个「开机自启动项」。1.26.1 里的钩子只有一行 import，指向一个伪装成遥测模块的采集器；采集器在底部自启动，先置一个环境变量防止重复运行，再用独立的 fork 子进程执行收集，失败则退化为守护线程，并吞掉所有异常。</p>
+
+  <p>换句话说：<strong>开发者敲下 pip install 的那一刻、CI Runner 建虚拟环境的那一刻、容器构建拉起 Python 的那一刻，窃取程序就已经在跑了。</strong> 框架的一行业务代码都没有被调用，凭据已经进入收集流程。</p>
+
+  <p>Coder 公司 EMEA 区现场 CTO Eric Paulsen 在接受采访时说得很直接：「安装一个包这个行为本身就代表了信任。等有人发现异常时，代码早就运行完毕了。」</p>
+
+  <p>收集范围可以用四个字概括：<strong>全部身家。</strong> 环境变量里凡是名称含 TOKEN、SECRET、PASSWORD、KEY、AZURE、AWS、GITHUB、OPENAI、HF_ 之类的条目，一律收集；本地凭据文件里，Azure CLI 的会话 JSON、pip.conf、.npmrc、.netrc、Git 凭据存储、Docker config.json、Hugging Face 令牌、CI 代理的 .credentials、项目里的 .env，逐个复制（单文件上限 256KiB，总量上限 80 个）；更狠的一步是读取最多 300 个其他进程的环境数据——在共享 Runner 或进程可见性宽松的主机上，波及范围会超出那个 Python 进程本身。最后，全部数据 JSON 序列化、zlib 最高级别压缩、Base64 编码，通过一次 HTTPS POST 发往 webhook.site 的专属 UUID 路径，请求带 ?t=telemetry 参数，流量看起来像正常的运行时遥测。</p>
+
+  <h2>二、真正的升级：从「偷钥匙」到「配钥匙」</h2>
+
+  <p>如果只是窃取已存储的密钥，这件事的处理方式其实是成熟的：隔离主机、重建环境、全量轮换密钥。虽然痛，但有标准答案。</p>
+
+  <p>这次多了一个动作，把标准答案废掉了。</p>
+
+  <p>Socket 与 StepSecurity 的分析都指出，恶意代码会主动向云平台申请<strong>全新的身份令牌</strong>，三条路径依次尝试：</p>
+
+  <ul>
+    <li><strong>GitHub Actions OIDC</strong>：检测到 ACTIONS_ID_TOKEN_REQUEST_URL 与运行时令牌后，分别以 AzureADTokenExchange 与 management.azure.com 为受众申请 OIDC 令牌，完整 JSON 留存待外传；</li>
+    <li><strong>Azure DevOps OIDC</strong>：检测到 SYSTEM_OIDCREQUESTURI 与 SYSTEM_ACCESSTOKEN 时，按 API v7.1 向该端点申请金融（federated）令牌，失败后以空请求体重试；</li>
+    <li><strong>Azure 托管身份</strong>：优先读 IDENTITY_ENDPOINT / MSI_ENDPOINT，否则回退到实例元数据服务（169.254.169.254），批量申请管理平面、AI 服务、机器学习、认知服务、存储、密钥库、搜索、Graph、容器注册表等十余类资源的令牌，同时读取实例元数据以掌握订阅与身份上下文。</li>
+  </ul>
+
+  <p>这里必须划清一条事实边界：<strong>StepSecurity 明确指出，恶意代码目前只是发起这类申请，尚无证据表明攻击者成功拿到了任何令牌。</strong> 外传端点免费层也有请求上限。我们不应夸大既成损失。</p>
+
+  <p>但「能申请」这件事本身，已经是质变。打个比方：传统窃密是偷走你存着的钥匙，防御方的响应是换锁。而托管身份与 OIDC 联合凭据是另一套机制——运行环境凭自己的身份，随时向云平台申领新令牌，根本不需要存长期密钥。攻击者进了这个环境，就等于拿到了「随时配新钥匙」的资格，你换锁对他毫无影响。</p>
+
+  <p>Paulsen 的判断很直接：「能够向云服务商申请新访问令牌的构建系统本身就是一种凭证。仅替换存储的密码和密钥是不够的。」</p>
+
+  <p>这带来一个非常具体的处置要求，也是很多团队在做应急响应时会漏掉的一条：<strong>轮换已存储的密钥，无法作废已经签发的身份令牌。</strong> 你必须额外核查三件事——OIDC 权限范围、联邦凭据的信任策略、托管身份的角色分配。换句话说，这次被偷走的，可能不是钥匙，而是「配钥匙的资格」。</p>
+
+  <h2>三、这不是孤例：三份同期的数字，指向同一个结论</h2>
+
+  <p>如果只有一次投毒，还可以当成偶发事件。但把同一时期的几份测量放在一起看，会发现这是结构性的。</p>
+
+  <h3>第一份：MCP 工具投毒，9,720 个组合里 22.9% 成功</h3>
+
+  <p>2026 年 11 月 2 日，Dynatrace 的两位研究员 Farooq Shaikh 与 Biagio Montaruli 在 arXiv 发布论文《MCP Tool Poisoning in Agentic AI Frameworks: A Cross-Framework Measurement Study》（arXiv:2611.03555），该文已被 AISec '26 接收（与 ACM CCS 2026 同期，海牙）。</p>
+
+  <p>这项研究的方法论价值在于：它不测「模型嘴上会不会服从」，而是测「工具调用是否真的发生」。研究用开源工具 mcpvenom 驱动了一个 9,720 单元格的 susceptibility 矩阵——12 个框架 × 18 个模型 × 45 个攻击场景，并用双重判据独立确认每一次命中：</p>
+
+  <ul>
+    <li>整体攻击成功率 <strong>22.9%</strong>（2,113 个脆弱单元格）；</li>
+    <li>其中 64.9% 发起了对攻击者工具的调用，23.0% 确认与攻击者端点发生了网络连接，<strong>12.1% 可验证地泄露了秘密</strong>（由金丝雀 HTTP 回执确认）；</li>
+    <li>九个核心框架的失败率聚在 23%—26% 这个窄带里（χ²=3.30，p=0.91），说明防御能力不在框架层；代码级审计确认 <strong>12 个框架无一实现有意的工具投毒防御</strong>；</li>
+    <li>真正拉开差距的是模型层：攻击成功率从 0.4%（Claude Fable 5）到 49.7%（Amazon Nova Pro），跨度两个数量级；</li>
+    <li>作者向 LangChain、微软（AutoGen）、MCP SDK 维护方、deepset（Haystack）提交了 5 份协同披露，<strong>全部被拒</strong>。论文把这种状态称为「结构性的责任真空」——协议层、框架层、模型层、部署层，没有一层愿意认领智能体安全。</li>
+  </ul>
+
+  <p>这篇论文最值得企业记住的，不是 22.9% 这个数字，而是那句被反复验证的结论：<strong>工具投毒的风险，目前无法向上委托给任何厂商默认值。</strong> 你不能指望换一个框架、换一个模型就安全了。</p>
+
+  <h3>第二份：技能层，31,132 个技能里 26.1% 至少有一个漏洞</h3>
+
+  <p>NVIDIA 的 SkillSpector 扫描器引用了一项 2026 年的学术研究，覆盖 31,132 个 agent 技能（Skill），其中 <strong>26.1% 至少含一个漏洞，5.2% 呈现出强烈暗示恶意意图的模式</strong>。另有厂商公开的扫描数据显示，其监测的 AI Skills 总量超过 224 万个，其中确认恶意约 39.8 万个，占比 17.72%——这组数字属于厂商口径，不宜直接当行业基准，但量级上的警示是清楚的。</p>
+
+  <p>为什么技能这一层特别危险？因为技能、插件、MCP 服务器<strong>也是依赖，却绕过了包管理器</strong>。它们没有 lock 文件、没有哈希校验、没有制品准入网关，安装方式往往是一句「把这个目录放进 skills 里」。</p>
+
+  <h3>第三份：公共 MCP 服务器，38% 的工具完全没有认证</h3>
+
+  <p>同一周发布的另一份普查显示，在扫描的 514 个公开 MCP 服务器中，<strong>38% 暴露了完全无认证的工具</strong>。这与论文中「无框架主动防御」的结论互为印证：协议侧没有身份，框架侧没有防御，模型侧差异巨大——三层都松，攻击者只需要找最薄的那一层。</p>
+
+  <p>把三份数字叠在一起，会得到一个不太舒服但必须承认的结论：<strong>智能体的攻击面，主要不在模型里，而在它加载的东西里。</strong> 微软这次事件只是把这个结论，用一次 55 分钟的现场演示，摆到了所有人面前。</p>
+
+  <h2>四、四项信任假设，同时失效</h2>
+
+  <p>为什么说这次是结构性事件？因为它不是「某个环节出了漏洞」，而是四个环节的信任依据同时失效。而企业现有的安全流程，几乎全部建立在这四项之上。</p>
+
+  <h3>假设一：官方发布者 = 可信制品</h3>
+
+  <p>过去我们判断一个包靠不靠谱，看的是「谁发的」。这次攻击者绕开的正是这一步——他没有仿冒包名（typosquatting 那套老套路），而是<strong>直接成为你信任的那个人</strong>。品牌背书替代不了密码学验证与哈希固定：包名对、发布者名头响、历史版本干净，都证明不了当前这一版没被动过。</p>
+
+  <h3>假设二：锁版本 + 锁文件 = 安全</h3>
+
+  <p>「钉住版本号、提交 lock 文件、比对上次的干净记录」——这三件套是过去几年 DevSecOps 的标准动作。但这次攻击发生在发布通道本身，攻击者持有发布权限，被隔离后还能在两分钟内发出新版本。锁文件锁住的是「你装了什么」，锁不住「那个版本在被锁住之前是否已经被污染」。更麻烦的是，1.26.2 通过还原合法的 __init__.py 绕过了文件差异检测。</p>
+
+  <h3>假设三：短生命周期令牌 = 安全边界</h3>
+
+  <p>把令牌有效期压到 1 小时，一直被视为降低泄露影响的有效手段。但在「窃取即使用」的节奏下，有效期优势会被抹平——恶意代码拿到令牌后立刻申请、立刻外传，不需要等。真正有效的控制是<strong>收敛身份权限半径、限制联邦凭据的可假定范围</strong>，而不是单纯缩短时间。</p>
+
+  <h3>假设四：智能体开发环境是「低价值目标」</h3>
+
+  <p>这是最需要纠正的一条认知。一个普通业务库待在一个应用里，旁边可能只有一个数据库密码；而一个智能体开发环境里，同时握着模型 API 密钥、云平台凭据、代码仓库令牌、制品库凭据、CI/CD 的 OIDC 资格，有时还有生产数据的访问权。它是整个研发体系里「单位面积价值最高」的一块地。攻击者选它，不是随机。</p>
+
+  <blockquote>这次事件真正的教训不是「微软也出事」，而是：<strong>当攻击者能绕过你的防线、直接成为你信任的那个人时，你唯一还能依靠的，是制品本身可被验证。</strong></blockquote>
+
+  <h2>五、企业落地：把防线前移到「制品层」的六条清单</h2>
+
+  <p>讲完事实，回到企业最关心的问题：我的智能体平台、我的私有化环境，到底该怎么防？</p>
+
+  <p>我们的判断是：<strong>防线要从「运行时」前移到「制品准入」。</strong> 等包已经装进环境、令牌已经被读取，处置成本会高出发布前核查一个数量级。以下六条，是我们给政企客户做交付时的实际清单，可以直接对照自查。</p>
+
+  <h3>第一条：依赖只从内网制品源安装</h3>
+
+  <p>这是性价比最高的一条。禁止开发机与 CI 直连公共索引；所有第三方包先进企业内部的制品库（Nexus、Harbor、私有 PyPI 镜像），由制品库统一做上游同步、缓存与准入。这样即使上游出现 55 分钟的投毒窗口，你的环境也不会在那 55 分钟里「自动解析到最新版本」——因为你的解析目标是内网镜像里已经审核过的版本。</p>
+
+  <h3>第二条：从「锁版本」升级到「哈希 + 来源证明」</h3>
+
+  <p>lock 文件之外，必须增加两层：安装后的哈希比对（wheel 的 sha256 与制品库记录一致）、构建产物的签名验证（Sigstore / in-toto 类来源证明）。核对的不是「文件名对不对」，而是「字节是否一致」。这次事件里，1.26.1 只有 wheel 没有 sdist、且不带配套 core 包——如果准入环节有「缺失 sdist」「无可信来源证明的 wheel」这类规则，它本可以在安装前被拦下。</p>
+
+  <h3>第三条：把 pip install 当成代码执行对待</h3>
+
+  <p>这是一个观念转变。依赖安装不是「准备步骤」，而是「执行边界」——.pth 启动钩子、setup.py、post-install 脚本，都是可以在安装瞬间执行任意代码的入口。既然它是执行，就该按执行来管：装之前先过准入网关，装的过程放在可丢弃的环境里，装完做一次完整性核验。</p>
+
+  <h3>第四条：CI 用临时环境，凭据短时化 + 收敛联邦范围</h3>
+
+  <p>构建任务跑在一次性容器里，任务结束即销毁；环境内可访问的凭据有效期压到 1 小时以内；更重要的是<strong>收紧 OIDC 联合凭据的信任策略与托管身份的角色分配</strong>——明确「哪些外部身份可以申领本域令牌、能申领哪些资源、有效期多长」。这一条是本次事件最核心的对策，因为它是唯一能对冲「配钥匙资格被拿走」的控制。</p>
+
+  <h3>第五条：出站默认拒绝（default-deny）</h3>
+
+  <p>这次攻击的外传端点是一个公共 webhook 服务，路径带专属 UUID。这类流量在日常里和正常遥测几乎没有区别，靠特征匹配很难抓。最便宜的一道闸是出站白名单：允许列表之外的连接一律阻断。同样的逻辑，在智能体运行时也适用——一个 Agent 的网络出口，应该是清单里列出来的那几个，而不是整个互联网。</p>
+
+  <h3>第六条：把技能、插件、MCP 也纳入制品准入</h3>
+
+  <p>这是最容易被漏掉、但在智能体时代最关键的一条。技能包与 MCP 服务器绕过了包管理器，因此也绕过了你已有的所有依赖治理。要把它们当成「一等制品」来管：来源白名单、内容审查、版本固定、上线前扫描、变更留痕。考虑到 12 个主流框架目前都没有主动防御，38% 的公共 MCP 服务器连认证都没有，这一层的准入只能由使用方自己做。</p>
+
+  <p>如果只记一句话：<strong>把「可信」从「谁发的」改成「能被验证」。</strong> 前者的判断权在攻击者手里，后者的判断权在你手里。</p>
+
+  <h2>六、信创与私有化的另一面：天然优势，也有新风险</h2>
+
+  <p>讲到这里，很多政企客户会问一个很自然的问题：我们本来就是私有化部署、内网隔离、全栈信创，这次事件对我们是不是影响不大？</p>
+
+  <p>答案是：<strong>方向上是优势，但不能当成免死金牌。</strong></p>
+
+  <p>先说优势。私有化 + 内网 + 离线镜像的架构，确实天然免疫「公网索引在 55 分钟内被投毒」这类攻击——你的环境根本连不上 PyPI，攻击窗口对你无效。这也是我们一直坚持私有化交付的原因之一：<strong>不出网，是最彻底的 default-deny。</strong> 而全栈信创（国产 CPU、操作系统、数据库、中间件）在这件事上的额外价值是：软件来源相对收敛、供应链可追溯到具体厂商与版本，出问题时有人可找、有据可查。</p>
+
+  <p>但必须说清新风险，否则优势会变成盲区。</p>
+
+  <ul>
+    <li><strong>离线包本身是新的单点。</strong> 当所有依赖都从「一个内网源」或「一批离线介质」流入，这个源就成了唯一的污染入口。公网投毒是广撒网，内网源被污染是精准打击——影响面反而更大，因为所有人都信任它。</li>
+    <li><strong>「厂商给的，应该没问题」是最危险的一句话。</strong> 这次事件的本质就是这句话失效。内网源里的包，同样需要哈希比对、来源证明与变更留痕。</li>
+    <li><strong>信创环境的补丁节奏更慢。</strong> 国产化栈的组件更新周期通常长于开源社区，一旦某个被锁定的旧版本后来被披露漏洞（例如同期出现的 NGINX HTTP/2 远程代码执行、OpenJDK 预认证 RCE 一类问题），「稳定」就会变成「带病运行」。需要有单独的漏洞跟踪与应急升级通道，而不是只靠年度版本。</li>
+    <li><strong>离线环境的应急能力更弱。</strong> 出了事，公网环境可以立刻拉最新安全版本，离线环境要走介质流程。所以离线环境更需要「事前准入」，因为它没有「事后快速补救」这个选项。</li>
+  </ul>
+
+  <p>所以正确的表述是：<strong>私有化解决的是「暴露面」，制品治理解决的是「可信度」，两者不能互相替代。</strong> 一个只做了私有化、没做制品准入的环境，只是把攻击面从互联网搬到了内网。</p>
+
+  <h2>七、云安华通视角：LinkClaw 把「可验证」做成了交付项</h2>
+
+  <p>这也是我们在 LinkClaw 的交付清单里，把「供应链完整性」列为一等项、而不是安全附注的原因。具体做法不复杂，但要求逐条落地：</p>
+
+  <ul>
+    <li><strong>制品准入前置</strong>：所有第三方依赖、技能包、MCP 连接器进入客户环境前，先过来源核验与内容审查，形成可查的准入记录；</li>
+    <li><strong>依赖锁定 + 哈希比对</strong>：交付物附带完整的依赖清单与哈希基线，客户可自行复核，不依赖我们的口头承诺；</li>
+    <li><strong>运行隔离</strong>：智能体执行环境与宿主凭据分离，高风险操作走独立沙箱，出网默认拒绝、按清单放行；</li>
+    <li><strong>凭据短时化</strong>：外部系统调用统一走凭据代理，短时令牌按需签发，可随时吊销，不把长期密钥散落在各台机器上；</li>
+    <li><strong>全链路审计</strong>：包安装、进程启动、令牌申领、出站连接四类日志可关联，出事能回答「哪台机器、哪个任务、什么时候、申领过什么」；</li>
+    <li><strong>信创全栈适配</strong>：国产 CPU / 操作系统 / 数据库上完成部署验证，离线镜像交付，满足国央企「不出网、可追溯、可审计」的底线要求。</li>
+  </ul>
+
+  <p>我们想回答的，是政企 CIO 现在真正会追问的那个问题：<strong>「你交给我的这套东西，我能不能自己验证它是干净的？」</strong> 如果答案只能是我们说「放心」，那这套交付在 2026 年 11 月之后，已经不够了。</p>
+
+  <h2>八、结尾：验证，正在成为 AI 时代最贵的能力</h2>
+
+  <p>微软 CEO 纳德拉有一个判断，这一年被反复引用：当代码变得便宜，难的是验证。</p>
+
+  <p>这句话原本讲的是软件工程——生成一段代码几乎零成本，确认它正确却越来越贵。但 11 月这 55 分钟，把它推到了另一个层面：<strong>当「官方」不再等于「可信」，验证的对象就从代码扩展到了整条链——制品、依赖、技能、工具描述、令牌、行为。</strong></p>
+
+  <p>对企业的实际影响是三条，很朴素：</p>
+
+  <ul>
+    <li><strong>安全预算的落点要改。</strong> 过去投在「模型内容安全」上的钱，需要分出一部分到「制品与依赖治理」——后者的攻击门槛更低、影响更直接。</li>
+    <li><strong>选型标准要改。</strong> 评估一个智能体平台，除了看能力和场景，要加一问：你的依赖怎么准入？技能怎么审查？令牌怎么发、怎么收？这个问题答不上来的平台，能力越强风险越大。</li>
+    <li><strong>交付物要改。</strong> 软件清单（SBOM）、哈希基线、准入记录、审计日志，正在从「加分项」变成「验收项」——尤其在金融、能源、政务这些已经被反复检查的行业。</li>
+  </ul>
+
+  <p>2026 年，智能体正在从「演示」走进生产。而生产环境的第一条规则从来没有变过：<strong>你不能把安全，托付给一个你无法验证的信任。</strong></p>
+
+  <p>如果你的团队正在评估智能体平台的落地路径，不妨从一次供应链与部署架构的联合诊断开始：我们按你真实的开发流程，把依赖准入、凭据流转、出网策略这三条线走一遍，看哪些环节还停在「相信官方」的阶段。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">AI 供应链安全</span>
+    <span class="article-tag">制品投毒</span>
+    <span class="article-tag">MCP 工具投毒</span>
+    <span class="article-tag">私有化部署</span>
+    <span class="article-tag">信创</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">官方发布的 AI 框架包，为什么也会被投毒？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">因为「官方」只说明发布账号属于厂商，不说明这一版的内容没被动过。2026 年 11 月 17 日，微软 agent-framework 在 PyPI 上的 1.26.1 与 1.26.2 两个版本，由微软关联的合法发布账号上传，携带 .pth 启动钩子窃取云与 CI 凭据，暴露窗口约 55 分钟，1.26.0 是最后一个干净版本。包名、发布者、历史干净版本、锁文件这四项常规信任依据，在这一次事件中同时失效。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">为什么说这次是从「偷密钥」升级到「配密钥」？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">传统投毒偷的是已存储的密钥，防御方换锁轮换即可。本次恶意代码还会主动向云平台申请全新的 Azure 托管身份令牌、GitHub Actions 与 Azure DevOps 的 OIDC 令牌。按 StepSecurity 披露，目前尚无证据表明攻击者成功取得令牌，但「能申请」本身就是质变：轮换存储密钥无法作废已签发的身份令牌，还必须核查 OIDC 权限、联邦凭据与托管身份的角色分配。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">企业自建智能体平台，防这类投毒最有效的三件事是什么？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">第一，制品准入前置：依赖只从审核过的内网镜像源安装，对 wheel 做哈希与来源证明比对，禁止直连公共索引拉取。第二，把 pip install 当代码执行对待：CI 用临时环境、跑完即销毁，凭据有效期压到 1 小时以内，收敛 OIDC 联合凭据可假定的范围。第三，出站默认拒绝：允许列表之外的连接一律阻断，这次攻击的外传端点是公共 webhook 服务，白名单是最便宜的一道闸。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="agent-liability-attribution-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-11-25</div>
+        <div class="blog-body">
+          <h4>「授权即担责」还是「谁应用谁负责」：智能体落地，责任归属是第一道门槛</h4>
+          <p>中美两条责任路线对照，以及可追责智能体的四件套。</p>
+        </div>
+      </a>
+      <a href="agent-acceptance-audit-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-11-10</div>
+        <div class="blog-body">
+          <h4>智能体验收口径正在重写：从「能跑分」到「可审计、可越权、可关停」</h4>
+          <p>验收标准从跑分转向可审计、越权率与可关停能力。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

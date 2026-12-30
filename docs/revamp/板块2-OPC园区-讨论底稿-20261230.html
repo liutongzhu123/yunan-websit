@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>板块② OPC 园区智能化运营平台 · 单独讨论底稿 · 2026-12-30</title>
+<style>
+:root{
+  --navy-1:#0a2547; --navy-2:#123c78; --navy-3:#1d63b8;
+  --ink:#1b2733; --ink-2:#4a5a6a; --ink-3:#79889a;
+  --line:#e2e8f0; --bg:#f4f7fb; --card:#ffffff;
+  --good:#0f8a5f; --good-bg:#e8f7f0;
+  --bad:#d13b3b; --bad-bg:#fdecec;
+  --flat:#6b7a8d; --flat-bg:#eef2f7;
+  --amber:#b8730a; --amber-bg:#fff4e0;
+  --violet:#6b46a8; --violet-bg:#f2ecfb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 60px}
+header{background:linear-gradient(125deg,var(--navy-1) 0%,var(--navy-2) 48%,var(--navy-3) 100%);
+  color:#fff;padding:42px 0 38px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-90px;top:-120px;width:420px;height:420px;
+  background:radial-gradient(circle,rgba(255,255,255,.13),transparent 68%);border-radius:50%}
+header .wrap{position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#a9cdf5;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+h1{font-size:30px;font-weight:700;letter-spacing:.5px;margin-bottom:10px;line-height:1.35}
+.sub{font-size:14px;color:#c8dcf3}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  padding:5px 13px;border-radius:20px;font-size:12.5px;color:#eaf3ff}
+.verdict{background:var(--card);border-radius:14px;box-shadow:0 4px 22px rgba(10,37,71,.09);
+  margin-top:-22px;position:relative;z-index:2;padding:26px 28px;border:1px solid var(--line)}
+.verdict h2{font-size:17px;margin-bottom:16px;color:var(--navy-1)}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.v-item{border-left:4px solid var(--flat);background:var(--flat-bg);border-radius:0 8px 8px 0;padding:14px 16px}
+.v-item.bad{border-color:var(--bad);background:var(--bad-bg)}
+.v-item.good{border-color:var(--good);background:var(--good-bg)}
+.v-item .q{font-size:12px;color:var(--ink-3);margin-bottom:5px;font-weight:600}
+.v-item .a{font-size:16px;font-weight:700;color:var(--navy-1);line-height:1.4}
+.v-item .d{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 14px;text-align:center}
+.kpi .n{font-size:25px;font-weight:750;color:var(--navy-2);letter-spacing:-.5px;line-height:1.2}
+.kpi .n.bad{color:var(--bad)} .kpi .n.good{color:var(--good)} .kpi .n.flat{color:var(--flat)}
+.kpi .l{font-size:11.5px;color:var(--ink-2);margin-top:7px;line-height:1.45}
+.kpi .b{font-size:10.5px;color:var(--ink-3);margin-top:4px}
+section{margin-top:34px}
+h2.sec{font-size:19px;color:var(--navy-1);margin-bottom:6px;display:flex;align-items:center;gap:9px}
+h2.sec::before{content:"";width:4px;height:19px;background:var(--navy-3);border-radius:2px}
+.sec-note{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+  box-shadow:0 2px 10px rgba(10,37,71,.04);margin-bottom:14px}
+.card h3{font-size:15px;color:var(--navy-1);margin-bottom:11px;line-height:1.5}
+.card p{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.lead{background:linear-gradient(100deg,#eef5ff,#f7fbff);border:1px solid #cfe0f5;border-left:4px solid var(--navy-3);
+  border-radius:0 10px 10px 0;padding:16px 20px;font-size:13.5px;color:var(--ink);margin-bottom:16px}
+.lead strong{color:var(--navy-1)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  font-size:13px;color:var(--ink);background:#fff;outline:none;font-family:inherit}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(29,99,184,.1)}
+.toolbar input{flex:1;min-width:190px}
+.chip{font-size:12px;color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f0f4fa;color:var(--navy-1);font-weight:650;text-align:left;padding:11px 12px;
+  border-bottom:2px solid #d9e3f0;white-space:nowrap;font-size:12.5px}
+td{padding:10px 12px;border-bottom:1px solid #eef2f7;vertical-align:top;color:var(--ink-2)}
+tbody tr:hover{background:#f8fbff}
+td:first-child{color:var(--ink);font-weight:550}
+td strong{color:var(--navy-1)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:650;white-space:nowrap}
+.tag.good{background:var(--good-bg);color:var(--good)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.flat{background:var(--flat-bg);color:var(--flat)}
+.tag.amber{background:var(--amber-bg);color:var(--amber)}
+.tag.violet{background:var(--violet-bg);color:var(--violet)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.causes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cause{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.cause::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--bad)}
+.cause.c2::before{background:var(--amber)} .cause.c3::before{background:var(--navy-3)}
+.cause .w{font-size:11px;color:var(--ink-3);letter-spacing:1px;font-weight:700;margin-bottom:7px}
+.cause h3{font-size:14.5px;color:var(--navy-1);margin-bottom:9px;line-height:1.45}
+.cause p{font-size:12.5px;color:var(--ink-2);line-height:1.75}
+.cause .ev{margin-top:11px;background:#f6f9fd;border-radius:7px;padding:10px 11px;font-size:12px;color:var(--ink-2)}
+.opps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:19px;
+  border-top:4px solid var(--bad);display:flex;flex-direction:column}
+.opp.p2{border-top-color:var(--navy-3)} .opp.p3{border-top-color:var(--amber)}
+.opp .p{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--bad);margin-bottom:8px}
+.opp.p2 .p{color:var(--navy-3)} .opp.p3 .p{color:var(--amber)}
+.opp h3{font-size:15px;color:var(--navy-1);margin-bottom:9px;line-height:1.45}
+.opp .why{font-size:12.5px;color:var(--ink-2);margin-bottom:11px}
+.opp ul{margin:0 0 12px 18px;font-size:12.5px;color:var(--ink-2)}
+.opp li{margin-bottom:6px;line-height:1.65}
+.opp .kpi-target{margin-top:auto;background:var(--good-bg);border-radius:7px;padding:9px 11px;
+  font-size:12px;color:var(--good);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.numlist{counter-reset:n;list-style:none;margin:0}
+.numlist li{counter-increment:n;position:relative;padding-left:32px;margin-bottom:11px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.numlist li::before{content:counter(n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:6px;
+  background:var(--navy-2);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.numlist li strong{color:var(--navy-1)}
+.dec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-left:4px solid var(--amber);margin-bottom:12px}
+.dec h3{font-size:14.5px;color:var(--navy-1);margin-bottom:7px}
+.dec .opts{font-size:12.5px;color:var(--ink-2);margin-bottom:9px}
+.dec .rec{background:var(--good-bg);border-radius:7px;padding:9px 12px;font-size:12.5px;color:var(--good);font-weight:600}
+.notes{background:#fbfcfe;border:1px dashed #cbd8e8;border-radius:10px;padding:16px 20px}
+.notes ol{margin-left:18px;font-size:12.5px;color:var(--ink-2)}
+.notes li{margin-bottom:8px;line-height:1.7}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--ink-3);line-height:1.8}
+@media(max-width:900px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .verdict-grid,.causes,.opps,.grid2{grid-template-columns:1fr}
+  h1{font-size:23px}
+}
+@media print{
+  body{background:#fff;font-size:11px}
+  header{background:var(--navy-1)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:22px 0}
+  header::after{display:none}
+  .verdict{margin-top:14px;box-shadow:none}
+  section{break-inside:avoid;page-break-inside:avoid;margin-top:18px}
+  .card,.cause,.opp,.kpi,.verdict,.dec{box-shadow:none;break-inside:avoid}
+  .toolbar{display:none}
+  tbody tr{break-inside:avoid}
+  .tag,.kpi,.v-item,.cause::before,.opp,.dec{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{text-decoration:none;color:inherit}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Revamp · Board 02 · Discussion Brief</div>
+    <h1>板块② OPC 园区智能化运营平台 · 讨论底稿</h1>
+    <div class="sub">重点：OPC 园区现在到底痛在哪、我们用什么解、以及怎么让 AI 引擎引用这套答案</div>
+    <div class="meta">
+      <span>日期：2026-12-30</span>
+      <span>性质：单独讨论① · 框架层，不写页面全文</span>
+      <span>素材：数智北京OPC社区原型 + 通州园区运营合作方案 + 一诺社区产品/课程体系</span>
+      <span>上级方案：官网GEO引流整改方案-20261230.html</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="verdict">
+    <h2>讨论前先定三句话</h2>
+    <div class="verdict-grid">
+      <div class="v-item good">
+        <div class="q">GEO 机会</div>
+        <div class="a">新品类，答案源空白</div>
+        <div class="d">「OPC 园区怎么运营 / 一人公司园区招商难在哪」目前几乎没有权威结构化答案，谁先给出定义谁被引用。这是三板块里见效最快的一块。</div>
+      </div>
+      <div class="v-item bad">
+        <div class="q">最容易犯的错</div>
+        <div class="a">写成产品功能清单</div>
+        <div class="d">AI 不会引用「我们有 12 个模块」，会引用「招商难的三个原因 + 对应解法 + 可核验指标」。内容组织必须是问题型，不是介绍型。</div>
+      </div>
+      <div class="v-item good">
+        <div class="q">最有壁垒的素材</div>
+        <div class="a">三判据 × 四类本体</div>
+        <div class="d">原型里的「场景招商智能体」结构：触发时刻 / 业务痛点 / 本体关联 / 产品形态 / 第一步验证，本身就是 GEO 最偏好的可摘取事实单元。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">3</div><div class="l">痛点层次</div><div class="b">园区方 / 创业者 / 数据要素</div></div>
+    <div class="kpi"><div class="n good">3</div><div class="l">场景筛选判据</div><div class="b">有人付钱/强制触发/跨域</div></div>
+    <div class="kpi"><div class="n good">4</div><div class="l">本体类别</div><div class="b">人 / 企 / 事 / 物</div></div>
+    <div class="kpi"><div class="n">5</div><div class="l">招商闭环步骤</div><div class="b">筛场景→育生态</div></div>
+    <div class="kpi"><div class="n">8</div><div class="l">收入结构类别</div><div class="b">改变单一租金依赖</div></div>
+    <div class="kpi"><div class="n bad">6</div><div class="l">待你拍板决策点</div><div class="b">见第七节</div></div>
+  </div>
+
+  <section>
+    <h2 class="sec">一、赛道判断：为什么先讨论这块</h2>
+    <div class="sec-note">与板块 1（词竞争激烈、靠案例慢慢攒权威）和板块 3（需先厘清授权口径）相比，OPC 具备三个条件，适合先做。</div>
+    <div class="causes">
+      <div class="cause">
+        <div class="w">条件 01 · 政策热、内容少</div>
+        <h3>官方文件给了词，但没人给答案</h3>
+        <p>《推进数智北京创新中心高质量发展工作方案》第 14 条明确「探索支持一人公司（OPC）等创新模式的保障机制」，第 15/16/17 条给了孵化、市场化运营、活动品牌任务清单。政策文本定义了词，却没回答「园区具体怎么运营、靠什么招商、数据怎么变资产」——这个空档正是 GEO 引用位。</p>
+        <div class="ev"><strong>可直接用：</strong>方案中 1000 个数据产品、200 个场景、80 项评测验证、2000 家企业、40 家创新企业入驻、≥20 场/年活动等公开口径数字。</div>
+      </div>
+      <div class="cause c2">
+        <div class="w">条件 02 · 素材已齐</div>
+        <h3>不是从零写，是结构化现成资产</h3>
+        <p>原型含完整功能与场景配置（社区/政策/工作台/运营看板/场景招商/园区管理后台），合作方案含痛点对照表、机制设计与量化目标，一诺社区含产品/报价/课程体系。缺的只是「按 GEO 意图重排」和「对外口径裁剪」。</p>
+        <div class="ev"><strong>已定位：</strong>数智北京OPC社区.html（7636 行）、通州数智OPC生态园区运营合作方案（客户版）、OPC一诺社区产品介绍/报价/课程体系、河北OPC政策汇编。</div>
+      </div>
+      <div class="cause c3">
+        <div class="w">条件 03 · 与主线天然同源</div>
+        <h3>能反向强化「以本体为核心」</h3>
+        <p>场景招商的底层是「四类本体 × 跨域关系推理」，与板块 1 的 ontology 方法论同一套语言。对外讲清「OPC 平台跑在 DeepTalk 上、用本体做场景匹配」，等于用新品类内容给公司核心实体反复加权——这是别的 OPC 玩家给不出的技术纵深。</p>
+        <div class="ev"><strong>建议：</strong>不把 OPC 平台写成孤立产品，写成「本体能力在园区运营场景的一次产品化」。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">二、痛点全景：三层，别混着讲</h2>
+    <div class="sec-note">这是本板块内容的主干。按「谁在痛」分层，每层的提问人、关键词、买单能力都不同，混在一起会让 AI 无法判断答案该给谁。</div>
+    <div class="toolbar">
+      <input type="text" id="q1" placeholder="搜索痛点 / 关键词 / 证据…">
+      <select id="f1"><option value="all">全部层次</option><option value="L1">L1 园区运营方</option><option value="L2">L2 OPC 创业者</option><option value="L3">L3 数据要素与场景</option></select>
+      <span class="chip" id="c1"></span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="scroll"><table id="t1">
+        <thead><tr><th style="width:9%">层</th><th style="width:15%">谁在问</th><th style="width:32%">痛点（可复述的表述）</th><th style="width:24%">素材出处</th><th style="width:20%">GEO 角色</th></tr></thead>
+        <tbody>
+          <tr data-b="L1"><td><span class="tag bad">L1</span></td><td>园区管委会 / 运营公司 / 招商部门 / 政数局</td><td>「凭什么把 2 万平方米填满并留住」——招商逻辑仍是引流—看房—签约单点成交；核心资产只有面积、工位、租金</td><td>合作方案「本方案核心回答三个问题」+ 价值对比表</td><td><strong>主线</strong>：买单方，商业价值最高</td></tr>
+          <tr data-b="L1"><td><span class="tag bad">L1</span></td><td>同上</td><td>运营靠人工台账、线下活动、经验驱动；收入以租金为主、结构单一；运营方单干，同行是竞争对手</td><td>价值对比表「运营手段 / 收入结构 / 组织方式」三行</td><td>对比表是 AI 最易摘取形态</td></tr>
+          <tr data-b="L1"><td><span class="tag bad">L1</span></td><td>同上</td><td>「凭什么把园区运营做成可沉淀的数据资产」——运营过程留不下数据，园区自身无法成为展示案例</td><td>合作方案亮点二「一套 AI 底座，把园区变成数据资产」</td><td>差异化问句，竞争空白</td></tr>
+          <tr data-b="L1"><td><span class="tag bad">L1</span></td><td>同上</td><td>政策条款到运营动作之间缺转化机制：授权边界、考核口径、服务专班、跟踪服务机制都无落地抓手</td><td>合作方案表 2-1「政策条款到运营动作的逐句承接」</td><td>政策问答长尾入口</td></tr>
+          <tr data-b="L2"><td><span class="tag amber">L2</span></td><td>OPC 创业者 / 超级个体</td><td>「一个人开公司，不必一个人扛所有问题」——政策、技术、财税、交付的问题没人接得住</td><td>原型「互助问答 · 把问题解决在社区里」</td><td>长尾流量池</td></tr>
+          <tr data-b="L2"><td><span class="tag amber">L2</span></td><td>同上</td><td>模板、工具包、政策清单、算力额度每次从零开始；一个人接不下的单没法组队；合同/账单/开票等后勤也要自己办</td><td>原型「资源共享 / 协作组队」+ 工作台「起步期」模块</td><td>高频问句，易被引用</td></tr>
+          <tr data-b="L2"><td><span class="tag amber">L2</span></td><td>同上</td><td>政策条款分散、口径复杂，不知道自己符合哪条、错过申报窗口；补贴怎么算不清楚</td><td>原型「政策 / 申报指南 / 补贴计算器 / 八条政策 FAQ」</td><td>政策词主力</td></tr>
+          <tr data-b="L3"><td><span class="tag violet">L3</span></td><td>园区场景招商 / 数据要素运营方</td><td>「凭什么把各方资源整合成别人拿不出的生态」——数据产品、场景揭榜、评测验证、生态分账缺统一机制</td><td>合作方案亮点三 + 五大核心业务口径</td><td>权威度内容</td></tr>
+          <tr data-b="L3"><td><span class="tag violet">L3</span></td><td>同上</td><td>场景靠拍脑袋选，容易做成「提升效率」式伪需求；单部门数据给不出答案，价值藏在跨域关联里</td><td>原型「三判据」（有人花钱 / 强制触发 / 单部门做不了）</td><td><strong>王牌</strong>：方法论定义权</td></tr>
+          <tr data-b="L3"><td><span class="tag violet">L3</span></td><td>同上</td><td>公共数据调用量、Token 消耗与补贴测算、算力扩容分散，无法支撑数据要素市场化运营决策</td><td>原型「运营看板 · 一问数 / 数据要素运营价值」</td><td>指标型长尾词</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="lead" style="margin-top:14px;margin-bottom:0"><strong>我的取舍建议：</strong>叙事主线走 <b>L1 园区运营方</b>（买单方、决策链短、内容最稀缺），L2 创业者侧做成问答型长尾页群拉流量并向板块 3 培训导流，L3 作为「我们凭什么比别人懂」的技术纵深，只在一个专页讲透。三层共用同一套受控词表和内链，避免实体分裂。</div>
+  </section>
+
+  <section>
+    <h2 class="sec">三、我们的解法：痛点 → 能力 → 底层 → 证据</h2>
+    <div class="sec-note">GEO 偏好的不是「功能罗列」，而是「痛点有对应解法、解法有底层依据、依据有可核验指标」。按这四列组织，答案才能被完整摘取。</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="scroll"><table>
+        <thead><tr><th style="width:20%">对应痛点</th><th style="width:28%">平台能力（原型已实现）</th><th style="width:26%">底层依据（与主线同源）</th><th style="width:26%">可核验证据 / 指标</th></tr></thead>
+        <tbody>
+          <tr><td>招商靠单点成交、留不住</td><td><strong>「入驻即入圈」</strong>：公共/社会数据供给、场景揭榜、评测验证、联合实验室、算力与模型券、北数所登记交易、专项政策与 OPC 保障优先入口；一图查看全国园区、按区域切换政策/任务/活动/画像</td><td>政策本体 + 企业画像双向匹配，反推「应享未享」名单（原型 E4 场景）</td><td>20,000 ㎡ 去化目标、40 家创新企业、≥20 场/年活动、50+ 城市专项政策覆盖</td></tr>
+          <tr><td>人工台账、经验驱动</td><td><strong>数智招商智能体 + 运营平台 + 分账系统</strong>：园区运营看板、一问数对话式查询、公共数据域调用分布、Token 消耗与补贴测算、优质 OPC 企业榜、月度任务完成量</td><td>四类本体（人/企/事/物）与跨域关系推理；三判据筛场景 → 定对象 → 引线索 → 发订单 → 育生态</td><td>近 6 月新增注册企业、与同类社区入驻企业数对比、数据调用量（万次）</td></tr>
+          <tr><td>运营过程留不下数据资产</td><td><strong>数据资产看板与运营沉淀</strong>：OPC 主体全生命周期数据、产业数据集（清洗/脱敏/确权）、补贴换服务 → 入表增信质押 → 持续交易分成三步</td><td>本体化的主体/行为/事项建模，数据产品挂牌与调用计费</td><td>1,000+ 数据产品、200+ 典型场景、80 项评测验证、2,000 家链接企业（公开政策口径）</td></tr>
+          <tr><td>生态整合与收入单一</td><td><strong>生态分账</strong>：把招商同行、企服机构、街道、其他园区纳入下游生态按贡献分润；8 类收入结构（空间/佣金/补贴/培训认证/会议活动/企服分账/数据产品/基地联动）</td><td>政府引导、企业运作；乙方自带平台/团队/方法，不收运营费、只分增量收益</td><td>8 类收入结构、运营合作方案表 1-1 价值对比</td></tr>
+          <tr><td>创业者一个人扛全部</td><td><strong>社区 + 工作台</strong>：互助问答、资源共享、协作组队、社区交流；OPC 工作伙伴（专属/官方/自定义/第三方）、SkillHub、项目/任务/自动化/复盘、经营看板、政策申报与补贴计算器</td><td>基于 DeepTalk 平台开发，智能体与技能承接方法、连接器承接数据、自动化承接节奏</td><td>技能使用次数、任务完成量、政策 FAQ、活动与资讯更新频率</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>最值得单独成页的一段：三判据 × 四类本体 × 五步闭环</h3>
+      <p><strong>三判据</strong>：① 有人已经为此花钱（存在预算科目或成熟付费市场，不是「提升效率」式伪需求）；② 有强制触发时刻（飞检、反腐整治、任职背调、专项审计、月度考核，到点必须做）；③ 单部门数据做不了（答案藏在跨部门关联里）。</p>
+      <p><strong>四类本体</strong>：人（身份证为主键）/ 企（统一社会信用代码为主键）/ 事（就诊结算、执业行为、投标、投诉工单、审批处罚）/ 物（房产、车辆、机构、药品、点位、工程项目）。推理公式：人×企 → 利益冲突、围标串标、骗保；人×事 → 执业合规、基金反欺诈、履历核验；企×事×物 → 风险分级、经济核对、选址。<strong>卖的不是数据查询，是「跨域关系推理出来的那一个判断」</strong>。</p>
+      <p><strong>五步闭环</strong>：筛场景 → 定对象 → 引线索 → 发订单 → 育生态。原型中每个场景还带「触发时刻 / 业务痛点 / 所需数据 / 本体关联 / 产品形态 / 招商对象 / 运营动作 / 第一步验证」八字段，可直接改成 GEO 内容模板。</p>
+      <p style="font-size:12.5px;color:var(--ink-3)">这段与板块 1 的 ontology 方法论共用一套语言，建议作为跨板块枢纽页，向 /solutions/ontology/ 和行业案例页双向内链。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">四、GEO 意图地图：要抢哪些问句与词</h2>
+    <div class="sec-note">按搜索意图分层，每类给出对应页面。定义型词是这块的核心资产——先给定义，再谈产品。</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="scroll"><table>
+        <thead><tr><th style="width:13%">词层</th><th style="width:30%">词 / 问句（示例）</th><th style="width:27%">承接页面</th><th style="width:16%">竞争度</th><th style="width:14%">优先级</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag good">品类定义</span></td><td>OPC 园区是什么 / OPC 社区 / 一人公司 OPC / OPC 生态园区 / 数智 OPC</td><td>/opc/ 总览首屏 + 术语定义段 + llms.txt 实体段</td><td>低 · 答案源空白</td><td><span class="tag bad">最高</span></td></tr>
+          <tr><td><span class="tag amber">园区痛点</span></td><td>OPC 园区招商难在哪 / 园区去化 / 园区运营数据资产 / 传统园区运营 vs 要素运营</td><td>/opc/ 痛点段 + 对比表 + 长尾问答页群</td><td>低</td><td><span class="tag bad">最高</span></td></tr>
+          <tr><td><span class="tag violet">解法/产品</span></td><td>OPC 园区智能化运营平台 / 数智招商智能体 / 场景招商 / 生态分账 / 一问数 / 数据资产入表</td><td>/opc/platform/ 能力页 + /opc/scenario/ 方法论页</td><td>极低 · 多为自造词</td><td><span class="tag amber">高</span></td></tr>
+          <tr><td><span class="tag flat">政策/地域</span></td><td>数智北京创新中心 OPC / 城市副中心 OPC 政策 / 通州 OPC 园区 / 河北 OPC 政策 / OPC 补贴怎么算</td><td>/opc/policy/ 政策口径页（受控更新，注明以官方发布为准）</td><td>中 · 政策原文已有</td><td><span class="tag amber">高</span></td></tr>
+          <tr><td><span class="tag flat">创业者长尾</span></td><td>一人公司怎么找订单 / OPC 怎么组队接单 / OPC 申报材料清单 / OPC 有哪些补贴</td><td>问答型长尾页群（向板块 3 培训导流）</td><td>中低</td><td><span class="tag flat">中</span></td></tr>
+          <tr><td><span class="tag flat">替代/对比</span></td><td>OPC 园区 vs 传统孵化器 / 园区招商系统怎么选 / 场景招商和传统招商区别</td><td>洞察文章 + 对比表页</td><td>低</td><td><span class="tag flat">中</span></td></tr>
+        </tbody>
+      </table></div>
+      <p style="padding:12px 22px;font-size:12.5px;color:var(--ink-3);margin:0">建议把这批问句抽 10 条并入全局 30 条 GEO 固定问句集，作为板块 2 的月度引用率抽查基线。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">五、页面脚本框架（章节级，不写全文）</h2>
+    <div class="sec-note">沿用总方案 P0–P2 分期；此处只列结构与每页的 GEO 任务，确认口径后再写正文。</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="scroll"><table>
+        <thead><tr><th style="width:19%">页面 / URL</th><th style="width:45%">章节骨架</th><th style="width:21%">GEO 任务</th><th style="width:15%">阶段</th></tr></thead>
+        <tbody>
+          <tr><td><strong>/opc/</strong> 总览</td><td>① Answer Capsule（40–60 字：OPC 园区是什么、我们解什么）② 三层痛点（对比表）③ 解法三层：AI 底座 / 场景招商 / 生态分账 ④ 平台能力全景（分组，不列功能清单）⑤ 可核验指标 ⑥ 3–5 条 FAQ ⑦ 板块 CTA</td><td>品类定义权；SoftwareApplication + FAQPage + BreadcrumbList</td><td>P0</td></tr>
+          <tr><td><strong>/opc/platform/</strong> 平台能力</td><td>按「园区方 / 创业者 / 运营数据」三组能力组织；每组 = 痛点一句 → 能力 → 底层（DeepTalk/本体）→ 指标；附原型截图或演示入口</td><td>解法词占位；与板块 1 实体互链</td><td>P2</td></tr>
+          <tr><td><strong>/opc/scenario/</strong> 场景招商方法论</td><td>三判据 → 四类本体 → 推理公式 → 五步闭环 → 一个对外可讲的抽象化场景样例（含第一步验证）</td><td><strong>跨板块枢纽</strong>：定义型权威内容，向 ontology 页与案例页双链</td><td>P2</td></tr>
+          <tr><td><strong>/opc/policy/</strong> 政策口径</td><td>政策坐标、任务清单口径、申报/补贴 FAQ、更新日志与「以官方正式发布文件为准」声明</td><td>政策长尾入口；新鲜度信号（受控更新）</td><td>P2</td></tr>
+          <tr><td><strong>/opc/insights/</strong> 长尾问答群</td><td>一问一页或锚点群：招商难、去化、一人公司找订单、组队、补贴计算、场景揭榜等</td><td>拉长尾流量；向 /fde/ 与 /resources/ 导流</td><td>P2–P3</td></tr>
+          <tr><td>原型演示子页（可选）</td><td>脱敏截图 + 能力导览，或完整挂 file:// 可用的单页原型</td><td>不作 SEO 主入口，仅作销售演示支撑</td><td>待决策 3</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="lead" style="margin-top:14px;margin-bottom:0"><strong>统一模板：</strong>每页沿用总方案的 GEO 五件套（问句式标题 / Answer Capsule / 至少一个可核验表或数字 / FAQ+FAQPage / 三向内链 + 板块专属钩子）。资源钩子建议《OPC 园区运营痛点自查清单》，由痛点三层表直接改写，零额外创作成本。</div>
+  </section>
+
+  <section>
+    <h2 class="sec">六、内容口径的三个提醒</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>数字要分两类写</h3>
+        <p><strong>公开政策口径</strong>（1000 个数据产品、200 个场景、40 家企业等）来自官方工作方案，可引并注明出处；<strong>方案目标值</strong>（2 万㎡ 去化、8 类收入、≥20 场/年）属于合作方案目标而非已实现成效，官网若使用必须标「目标 / 规划」，不能写成既有成果。这是 GEO 可信度与广告法合规的共同底线。</p>
+      </div>
+      <div class="card">
+        <h3>敏感信息只讲方法论</h3>
+        <p>原型 SC_SCENES 中含具体政务数据目录、场景价格区间、药企/医保等合规审查细节，以及客户方主体名称与授权边界。对外内容建议只保留「三判据 / 四类本体 / 五步闭环」的方法论骨架，用抽象化场景举例，不列具体目录、报价与客户信息。</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>与板块 1 / 3 的衔接点</h3>
+      <p>→ <strong>板块 1</strong>：/opc/scenario/ 的四类本体与跨域推理，是 ontology 方法论在园区场景的产品化证据，双向内链；/opc/ 的能力「底层依据」列统一指向 DeepTalk 与本体能力页。<br>→ <strong>板块 3</strong>：创业者长尾问答群（找订单、组队、政策申报、经营复盘）天然承接 FDE 培训与 OPC 创业者课程，CTA 指向 /fde/。<br>→ <strong>全站</strong>：受控词表统一为「OPC 园区 / OPC 社区 / 一人公司 / 数智北京创新中心 / DeepTalk / 本体」，llms.txt 与外平台文案同口径。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">七、需要你拍板的 6 个决策点</h2>
+    <div class="sec-note">这些是我无法替你决定的口径问题，定完即可进入页面正文写作。每条附我的建议。</div>
+    <div class="lead" style="border-left-color:var(--good);background:linear-gradient(100deg,#eaf8f1,#f6fcf9);border-color:#c6e9d8">
+      <strong>讨论结论（2026-12-30 已全部定案）：</strong>① 叙事主线＝<strong>园区运营方为主</strong>，创业者侧降级为长尾问答池并向 FDE 培训导流；② 原型＝<strong>脱敏截图 + 能力清单</strong>，完整原型不上公网；③ 客户口径＝<strong>抽象为「某城市副中心 OPC 生态园区」</strong>，仅保留官方工作方案公开数字，方案目标值一律标注「目标/规划」；④ 方法论＝<strong>三判据/四类本体/五步闭环全讲但抽象化举例</strong>，不列政务数据目录、场景价格与客户信息；⑤ 平台与 DeepTalk 关系＝<strong>明说「基于 DeepTalk 平台开发」</strong>（默认按建议，给核心实体加权）；⑥ ＝<strong>设独立 /opc/ 入口并进主导航</strong>（默认按建议，新品类需独立实体页与稳定 URL）。后两条如要调整，正文动笔前一并告知即可。
+    </div>
+    <div class="dec">
+      <h3>决策 1 · 对外叙事主线以谁为主</h3>
+      <div class="opts">A 园区运营方/管委会为主 ｜ B OPC 创业者为主 ｜ C 双线并重</div>
+      <div class="rec">建议 A：买单方是园区与政府侧，决策链短、内容最稀缺；创业者侧降级为长尾问答池并向 FDE 培训导流。</div>
+    </div>
+    <div class="dec">
+      <h3>决策 2 · 平台与 DeepTalk 的关系怎么表述</h3>
+      <div class="opts">A 明说「基于 DeepTalk 平台开发」 ｜ B 作为独立产品、淡化底座 ｜ C 与板块 1 方案并列为两条产品线</div>
+      <div class="rec">建议 A：这是事实，且能给核心实体反复加权，正好支撑「以本体为核心」的定位；同时避免 AI 把 OPC 平台判成另一家公司的产品。</div>
+    </div>
+    <div class="dec">
+      <h3>决策 3 · 原型公开到什么程度</h3>
+      <div class="opts">A 完整挂演示子页 ｜ B 脱敏截图 + 能力清单 ｜ C 只做能力清单，不放任何界面</div>
+      <div class="rec">建议 B：原型内含登录/园区管理后台/权限矩阵与模拟数据，整页上公网有暴露面；截图 + 能力清单足够支撑销售演示，也更易被 AI 摘取为文本事实。</div>
+    </div>
+    <div class="dec">
+      <h3>决策 4 · 客户主体与地域数字口径</h3>
+      <div class="opts">A 可公开具名（通州人才公司 / 银信达 / 2 万㎡ 等） ｜ B 抽象为「某城市副中心 OPC 生态园区」，仅保留公开政策数字 ｜ C 完全不提具体项目</div>
+      <div class="rec">建议 B：合作方案属客户版材料，直接搬上官网需先确认授权；抽象化后仍可保留 1000/200/40 等来自官方文件的公开口径。</div>
+    </div>
+    <div class="dec">
+      <h3>决策 5 · 场景招商方法论对外到哪一层</h3>
+      <div class="opts">A 三判据 + 四类本体 + 五步闭环全讲 ｜ B 只讲三判据与闭环，不提本体与政务数据 ｜ C 不对外，仅内部/客户材料使用</div>
+      <div class="rec">建议 A 但做抽象：方法论骨架全讲（这是最有可能被 AI 引用的差异化内容），不列具体政务数据目录、场景价格与客户案例。</div>
+    </div>
+    <div class="dec">
+      <h3>决策 6 · 是否设独立 /opc/ 入口并进主导航</h3>
+      <div class="opts">A 是，进主导航 ｜ B 作为 /solutions/ 下子栏目 ｜ C 先做单页试水，观察数据再定</div>
+      <div class="rec">建议 A：新品类占位需要独立实体页与稳定 URL，且总方案的主导航已预留该入口；试水会拖慢实体建立。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">八、讨论确认后，我下一步产出什么</h2>
+    <div class="card">
+      <ol class="numlist">
+        <li><strong>板块 2 页面脚本正文</strong>：/opc/ 总览 + 3 个子页的逐节文案（含 Answer Capsule、对比表、FAQ、schema 字段），按确认口径写。</li>
+        <li><strong>受控词表与 10 条问句集</strong>：并入全局 30 条 GEO 固定问句集，作为月度引用率抽查基线。</li>
+        <li><strong>资源钩子</strong>：《OPC 园区运营痛点自查清单》单页，接现有表单与双收件人邮件。</li>
+        <li><strong>llms.txt 板块段</strong>：把 OPC 平台、DeepTalk 关系、场景招商方法论写进 AI 引擎的自我介绍（P0 动作之一）。</li>
+        <li><strong>内链方案</strong>：与 /solutions/ontology/、行业案例页、/fde/ 的双向链接清单。</li>
+      </ol>
+      <p style="font-size:12.5px;color:var(--ink-3);margin-top:10px">本底稿只做框架与口径讨论，未写任何页面正文、未虚构成效数字；所有「目标 / 规划」类数字均标注来源与性质。<strong>6 个决策点已于 2026-12-30 全部确认</strong>，可进入 /opc/ 正文写作阶段；随后按总方案顺序进入板块 ① 案例矩阵讨论。</p>
+    </div>
+  </section>
+
+  <footer>
+    生成：2026-12-30 · 官网改版板块②单独讨论底稿 · 从属《官网GEO引流整改方案-20261230.html》<br>
+    素材来源：数智北京OPC社区.html（原型，7636 行）、通州数智OPC生态园区运营合作方案（客户版）、OPC一诺社区产品介绍/课程体系/报价、河北OPC政策汇编、原型场景招商配置 SC_SCENES。<br>
+    未使用任何未公开客户成效数据；政策目标数字均注明为官方工作方案口径或合作方案规划目标。
+  </footer>
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById('q1'), f=document.getElementById('f1'),
+      rows=document.querySelectorAll('#t1 tbody tr'), cnt=document.getElementById('c1');
+  function apply(){
+    var kw=(q.value||'').trim().toLowerCase(), st=f.value, n=0;
+    rows.forEach(function(r){
+      var okS=(st==='all'||r.getAttribute('data-b')===st),
+          okK=(!kw||r.textContent.toLowerCase().indexOf(kw)>-1);
+      r.style.display=(okS&&okK)?'':'none';
+      if(okS&&okK)n++;
+    });
+    cnt.textContent='显示 '+n+' / '+rows.length+' 项';
+  }
+  q.addEventListener('input',apply); f.addEventListener('change',apply); apply();
+})();
+</script>
+</body>
+</html>

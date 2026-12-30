@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>从「管芯片」到「管算力使用」：BIS 远程访问新规生效，政企 AI 的算力主权怎么守？ | 云安华通</title>
+  <meta name="description" content="2026 年 11 月 19 日，美国 BIS 远程算力新规（EAR 744.24）在《联邦公报》刊登即生效，管制对象第一次从「芯片过境」变成「谁在远程用这台机器」。本文用企业落地视角拆解新规五条硬变化、三重冲击，给出算力来源可穿透清单与信创私有化三条备选路径，帮政企 CIO 守住算力主权。">
+  <meta name="keywords" content="算力主权,BIS远程算力新规,EAR744.24,信创算力,私有化部署,自主可控,国产算力,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/compute-access-sovereignty-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "从「管芯片」到「管算力使用」：BIS 远程访问新规生效，政企 AI 的算力主权怎么守？",
+  "description": "2026 年 11 月 19 日，美国 BIS 远程算力新规（EAR 744.24）刊登即生效，管制对象第一次从「芯片过境」变成「谁在远程用这台机器」。本文拆解新规五条硬变化、三重冲击，并给出算力来源可穿透清单与信创私有化三条备选路径。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-11-20",
+  "dateModified": "2026-11-20",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/compute-access-sovereignty-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "BIS 远程算力新规生效，政企 AI 的算力主权怎么守", "item": "https://www.yunanht.com/blog/compute-access-sovereignty-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "BIS 远程算力新规到底管什么？中国企业租用海外算力会被禁止吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "新规在 EAR 中新增第 744.24 条，管的是「受控先进算力物项出口后，被用于向特定企业远程提供大规模算力」这一最终用途，而不是把「租用算力」本身设为禁止行为。中国企业远程调用算力本身不直接构成出口，但受「推定拒绝」的许可审查立场影响，客观上获取海外大规模先进算力的难度会显著上升。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1200 万 Aggregate TPP 是什么门槛？拆分到多个机房能否规避？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aggregate TPP 是受控集成电路总处理性能的合计值，约相当于 750 颗 H100 或 334 颗 B200，按芯片性能而非租用时长计算。新规明确把通过物理或数字网络「互联的数据中心」合并计算，能统一共享资源、均衡负载、复制数据即视为同一算力池，简单拆分机房难以规避。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "政企 AI 应如何应对算力主权风险？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三条路径：一是建立算力来源可穿透清单，逐列登记芯片所在地、数据中心运营方、最终母公司、用途变更审批链；二是把国产算力与自托管权重做成可切换的备选交付路径；三是采用模型可替换架构与全私有化部署，把推理和数据留在企业内网，避免单一外部算力或模型绑定。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>从「管芯片」到「管算力使用」：BIS 远程访问新规生效，政企 AI 的算力主权怎么守？</h1>
+    <div class="article-meta">
+      <span>2026-11-20</span>
+      <span class="dot"></span>
+      <span>阅读约 11 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule"><strong>一句话结论：</strong>新规把管制对象从「芯片运到哪里」变成「谁在用这台机器」。政企守住算力主权，靠算力来源可穿透、国产算力可切换、推理可私有化这三件事。</div>
+
+  <p>这几天，一位制造企业的 CIO 给我发来一条消息，问题很直接：「我们三年前把模型训练放在东南亚的云上，芯片不是我们买的，服务器也不在中国，现在这条新规到底会不会影响到我们？」</p>
+
+  <p>这不是个例。过去一周，我们收到的类似问询不下十次，问题都指向同一个变化——<strong>2026 年 11 月 19 日，美国商务部工业与安全局（BIS）的远程算力新规在《联邦公报》正式刊登，刊登当日即生效。</strong> 这条规则编号 RIN 0694-AK50、正文逾百页，由美国财政部与白宫国家安全委员会指示起草，在《出口管理条例》（EAR）中新增第 744.24 条。它做的事，是把先进计算芯片的出口管制，从「芯片有没有过境」延伸到「芯片交付后，算力被谁、以什么方式使用」。</p>
+
+  <p>对于把 AI 当作基础设施的政企客户，这条规则的意义远超一次政策调整。<strong>它标志着算力获取的合规逻辑，从「买得到卡」变成了「用得了算力」。</strong> 本文不谈地缘评论，只谈三件对企业真正有用的事：新规到底改了什么、会带来哪些现实冲击、以及现在该做哪些可落地的准备。</p>
+
+  <h2>一、事实层：新规的六条硬变化</h2>
+  <p>我们把多家律所的解读与新规文本逐条对照，把与企业相关的内容压缩成六条。这里特别提醒：日报与部分二手报道在细节上容易混淆「拟议」与「生效」，以下均以已刊登的正式文本为准。</p>
+
+  <h3>变化 1：新增全球最终用途管制（EAR 744.24）</h3>
+  <p>只要交易方「知悉」受控先进计算物项将被用于某个数据中心，而该中心正在或将要向总部或最终母公司位于 EAR 国家组 D:5（含中国）或中国澳门的实体提供超过门槛的算力访问，相关出口、再出口或境内转移就需要 BIS 许可。这是管制对象第一次从「芯片过境」变成「谁在远程用这台机器」。</p>
+
+  <h3>变化 2：算力门槛是 1200 万 Aggregate TPP，且互联机房合并计算</h3>
+  <p>门槛按受控芯片的总处理性能（TPP）合计计算，1200 万 Aggregate TPP 约合 750 颗 H100/H200 或 334 颗 B200——注意，衡量的是芯片性能，不是服务器台数或租用时长。新规还定义了「互联的数据中心」：只要通过网络能统一共享资源、均衡负载、复制数据，无论物理连接还是数字连接，都合并计算。这一条直接堵死了「拆到多个机房规避」的常见思路。</p>
+
+  <h3>变化 3：穿透式尽调，「知悉」标准很宽</h3>
+  <p>新规的「知悉」不只包括实际知道，也包括意识到事实存在或发生的高度可能性，甚至有意识地回避已知事实。交易方需要从境外数据中心取得客户尽职调查（KYC）信息，识别客户是否被 D:5 或中国澳门主体直接或间接拥有、控制。数据中心拒绝或无法提供足够信息，即构成「红旗」——未在继续交易前合理消除，就可能被推定已具备「知悉」。仅靠一份格式化的最终用户承诺函，不再够用。</p>
+
+  <h3>变化 4：间接使用与用途变更都纳入管制</h3>
+  <p>即使数据中心的直接客户不是受关注企业，只要「知悉」该客户是在为受关注企业训练模型、参与训练或交付模型，仍可能触发许可。更进一步，芯片最初合法出口后，若数据中心改变用途开始向受关注企业提供超门槛算力，将被视为 EAR 意义上的「境内转移」，需要重新取得授权。<strong>交货不是合规审查的终点，用途变化才是新的起点。</strong></p>
+
+  <h3>变化 5：五国目的地许可 + 存量 90 天补办</h3>
+  <p>新规对印度尼西亚、马来西亚、新加坡、泰国、巴西五国新增目的地许可要求（EAR 742.6），原因是转运风险较高。对新规刊登前已向受关注企业提供大规模算力的数据中心，给予 90 天过渡期取得许可（即至 2027 年 2 月 17 日）；在途货物另有 30 天宽限。商业推荐系统有窄幅例外，但生成式 AI 系统明确不适用。</p>
+
+  <h3>变化 6：正式撤销《AI 扩散规则》，但管制并未放松</h3>
+  <p>新规正式删除拜登时代的《人工智能扩散框架》，连同模型权重管制（ECCN 4E091）、国家分层框架、数据中心 VEU 机制一并撤销。需要强调的是，这是监管工具的重组，而非对华先进计算管制的整体放松——目的地许可与最终用途许可反而成为本轮重点，对 D:5 及中国澳门相关交易原则上适用「推定拒绝」。</p>
+
+  <blockquote>一句话读懂新规：<strong>过去问「芯片卖给了谁」，现在问「算力最终为谁所用、用途有没有变」。</strong> 合规的锚点，从货物流向转移到了能力流向。</blockquote>
+
+  <h2>二、为什么这是分水岭：从「管货物」到「管能力获取」</h2>
+  <p>理解这条规则，不能只看条款，要看它背后的逻辑转向。过去几年，出口管制的主线是物理世界——限制芯片、设备、服务器的跨境流动。但随着云计算普及，一条新的路径出现了：芯片不入境，能力却能被远程调用。企业按小时租用第三国数据中心的 GPU 训练模型，硬件从未跨越边境，算力却被完整使用。</p>
+
+  <p>新规正是为堵住这个缺口而来。它承认了一个现实：<strong>在 AI 时代，算力的「使用权」比「所有权」更关键。</strong> 谁实际控制计算能力、为谁产生模型成果，比芯片本身放在哪个机房更重要。</p>
+
+  <p>这也解释了为什么同期英伟达在财报中把 Q4 指引写成「不含中国数据中心收入」，并确认停止向中国出货；而国内寒武纪前三季度营收同比增长 106.76%、海光增长 57.58%。一边是海外算力获取的摩擦与成本上升，一边是国产算力加速补位。<strong>算力主权，正在从财务问题变成供应链问题，再变成合规问题。</strong></p>
+
+  <h2>三、对政企 AI 落地的三重现实冲击</h2>
+  <p>把新规放进企业真实场景，冲击主要体现在三处。这三处，恰恰是过去做 AI 规划时最容易被忽略的。</p>
+
+  <h3>冲击一：供应连续性——你租的算力，可能说断就断</h3>
+  <p>新规没有直接处罚中国企业的远程调用行为，但客观上，境外云服务商会因此加大客户审查、限制可用算力规模、叠加许可约束，甚至不再持续提供服务。对依赖境外 GPU 集群做模型训练或微调的企业，这意味着一整套研发计划可能因为上游合规审查而被迫中断。<strong>要评估的不是「今天能不能用」，而是「未来 12–36 个月能不能稳定用」。</strong> 连腾讯这样的巨头，Q3 资本开支付款都达到 651 亿元、同比增长 226%，自由现金流转为 -691 亿元——算力投入的连续性和成本，是所有人共同面对的问题，只是大厂有更强的缓冲。</p>
+
+  <h3>冲击二：合规连带责任——合同相对方不再能替你「挡箭」</h3>
+  <p>穿透式 KYC 意味着，海外注册地、合同上的客户名称，都不足以决定一笔交易是否受限。如果你的训练任务通过第三国服务商中转、最终成果交付回国内，整条链上的算力采购方、使用方、模型交付对象都可能被审视。<strong>「我只和新加坡公司签约」这类基于合同相对性的判断，在新规下会逐渐失效。</strong></p>
+
+  <h3>冲击三：成本与举证——「可核验」成为新的采购门槛</h3>
+  <p>新规把「按日明细、按月账单、可核验日志」这类要求实际上推成了合规刚需。同期国内一份 20 亿元规模的 AI 词元跨境销售合同，就明确了按实际调用量计价、按日生成明细、按月出具账单并附可核验日志。<strong>这不是巧合，而是算力交易进入「可审计时代」的共同信号。</strong> 未来采购算力，能不能拿出完整的来源与使用证据链，会和价格、性能一样成为核心指标。</p>
+
+  <h2>四、企业现在该做什么：算力来源可穿透清单</h2>
+  <p>结合新规条款与我们在政企项目中的实践经验，建议把下面这份清单做成标书的独立章节，而不是藏在技术附件里。它回答的是同一个问题：<strong>这块算力，从哪来、谁在用、为谁产生结果、用途变了谁审批。</strong></p>
+
+  <h3>清单一 · 算力来源登记</h3>
+  <ul>
+    <li>① 逐列登记芯片型号、ECCN 分类、TPP 规模与所在地数据中心；</li>
+    <li>② 记录数据中心运营方、总部与最终母公司、是否存在直接或间接控制关系；</li>
+    <li>③ 标注是否联网共享、是否与其他机房构成「互联数据中心」合并算力池。</li>
+  </ul>
+
+  <h3>清单二 · 用途与变更审批</h3>
+  <ul>
+    <li>① 明确算力的实际使用主体、是否为第三方代训、模型成果最终交付给谁；</li>
+    <li>② 建立用途变更审批链：从非受控用途改为受控用途，必须先做合规评估；</li>
+    <li>③ 保留按日调用明细、按月账单与可核验日志，形成完整证据链。</li>
+  </ul>
+
+  <h3>清单三 · 可切换的备选交付路径</h3>
+  <ul>
+    <li>① 准备「境外算力 + 自托管权重 + 多区域任务拆分」的合规备选方案；</li>
+    <li>② 对关键场景预置国产算力适配，明确迁移成本、数据可导出格式与切换周期；</li>
+    <li>③ 把供应商的合规承诺、信息披露义务与终止机制写进合同，而非停留在口头。</li>
+  </ul>
+
+  <blockquote>给 CIO 的判断标准很简单：<strong>如果今天让你在 48 小时内说清「某个核心模型的算力来自哪里、谁在用、用途变没变」，你能不能拿出证据？</strong> 拿不出，就是接下来一个季度最该补的功课。</blockquote>
+
+  <h2>五、信创与私有化：从「降级方案」升为「主路径」</h2>
+  <p>过去谈信创和私有化部署，常被当成「性能不够时的妥协」或「只为满足合规的形式要求」。新规之后，这个认知需要更新。<strong>当算力的获取受制于外部合规变量，把推理和数据留在企业自己可控的环境里，就不再只是合规题，而是业务连续性的必答题。</strong></p>
+
+  <p>我们在项目里看到的趋势很清楚：越来越多政企客户把「国产算力 + 本地推理 + 模型可替换」写成架构原则。昇腾支撑江西电信打造「装维超级数字员工」、覆盖客户、装维、综调三类角色智能体，就是国产算力进入真实业务场景的一个样本。它的意义不在跑分，而在于证明<strong>从算力到应用的整条链，可以在自主可控的环境里闭环</strong>。</p>
+
+  <p>需要客观说明的是，国产算力与海外旗舰在部分极限场景仍有差距，把私有化当成唯一路径并不现实。真正务实的做法是「双轨」：对性能敏感度低、数据敏感度高的场景优先本地化，对极限性能场景保留合规的备选路径，并提前算清迁移成本。<strong>主权不是拒绝使用外部资源，而是拥有随时切换的能力。</strong></p>
+
+  <h2>六、云安华通视角：把算力主权做成可交付的能力</h2>
+  <p>这正是 LinkClaw 平台设计的出发点。我们不做「再训一个大模型」，而是做企业能真正握住缰绳的智能体平台，帮客户把算力主权从原则落成架构：</p>
+  <ul>
+    <li><strong>模型可替换层</strong>：业务通过平台调用模型而非直连某家 API，支持国产主流模型灵活接入与热替换。算力或模型供应变化时，无需重写业务系统；</li>
+    <li><strong>本体层本地化</strong>：企业私域知识沉淀在本地本体层，可调用、可溯源，不锁死在某一模型或某一算力供应商；</li>
+    <li><strong>全私有化 + 信创适配</strong>：推理与决策在企业内网完成，支持国产 CPU / OS / 数据库与国产算力，满足政企的合规底线；</li>
+    <li><strong>可审计的运行台账</strong>：调用、成本与角色调度留痕，让「可核验」不只是对监管的要求，更是企业内部治理的能力。</li>
+  </ul>
+  <p>我们想回答的，正是开头那位 CIO 的问题：当外部算力的合规环境变化时，你的业务还能不能稳稳地转？在 LinkClaw 的架构里，答案是「能」——因为算力、模型与数据的切换权，一直握在你自己手里。</p>
+
+  <h2>七、结尾：算力主权会是一道必答题</h2>
+  <p>回到那条消息。我的回答是：这条新规不会立刻让你的海外训练停摆，但它清楚地画出了未来几年的方向——算力获取的合规成本会持续上升，而「来源可穿透、国产可切换、推理可私有化」会逐渐成为政企 AI 的准入线。</p>
+
+  <p>和企业当年的「去 IOE」一样，算力主权今天看着是合规议题，几年后就会变成基础架构的默认选项。早做架构设计的企业，吃的是连续性红利；晚做的，补的是迁移欠账——而欠账，往往在供应中断那天才被发现有多贵。</p>
+
+  <p>如果你想评估自己当前的算力架构在这条新规下是否站得住，不妨从一次免费的业务场景诊断开始：我们用你真实的业务流程，演示智能体如何在数据不出域、算力可切换的前提下跑通第一个场景。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">算力主权</span>
+    <span class="article-tag">BIS远程算力新规</span>
+    <span class="article-tag">信创算力</span>
+    <span class="article-tag">私有化部署</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">BIS 远程算力新规到底管什么？中国企业租用海外算力会被禁止吗？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">新规在 EAR 中新增第 744.24 条，管的是「受控先进算力物项出口后，被用于向特定企业远程提供大规模算力」这一最终用途，而不是把「租用算力」本身设为禁止行为。中国企业远程调用算力本身不直接构成出口，但受「推定拒绝」的许可审查立场影响，客观上获取海外大规模先进算力的难度会显著上升。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">1200 万 Aggregate TPP 是什么门槛？拆分到多个机房能否规避？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">Aggregate TPP 是受控集成电路总处理性能的合计值，约相当于 750 颗 H100 或 334 颗 B200，按芯片性能而非租用时长计算。新规明确把通过物理或数字网络「互联的数据中心」合并计算，能统一共享资源、均衡负载、复制数据即视为同一算力池，简单拆分机房难以规避。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">政企 AI 应如何应对算力主权风险？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">三条路径：一是建立算力来源可穿透清单，逐列登记芯片所在地、数据中心运营方、最终母公司、用途变更审批链；二是把国产算力与自托管权重做成可切换的备选交付路径；三是采用模型可替换架构与全私有化部署，把推理和数据留在企业内网，避免单一外部算力或模型绑定。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="training-xinchuang-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-11-04</div>
+        <div class="blog-body">
+          <h4>从「推理信创」到「训练信创」：国产算力首次挺进旗舰大模型预训练</h4>
+          <p>国产算力从推理侧走向训练侧，政企 AI 的算力底座正在发生结构性变化。看懂这条曲线，才能算清未来三年的算力账。</p>
+        </div>
+      </a>
+      <a href="model-supply-chain-sovereignty-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-08-04</div>
+        <div class="blog-body">
+          <h4>AI 模型供应链主权危机：中大型企业如何规避「断供」与「信任」双重风险</h4>
+          <p>当模型从技术组件变成战略资源，断供、数据主权与信任风险如何破解？附模型与平台选型三张清单。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

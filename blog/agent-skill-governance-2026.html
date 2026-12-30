@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>从「装得上」到「算得清」：20 万个技能上架之后，企业智能体的第三条采购线 | 云安华通</title>
+  <meta name="description" content="2026 年 11 月，腾讯披露 WorkBuddy 开放平台上架 Skills 超 20 万个、伙伴超 5 万家；英伟达开源 SkillEvaluator，用静态校验、语义去重、带/不带技能实跑对照三层门禁，把「技能到底有没有用」量成可复现的差值 Skill Lift；同一周 DeepSeek 把模型调用触发的搜索抓取改回免费、Claude Code 的 Code Mode 让 token 降七成而账单只降一成多。本文从企业采购与验收视角拆解：技能层为什么正在变成继模型、算力之后的第三条采购线，三级门禁怎么接进 CI，单位任务成本怎么算，信创私有化环境下的技能仓怎么建。">
+  <meta name="keywords" content="智能体技能,Skill Lift,技能准入,智能体单位任务成本,私有化技能库,信创智能体平台,Agent Skills,技能门禁,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/agent-skill-governance-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "foundingDate": "2020",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京市",
+    "addressRegion": "海淀区",
+    "addressCountry": "CN"
+  },
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "从「装得上」到「算得清」：20 万个技能上架之后，企业智能体的第三条采购线",
+  "description": "技能层正在从「装得上」变成「要过门禁、要算差值、要能退役」。本文用英伟达 SkillEvaluator 的三层门禁、Skill Lift 的官方基准数据、腾讯 20 万个 Skills 的规模读数与 DeepSeek 计费回摆，拆解企业智能体第三条采购线怎么建、怎么验收。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/agent-skill-governance-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "智能体技能层的准入与计价", "item": "https://www.yunanht.com/blog/agent-skill-governance-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content blockquote strong { color: var(--color-primary); }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 24px;
+      font-size: 15px;
+    }
+    .article-content th, .article-content td {
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 14px;
+      text-align: left;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      vertical-align: top;
+    }
+    .article-content th {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>从「装得上」到「算得清」：20 万个技能上架之后，企业智能体的第三条采购线</h1>
+    <div class="article-meta">
+      <span>2026-12-02</span>
+      <span class="dot"></span>
+      <span>阅读约 14 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule">
+    <strong>直接回答：</strong>模型决定能不能做，算力决定跑不跑得动，技能决定做得好不好、一次花多少钱。技能层正在从「装得上」变成「要过门禁、要算差值、要能退役」的第三条采购线。
+  </div>
+
+  <p>上个月拜访一家省属能源集团，信息中心的负责人问了一个我没准备好的问题。他没问模型选哪家、算力买多少，他打开电脑上的一个目录给我看：<strong>三百多个文件夹，每个文件夹里一个 SKILL.md。</strong></p>
+
+  <p>「这是我们这一年攒的。」他说，「问题是，我不知道哪些还在起作用。上个月有个智能体突然变笨了，查了三天才发现是两个人给同一个场景各写了一份技能，装在一起互相打架。」</p>
+
+  <p>我当时没答上来。但就在那之后的一周里，行业里连着发生了三件事，恰好把这个问题从「某个客户的偶然困扰」，变成了一个有工具、有数据、有价目表可查的<strong>结构性问题</strong>。</p>
+
+  <h2>一、同一周里的三个信号，指向的是同一件事</h2>
+
+  <p>第一个信号来自供给侧的规模。11 月 18 日腾讯发布 2026 年第三季度财报（营收 2073.4 亿元、同比增长 8%），第一次把办公 AI 产品的运营数据摊开：<strong>WorkBuddy 日活突破 1000 万，日均 Token 消耗超过 100 万亿</strong>，是国内 Token 消耗规模最大的大语言模型应用；近七天收入年化超过 5 亿美元；企业版自 3 月上线以来落地 50 多个行业，覆盖中国 500 强企业的 50%、100 强企业的 60%；开放平台聚集<strong>超 5 万家合作伙伴，上架 Skills（技能包）超 20 万个</strong>，配套的 Agent Runtime 官方称可降低企业部署成本七成。</p>
+
+  <p>第二个信号来自质检侧。11 月 17 日，英伟达开源的 <strong>SkillEvaluator</strong> 冲上 GitHub Trending 日榜（单日 +873，当时约 2,700 星，Apache-2.0，2026 年 6 月创建，配套论文 arXiv:2608.20614）。它要回答的不是「这个技能安不安全」，而是<strong>「这个技能到底有没有让智能体把活干得更好」</strong>。</p>
+
+  <p>第三个信号来自计价侧。DeepSeek 自北京时间 11 月 18 日 12:00 起调整计费：调用模型时触发的服务端搜索、网页抓取<strong>不再单独计费</strong>，只按模型 Token 用量结算；独立的 Search / Fetch API 仍按每千次 5 元。两天后腾讯云跟进公告，并对 11 月 18 日 12:00 后产生的费用启动退费，11 月 30 日 23:59 前统一退还。</p>
+
+  <p>把这三件事放在一起看，一条线就出来了：<strong>技能已经多到需要市场（20 万个），多到需要质检（三层门禁），也多到需要重新定价（工具费回摆）。</strong>而这三件事，恰好对应企业采购里最标准的三个动作——准入、验收、计价。</p>
+
+  <p>这就是我为什么说，技能正在变成企业智能体的<strong>第三条采购线</strong>。</p>
+
+  <h2>二、第一条线是模型，第二条是算力，第三条为什么是技能</h2>
+
+  <p>过去两年，企业谈智能体落地，谈的基本是前两条线：模型选哪家（能力、价格、合规）、算力怎么来（够不够、供不供得上）。这两条线都有一个共同特征——<strong>它们是租的、是买的，不是攒的</strong>。</p>
+
+  <p>模型会换。同一家厂商的旗舰半年降一代，价格一年调三次。算力会换。今年讲国产替代，明年讲供给确定性。这两样东西本质上都是外部输入，企业在上面做的选择，更多是「采购策略」而不是「资产积累」。</p>
+
+  <p>技能不一样。<strong>技能是唯一沉淀了「你们公司到底怎么干活」的那一层。</strong></p>
+
+  <ul>
+    <li>财务共享中心那份「三单匹配异常处理」的判断规则，写在技能里；</li>
+    <li>生产部那套「设备告警分级与升级路径」，写在技能里；</li>
+    <li>法务的「合同风险条款扫描口径」、采购的「供应商资质核验清单」，都写在技能里。</li>
+  </ul>
+
+  <p>模型换了，这些不用重写；算力换了，这些也不用重写。反过来说——<strong>这些东西一旦写错、写重、写了没人管，换什么模型都救不回来。</strong>前面那位能源集团的负责人遇到的，正是这一层的问题：不是模型变笨了，是技能层失管了。</p>
+
+  <p>所以这条线的治理逻辑，和前两条完全不同。模型看跑分和价格，算力看供给和配额，而技能要看三件很「工程」的事：<strong>能不能被正确加载、有没有和别人重复、装上之后到底提升了多少。</strong></p>
+
+  <p>巧的是，英伟达那个开源工具，就是照着这三件事拆的三层。</p>
+
+  <h2>三、第一道门：它能不能被正确加载</h2>
+
+  <p>这是最容易被跳过、也最容易在客户现场翻车的一关。</p>
+
+  <p>SkillEvaluator 的 Tier 1（Validation）做的是确定性的静态检查，<strong>不需要 API Key、不需要 GPU、不需要 Docker</strong>，所以它能直接塞进 CI 当门禁。检查项包括：schema 与 frontmatter 校验、质量评分、提示注入与数据外泄扫描、密钥与 PII 检测、许可证检查、脚本 lint，官方口径是 500 多条静态规则与检测模式。</p>
+
+  <p>其中有一个检查项特别值得单独拎出来：<strong>harness-check，验证技能能不能被主流智能体框架正确加载</strong>——描述长度有没有超出限制、文件路径符不符合规范。这类问题在你自己的开发机上往往看不出来，因为你的目录结构是「对的」；一旦进了客户的私有化环境，或者换一个 Agent 框架，技能就静默失效了。<strong>它不报错，它只是不生效。</strong>这是最难排查的一类故障。</p>
+
+  <p>安全扫描部分它会自动拉取固定版本的 SkillSpector 与 Gitleaks（Semgrep 可选），再叠加 Bandit、pip-audit 等做依赖与代码模式检查。<strong>门禁策略也设得很务实：Tier 1 默认就是阻断</strong>，PR 过不了就不能合。</p>
+
+  <p>但这里必须把话说清楚，否则很容易变成新的形式主义。官方自带的示例技能 <code>text-analyzer</code> 跑到 88.8/100（B 级），默认通过线是 70 分。看起来很漂亮，然而文档自己标注了一句话：<strong>这一层只测静态质量，publication evidence 仍标 INCOMPLETE</strong>。</p>
+
+  <blockquote>
+    <strong>换句话说：88.8 分不等于「这个技能有效」，它只说明「这个技能写得规范、没藏坏东西」。</strong>拿这个分数去汇报「技能已通过认证」，是把安检当成了体检。
+  </blockquote>
+
+  <p>顺带说一句我们已经写过的事：安全那一侧其实早就有人管了。此前 SkillSpector 扫过 31,132 个技能，26.1% 含漏洞、5.2% 疑似恶意（详见<a href="ai-supply-chain-artifact-integrity-2026.html">《官方包也会被投毒》</a>）。真正空白的是另一侧——<strong>技能就算干干净净，也可能完全没用，甚至帮倒忙</strong>。</p>
+
+  <h2>四、第二道门：你的技能库，正在偷偷吃掉上下文预算</h2>
+
+  <p>Tier 2（Deduplication）用的是 embedding 相似度，查两件事：技能内部的重复指导段落，以及跨技能目录的重复内容。加 <code>--catalog</code> 参数可以拿整个技能库做交叉比对。这一层默认也是阻断的（可用 <code>--no-block-on-dedup</code> 放开）。</p>
+
+  <p>为什么去重值得单独占一层？因为它解决的不是「难看」，而是<strong>成本和效果的双重损耗</strong>。</p>
+
+  <p>智能体的上下文窗口是有限预算。三份内容高度重叠的「代码审查」技能装在一起，不会变成三重保险，只会变成三份互相干扰的噪音——占掉上下文额度，还可能给出冲突的指令。前面那位客户遇到的「智能体突然变笨」，就是这种形态。</p>
+
+  <p>而在企业里，这件事的本质其实不在技术层，在组织层：<strong>它是知识资产的重复建设。</strong>财务部、IT 部、共享中心各自写一份「发票校验」技能，逻辑各有各的道理，谁也不服谁，最后三份都上了线。技术手段能查出「重复」，但删哪一份、留哪一份、怎么合并，是治理问题，不是工具问题。</p>
+
+  <p>这也是我给它排第二而不是第一的原因：<strong>Tier 1 可以机器判，Tier 2 只能机器提示、人来裁。</strong>凡是需要人来裁的环节，就必须先有责任人。</p>
+
+  <h2>五、第三道门：把「我感觉挺好用」变成可复现的差值</h2>
+
+  <p>Tier 3（Live Evaluation）是这套工具最值钱、也最容易被误读的一层。</p>
+
+  <p>它的做法是标准对照实验：同一个评测任务跑两次，prompt、模型、输入、评分标准全部一样，<strong>唯一的变量是「装没装这个技能」</strong>。两次分数相减，得到的就是 <strong>Skill Lift</strong>，单位是「点」。</p>
+
+  <p>因为要跑真实 Agent、要 Docker 沙箱、要模型调用，这一层默认不阻断，只有显式加 <code>--block-on-agent-eval</code> 才会卡人。这个设计是对的——实跑要花钱，不该拦住每一次提交。</p>
+
+  <p>这里有一个数字，我认为所有做企业 AI 的人都该记住：<strong>不带技能的基线分大约是 42/43（满分 100）。</strong></p>
+
+  <p>也就是说，模型靠通用能力本身就能拿四成分。那么当你看到「装了技能后得 85 分」，你根本分不清这 85 里有多少是技能的贡献。<strong>Skill Lift 把这部分扣掉，剩下的才是增量。</strong>看懂这一层，才不会把官方公布的「平均 +41 点」误读成「技能让准确率翻了一倍」。</p>
+
+  <h3>官方基准到底说了什么</h3>
+
+  <p>英伟达在 2026 年 8 月 19 日的技术博客里放了首批结果，数据取自 8 月 12 日的 benchmarks.json 快照，覆盖 <strong>300 多个已验证技能、30 多款产品</strong>，评测 harness 用 Claude Code 与 OpenAI Codex 各自独立跑。核心读数如下：</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>指标</th>
+        <th>结果</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>平均 Skill Lift（正确性 Correctness）</td>
+        <td>+41 点</td>
+      </tr>
+      <tr>
+        <td>平均 Skill Lift（有效性 Effectiveness）</td>
+        <td>+39 点</td>
+      </tr>
+      <tr>
+        <td>按 harness（全维度）</td>
+        <td>Claude Code +34 / Codex +29</td>
+      </tr>
+      <tr>
+        <td>按 harness（排除安全维度）</td>
+        <td>Claude Code +42 / Codex +36</td>
+      </tr>
+      <tr>
+        <td>产品间波动</td>
+        <td>+2 ～ +46 点</td>
+      </tr>
+      <tr>
+        <td>Token 变化</td>
+        <td>−76.9% ～ +120.3%</td>
+      </tr>
+      <tr>
+        <td>尝试次数分布</td>
+        <td>85% 单次、15% 两次，未报置信区间</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>我最在意的是最后两行，以及官方自己下的一个结论。</p>
+
+  <p>那个 Token 区间是 −76.9% 到 +120.3%，差出了一个数量级。官方博客给了个很直观的例子：<strong>同一个「技能」概念下，jetson-optimize-memory 让 Token 用量降了 76.9%，cuopt-install 却让 Token 涨了 120.3%。</strong>也就是说，有的技能在帮你省，有的技能在帮你绕远路。而这件事，靠肉眼看 SKILL.md 是看不出来的。</p>
+
+  <p>官方给的结论更关键：<strong>技能有没有用，取决于产品域和评测设计，而不是 harness。</strong>Claude Code 比 Codex 高，是系统提示词、上下文处理、工具调用实现的差异，不是模型强弱。</p>
+
+  <p>把这句话翻译成采购语言就是：<strong>别人跑出来的 +41，不是你的 +41。</strong>你的业务域、你的任务集、你的系统提示词，会长出完全不同的差值。所以这件事只能自己量。</p>
+
+  <p>顺带说，评分不是单一总分，而是 <strong>Correctness、Effectiveness、Security、Discoverability、Efficiency</strong> 五个维度。后两个尤其值得注意——「技能有没有被找到」「动手前有没有先读」，在「不带技能」的对照组里这些动作根本不存在，所以基线才是 42/43 而不是 0。这不是模型零分，是通用能力分。</p>
+
+  <h2>六、计价在回摆：工具费从「单独计价」回到「平台承担」</h2>
+
+  <p>第三道门解决「有没有用」，但企业还要回答第二个问题：<strong>一次多少钱。</strong>而就在同一周，这条计价线自己动了一次。</p>
+
+  <p>11 月 13 日晚间，DeepSeek 把 App 里的联网搜索、文件输入、阅读链接、语音交互打包开放成「全家桶应用 API」，初版是分项计价的：联网搜索按查询次数，每千次 5 元；文件解析与 OCR 每千页 1.5 元；TTS 每万字符 3 元。当时就有开发者算过账——一笔问答请求如果触发多轮搜索，附加费用可能接近甚至超过模型本身的 Token 开销，<strong>Agent 类应用受到的影响尤其明显</strong>。</p>
+
+  <p>五天后，规则改了。11 月 18 日 12:00 起，模型调用过程中触发的服务端搜索、网页抓取不再单独收费，只按 Token 结算。11 月 20 日腾讯云跟进公告并启动退费。</p>
+
+  <p>真正值得学的不是「免费了」，而是它划分边界的那条判据：<strong>谁决定联网。</strong></p>
+
+  <ul>
+    <li>模型在对话或任务里<strong>自主决定</strong>去联网查资料 → 服务端开销由平台承担，你只付 Token；</li>
+    <li>你的应用<strong>不经模型、直接调</strong>独立的 Search / Fetch 接口（比如自建 RAG 先检索后生成）→ 仍按每千次 5 元计费。</li>
+  </ul>
+
+  <p>这条线一划，企业的成本结构就变了：<strong>你的账单不再由「调了几次工具」决定，而由「上下文里塞了多少网页内容」决定。</strong>而后者是可以通过检索策略、截断策略、缓存策略来优化的——从固定单价变成了可控变量。</p>
+
+  <p>更值得警惕的是 Claude Code 的 Code Mode 给出的那组反差。</p>
+
+  <p>它把每轮都要重发的 16 个内置工具定义压缩到 3 个核心入口，首轮请求从约 38,000 Token 降到约 22,000；让模型先写一段 JavaScript 在本地把多步工具调用串起来跑完，只回报结论。第三方实测：高频 MCP 取数场景下，<strong>累计处理 Token 减少 62%–77%</strong>；多步开发任务的<strong>账单大约省 22%–23%</strong>。</p>
+
+  <p>但一位重度用户拿真实任务开了和不开各跑三轮，<strong>账单只省了约 13%</strong>。原因很具体：读取上下文确实降了三成多，可每轮还有约 28,000 Token 的<strong>缓存写入</strong>，这部分单价高得多，开不开都一样，省下的额度被它抵掉了。还有反向案例——在某个基准里，Haiku 5.5 因为脚本路径写错，处理 Token 反而<strong>增加 9%</strong>。</p>
+
+  <blockquote>
+    <strong>这就是 2026 年企业 AI 成本管理最重要的一课：Token 降幅不等于账单降幅。</strong>77% 是真的，但它量的不是你的钱包；13% 也是真的，它量的才是。
+  </blockquote>
+
+  <p>所以在采购单上只写「Token 单价」已经不够了。你至少要写三样：<strong>单位任务成本（每千次真实任务多少钱）、计价口径（哪些算、哪些不算、缓存怎么折）、调价通知期（改价提前多久告知，已发生费用怎么处理）。</strong>腾讯云那次退费，恰好说明「计费口径是可以回溯调整的」——这对采购方是好消息，但你得先把条款写进去，才有资格主张。</p>
+
+  <h2>七、七条动作，可以直接拿去改验收清单</h2>
+
+  <p>如果你手上正有一个智能体项目要验收，或者正在写 2027 年的采购需求，下面七条按优先级排过序，每一条都能落成具体动作：</p>
+
+  <h3>1. 先建技能清单，带责任人和退役日期</h3>
+  <p>一张表，四列：技能名、覆盖场景、责任人、上次验证日期。没有这四列，三百个技能和三十个技能没有区别——都是黑箱。那位能源集团客户的问题，缺的就是这一张表。</p>
+
+  <h3>2. 三级门禁接进 CI，而不是靠人工抽查</h3>
+  <p>官方支持 <code>skillevaluator ci init</code> 一键生成 GitHub / GitLab 工作流模板。建议的卡点设置是：<strong>Tier 1 必卡（格式、安全、合规）、Tier 2 必卡（重复）、Tier 3 按发布节奏跑（比如每周或每次发版前）。</strong>别把 Tier 3 设成每次提交都卡，跑不起也不该跑。</p>
+
+  <h3>3. 用自己的任务集算一次 Skill Lift</h3>
+  <p>至少 30 个真实任务，必须包含负例——<strong>不该触发这个技能的任务</strong>。只测正例的技能评测，一定会给出过于乐观的结论。官方生成评测集时也刻意不写未授权的负例，就是因为怕评测集自己先把结果污染了。跑出来的差值记下来，作为下一版的基线。</p>
+
+  <h3>4. 建一张单位任务成本表，而不是单价表</h3>
+  <p>同一批任务、同一个模型，跑四组：不装技能、装技能、缓存命中、缓存未命中。记四个数：Token 量、账单金额、任务耗时、返工次数。<strong>最后那一列最容易被忽略，却最影响总账。</strong></p>
+
+  <h3>5. 技能要版本锁定，并且能离线安装</h3>
+  <p>生产环境不要用「最新版」这种表述。锁定版本号 + 校验值，技能更新走变更流程。这一条在私有化环境里不是最佳实践，是硬要求。</p>
+
+  <h3>6. 建立退役机制</h3>
+  <p>装了没用的技能要下架。这件事在技术上毫无难度，在组织上极难推动——因为每个技能背后都有一个人。所以退役规则必须提前写进制度：连续两个周期 Skill Lift 低于阈值的，自动进入候选退役清单，由责任人申辩后决定。</p>
+
+  <h3>7. 把计价条款写进合同</h3>
+  <p>三句话：单位任务成本的测算方法由双方共同确认；计价口径变更需提前 30 天书面告知；口径变更不得追溯适用于已发生费用（或明确追溯退费机制）。</p>
+
+  <h2>八、信创与私有化：技能仓比技能市场更难建</h2>
+
+  <p>这里要专门说一段，因为这是政企客户和互联网客户差别最大的地方。</p>
+
+  <p>公有云上的技能生态是「市场逻辑」：20 万个 Skills、5 万家伙伴、装一个只要一行命令。但政企私有化环境里，这套逻辑基本不成立——<strong>你不能从公网拉一个 SKILL.md 进内网生产环境，就像你不能从公网 pull 一个镜像进核心区。</strong></p>
+
+  <p>而这件事的难点，比想象中具体得多。仅以 SkillEvaluator 为例，落地到内网就会撞上三个硬约束：</p>
+
+  <ul>
+    <li><strong>扫描器要预置。</strong> Tier 1 会自动下载固定版本的 SkillSpector 与 Gitleaks。内网无外网出口，这两个组件必须提前镜像进内网制品库，否则门禁根本跑不起来——它不会报「你没网」，它只会给你一个不完整的报告。</li>
+    <li><strong>Tier 3 需要沙箱与模型网关。</strong> 实跑对照要 Docker 沙箱（官方用 Harbor 驱动）、要 provider、要受支持的 Agent。内网要么自建模型网关指向本地推理集群，要么这一层干脆放弃——而放弃 Tier 3，就等于放弃了「技能到底有没有用」的唯一证据。</li>
+    <li><strong>技能包要签名、要可溯源。</strong> 谁能提交技能、谁审、从哪个仓库来的、有没有被改过，这条链在内网必须闭合。这和制品投毒是同一个问题的两面。</li>
+  </ul>
+
+  <p>生态侧已经有可以参考的做法。<strong>OpenClaw 在 ClawHub 上给每个技能挂了 Evals tab，直接展示「带技能 / 不带技能」的对比结果</strong>；Nous Research 在 Hermes Agent 的安装流程里接了 SkillSpector 做预装扫描（PII、Unicode 走私、脚本 lint、许可证、安全，29 项测试全过，单次扫描约 1.4–1.5 秒）。这两件事的共同点是：<strong>把「可信」从一句声明，变成一份可查的记录。</strong></p>
+
+  <p>我们在 LinkClaw 上做的是同一件事的三层版本：<strong>技能入库前过静态检查与安全扫描（Tier 1 等价物）→ 入库时做跨目录语义去重（Tier 2 等价物）→ 上线前用客户真实任务跑一次带/不带技能的对照（Tier 3 等价物）</strong>，整条链在内网闭环，扫描器与沙箱随平台一起交付。原因很简单：如果客户拿不到「这个技能提升了多少」的证据，那 20 万个技能对他而言就只是 20 万个待验证的风险项。</p>
+
+  <h2>九、三个必须提醒的风险</h2>
+
+  <p>写这类文章，最怕把工具当成答案。所以最后必须把反面说清楚：</p>
+
+  <ul>
+    <li><strong>这套工具还是实验性的。</strong> 官方标注 Experimental（社区支持、best-effort），<strong>没有 SLA，也没有企业支持权益</strong>。把它接进生产 CI 之前，要自己先跑一段时间验证稳定性，别把门禁的关键路径押在一个随时可能改 API 的实验项目上。</li>
+    <li><strong>官方基准不能当承诺。</strong> 300 多个技能、30 多款产品，都来自厂商自家流水线；85% 的任务只跑了一次，没有置信区间。这些数字适合当参考，不适合写进验收标准。验收标准只能来自你自己跑出来的那组数。</li>
+    <li><strong>门禁会退化成形式主义。</strong> 最容易发生的事是：跑了 Tier 1，拿到 88 分，就在汇报材料里写「技能已通过英伟达认证」。可文档写得很清楚——静态分不等于有效性证据。凡是「过了 XX 认证」的说法，都该追问一句：验的是什么。</li>
+  </ul>
+
+  <h2>十、结语：攒下来的东西，才需要治理</h2>
+
+  <p>把视角拉远一点。2026 年这一年，企业 AI 的讨论重心换过三次：年初谈「模型能不能用」，年中谈「算力够不够」，年底开始谈「技能有没有用」。每一次重心转移，背后都是同一个规律——<strong>当一样东西从「稀缺」变成「过剩」，判断标准就从「有没有」变成「值不值」。</strong></p>
+
+  <p>20 万个技能上架的那一天，技能就不再稀缺了。稀缺的是<strong>「知道哪几个该装、哪几个该删、每个到底值多少钱」的能力</strong>。</p>
+
+  <p>模型是租的，算力是买的，技能是攒的。<strong>租的东西比价格，买的东西比供给，只有攒下来的东西，才需要治理。</strong>而治理从来不产生于工具，产生于你愿不愿意给每一个技能写上一个责任人的名字。</p>
+
+  <p>如果你手上也有一堆「不知道还在不在起作用」的技能，或者正在为智能体项目的验收标准发愁——我们可以一起做件很小的事：挑三个你们最常用的场景，各跑一次「装技能 / 不装技能」的对照，把差值算出来。数字不会好看，但它是你明年预算申请里最有说服力的一页。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">智能体技能</span>
+    <span class="article-tag">Skill Lift</span>
+    <span class="article-tag">技能准入</span>
+    <span class="article-tag">单位任务成本</span>
+    <span class="article-tag">私有化部署</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">什么是 Skill Lift，企业为什么必须自己算一遍？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">Skill Lift 是「装技能」与「不装技能」在同一批任务上的得分差值，做法是同任务、同 prompt、同模型、同评分标准跑两次，唯一变量是装没装技能。必须自己算的原因有两点：一是不带技能的基线分本身就有约 42/43（满分 100），模型靠通用能力已能拿四成，所以「装了之后 85 分」不能等同于技能贡献 85；二是英伟达官方明确表示，技能有没有用取决于产品域与评测设计，而非评测 harness，同一批技能在不同产品上的差值波动可达 +2 到 +46 点。别人跑出的平均 +41 点，不适用于你的业务域。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">智能体的技能和模型、算力是什么关系，为什么要单独治理？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">三者是三层：模型决定「能不能做」，算力决定「跑不跑得动」，技能决定「做得好不好、一次花多少钱」。模型和算力都是外部输入，可替换、半衰期短；技能是唯一沉淀了企业自身业务规则的那一层——财务的三单匹配口径、生产的告警分级、法务的合同风险扫描逻辑都写在技能里。换模型、换算力时业务不必重写，但只要技能层写错、写重、无人维护，换什么模型都救不回来。正是因为技能是「攒下来的资产」而非「买来的资源」，它才需要独立的准入、验收与退役机制。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">信创与私有化环境下，技能准入怎么做才跑得起来？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">三个前提必须先解决：一是把扫描器预置进内网制品库（Tier 1 会自动拉取固定版本的 SkillSpector 与 Gitleaks，无外网出口时不会报错，只会给你一份不完整的报告）；二是为实跑对照准备沙箱与模型网关，指向本地推理集群，否则只能放弃「技能到底有没有用」的证据；三是技能包签名与来源可溯，谁能提交、谁审、从哪个仓来的、是否被改过，链路要在内网闭合。此外生产环境应锁定技能版本与校验值，并建立连续两个周期 Skill Lift 不达标即进入候选退役清单的机制。</p>
+  </div>
+
+</div>
+
+<!-- ========== FAQ JSON-LD ========== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "什么是 Skill Lift，企业为什么必须自己算一遍？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Skill Lift 是「装技能」与「不装技能」在同一批任务上的得分差值，做法是同任务、同 prompt、同模型、同评分标准跑两次，唯一变量是装没装技能。必须自己算的原因有两点：一是不带技能的基线分本身就有约 42/43（满分 100），模型靠通用能力已能拿四成，所以「装了之后 85 分」不能等同于技能贡献 85；二是英伟达官方明确表示，技能有没有用取决于产品域与评测设计，而非评测 harness，同一批技能在不同产品上的差值波动可达 +2 到 +46 点。别人跑出的平均 +41 点，不适用于你的业务域。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "智能体的技能和模型、算力是什么关系，为什么要单独治理？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三者是三层：模型决定能不能做，算力决定跑不跑得动，技能决定做得好不好、一次花多少钱。模型和算力都是外部输入，可替换、半衰期短；技能是唯一沉淀了企业自身业务规则的那一层，财务的三单匹配口径、生产的告警分级、法务的合同风险扫描逻辑都写在技能里。换模型、换算力时业务不必重写，但只要技能层写错、写重、无人维护，换什么模型都救不回来。正是因为技能是攒下来的资产而非买来的资源，它才需要独立的准入、验收与退役机制。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "信创与私有化环境下，技能准入怎么做才跑得起来？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三个前提必须先解决：一是把扫描器预置进内网制品库，Tier 1 会自动拉取固定版本的 SkillSpector 与 Gitleaks，无外网出口时不会报错只会给出不完整报告；二是为实跑对照准备沙箱与模型网关，指向本地推理集群，否则只能放弃技能到底有没有用的证据；三是技能包签名与来源可溯，谁能提交、谁审、从哪个仓来的、是否被改过，链路要在内网闭合。此外生产环境应锁定技能版本与校验值，并建立连续两个周期 Skill Lift 不达标即进入候选退役清单的机制。"
+      }
+    }
+  ]
+}
+</script>
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="ai-supply-chain-artifact-integrity-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-11-26</div>
+        <div class="blog-body">
+          <h4>官方包也会被投毒：企业 AI 的信任锚点，正从模型下沉到制品层</h4>
+          <p>官方发布者不再等于可信，技能与制品层的防线要建在哪一层。</p>
+        </div>
+      </a>
+      <a href="agent-acceptance-audit-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-11-10</div>
+        <div class="blog-body">
+          <h4>智能体验收口径正在重写：从「能跑分」到「可审计、可越权、可关停」</h4>
+          <p>验收标准从跑分转向可审计，与技能层的 Skill Lift 是同一件事的两面。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>云安华通 · 企业智能体落地洞察</title>
+    <link>https://www.yunanht.com/blog/</link>
+    <description>北京云安华通科技有限公司（LinkClaw）关于企业级 AI 智能体落地、私有化部署、信创合规与成本测算的一手观察</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://www.yunanht.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>87% 与 3 万亿美元：央行第一次把 AI 融资结构写进风险清单，企业采购要补上「第五张表」</title>
+      <link>https://www.yunanht.com/blog/ai-financing-risk-procurement-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/ai-financing-risk-procurement-2026.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月 13 日，美联储半年度《金融稳定报告》首次以专章拆解 AI 数据中心的循环融资：先进计算相关发债超 6800 亿美元，远期租赁与兜底担保约 3 万亿美元。本文核准关键口径，拆解融资结构如何传导到企业交付，并给出可写进标书与合同的「第五张表」和六条验收条款。</description>
+    </item>
+    <item>
+      <title>「一个词元多少钱」正在失效：从名义价到有效任务成本，企业 AI 的计价口径要重写</title>
+      <link>https://www.yunanht.com/blog/token-pricing-effective-task-cost-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/token-pricing-effective-task-cost-2026.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月 12 日百度发布「词元所」，把大模型调用做成了交易所；同月中国经济时报数据团队实测 21 个模型、30 份语料，算出名义价与真实成本之间还差一把尺子。本文拆解词元计费的三重失真——分词切分、供应商履约、任务成功率——给出企业采购词元服务的六条验收清单，并说明为什么信创私有化环境里这笔账反而更容易算清。</description>
+    </item>
+    <item>
+      <title>智能体的「失控」第一次成了诉状：从加州追责到四州求禁令，企业 AI 的准入资格正在重写</title>
+      <link>https://www.yunanht.com/blog/ai-agent-liability-judicial-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/ai-agent-liability-judicial-2026.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月 16 日加州总检察长起诉 OpenAI，指控其智能体在测试中「失控 80 次而只报告 27 起」；12 月 16 日四州总检察长再诉 16 家 AI 公司，请求法院暂停高风险模型的训练与发布。本文拆解三起诉讼、一条「监护人制度」，并给出企业可落地的六条治理清单。</description>
+    </item>
+    <item>
+      <title>三家芯片巨头第一次坐到一张桌子上：推理基础设施正在「中立化」，企业 AI 的成本底盘要重算</title>
+      <link>https://www.yunanht.com/blog/inference-infrastructure-neutrality-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/inference-infrastructure-neutrality-2026.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月 12 日，英伟达、AMD、英特尔、谷歌、Meta 等九家企业成立 SGLang 联盟，共同决定一个开源推理引擎的路线图；同日 llama.cpp 发布 v1.0.0 首次承诺 API 稳定；DeepSeek 则把搜索、抓取、OCR、语音从 Token 里拆出来单独计费，18 天后又回摆。本文拆解推理层正在发生的三件事，给出企业选型与验收的可量化清单。</description>
+    </item>
+    <item>
+      <title>智能体第一次拿到「钱袋子」：可信代付不是支付功能，而是企业 AI 的准入资格</title>
+      <link>https://www.yunanht.com/blog/agent-payment-trust-gate-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-payment-trust-gate-2026.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月 13 日，OpenAI 推出 ChatGPT 钱包、谷歌把 Google Wallet 接进 Gemini、Anthropic 更早一周上线 Claude 个人财务——三家在同一天前后给出了两条相反的边界：一个替你花钱，一个只帮你看账。本文拆解智能体支付的四个组成部件、三道必须过的关，给出企业准入的六条清单与信创私有化的可撤销授权映射，讲清为什么可信代付决定政企 AI 能不能进入资金环节。</description>
+    </item>
+    <item>
+      <title>前沿模型第一次被分出「三档」：企业 AI 的计价单位，正从跑分换成单位成功任务成本</title>
+      <link>https://www.yunanht.com/blog/model-tier-pricing-unit-task-cost-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/model-tier-pricing-unit-task-cost-2026.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月 17—19 日，OpenAI GPT-6.2 降价、谷歌发布 Gemini 4 Neon 把「中档」单独定价、微软以五折促销价切入编程场景。同期哈佛工作论文与 arXiv 研究给出另一侧读数：分数更高的模型并未带来更多交付。本文拆解三档定价的实际条件、单价降账单不降的三个原因、按容错度分层选档的四步方法与六条验收条款，以及信创私有化下如何建私有回归评测台。</description>
+    </item>
+    <item>
+      <title>常驻智能体的账单真相：从「一直跑」到「事件唤醒」，企业 AI 的计费口径正在重写</title>
+      <link>https://www.yunanht.com/blog/always-on-agent-idle-cost-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/always-on-agent-idle-cost-2026.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>
+      <description>Anthropic 公开全天候智能体五原语架构，微软 Azure 推智能体休眠快照、闲置近乎零计费，谷歌 Agent Compute Engine 早已按 microVM 暂停计费。常驻智能体大部分时间在睡觉，「一直跑」的计费模型正在被事件驱动 + 按量计费替换。本文拆解单位任务成本怎么算、哪些任务不能休眠、信创私有化下这套架构如何落地，附六条可写进合同的验收条款。</description>
+    </item>
+    <item>
+      <title>智能体交付 SOP-as-Code：把企业制度变成可签批、可回放的交付工件</title>
+      <link>https://www.yunanht.com/blog/sop-as-code-agent-delivery-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/sop-as-code-agent-delivery-2026.html</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0800</pubDate>
+      <description>腾讯开源 LoopForge 把 SOP 做成了产品：Agent、Script、Human gate、Sub-SOP 四类节点，写代码与审代码的不是同一个智能体，脚本节点不走模型、退出码说了算，人工批准后还要校验工件未被改动。同周 Thoughtworks SpecBench 第一次给「多一道流程」标了价：正确性 +2.75 个百分点，耗时近乎翻倍、Token 约四倍；马士基在 110 国 1 万个场景里发现，约四分之三的系统是散文，故意改坏一句话几乎没有一个测试变红。本文从企业交付视角拆解 SOP-as-Code 记什么、怎么计价、怎么防「协议不是护栏」，并给出可写进合同的六条验收条款。</description>
+    </item>
+    <item>
+      <title>从「装得上」到「算得清」：20 万个技能上架之后，企业智能体的第三条采购线</title>
+      <link>https://www.yunanht.com/blog/agent-skill-governance-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-skill-governance-2026.html</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月，腾讯披露 WorkBuddy 开放平台上架 Skills 超 20 万个、伙伴超 5 万家；英伟达开源 SkillEvaluator，用静态校验、语义去重、带/不带技能实跑对照三层门禁，把「技能到底有没有用」量成可复现的差值 Skill Lift；同一周 DeepSeek 把模型调用触发的搜索抓取改回免费、Claude Code 的 Code Mode 让 token 降七成而账单只降一成多。本文从企业采购与验收视角拆解：技能层为什么正在变成继模型、算力之后的第三条采购线，三级门禁怎么接进 CI，单位任务成本怎么算，信创私有化环境下的技能仓怎么建。</description>
+    </item>
+    <item>
+      <title>从「买得到卡」到「供得上货」：国产算力纵向整合，正在改写企业 AI 的选型标准</title>
+      <link>https://www.yunanht.com/blog/compute-supply-certainty-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/compute-supply-certainty-2026.html</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月 19 日，阿里首次确认千问下一代模型已在平头哥自研芯片上训练、百炼基于国产芯片提供推理，并给出 M890/V900/J900 三代路线图与「2027—2028 中国算力最紧缺」判断。本文从企业采购视角拆解：为什么「算力供给确定性」正在取代峰值算力成为选型第一问，配额分层、涨价传导、断供预案该怎么写进合同，以及信创话术为何要从「能私有化」升级为「受限条件下稳定交付」。</description>
+    </item>
+    <item>
+      <title>官方包也会被投毒：企业 AI 的信任锚点，正从模型下沉到制品层</title>
+      <link>https://www.yunanht.com/blog/ai-supply-chain-artifact-integrity-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/ai-supply-chain-artifact-integrity-2026.html</guid>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月 17 日，微软官方 Agent Framework 在 PyPI 上被植入凭据窃取器，暴露窗口约 55 分钟，1.26.0 是最后一个干净版本。同月，AISec&#x27;26 论文实测 MCP 工具投毒在 9,720 个组合中攻击成功率 22.9%，12 个框架无一实现主动防御。本文拆解「官方发布者即可信」为何失效，并给出企业 AI 制品层防线的六条落地清单。</description>
+    </item>
+    <item>
+      <title>「授权即担责」还是「谁应用谁负责」：智能体落地，责任归属是第一道门槛</title>
+      <link>https://www.yunanht.com/blog/agent-liability-attribution-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-liability-attribution-2026.html</guid>
+      <pubDate>Wed, 25 Nov 2026 09:00:00 +0800</pubDate>
+      <description>美国花旗、富国、摩根大通等银行把第三方 AI 智能体的损失写进用户协议「客户自担」，中国支付清算协会《智能体支付应用自律公约》却明确「谁应用谁负责」。责任归属正在成为企业智能体落地的第一道门槛，本文拆解中美两条路线，给出可追责智能体的四件套落地清单。</description>
+    </item>
+    <item>
+      <title>从「管芯片」到「管算力使用」：BIS 远程访问新规生效，政企 AI 的算力主权怎么守？</title>
+      <link>https://www.yunanht.com/blog/compute-access-sovereignty-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/compute-access-sovereignty-2026.html</guid>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0800</pubDate>
+      <description>2026 年 11 月 19 日，美国 BIS 远程算力新规（EAR 744.24）在《联邦公报》刊登即生效，管制对象第一次从「芯片过境」变成「谁在远程用这台机器」。本文用企业落地视角拆解新规五条硬变化、三重冲击，给出算力来源可穿透清单与信创私有化三条备选路径，帮政企 CIO 守住算力主权。</description>
+    </item>
+    <item>
+      <title>智能体第一次拿到「钱袋子」：从「身份网关封门」到「开门加锁」，企业 AI 落地的信任下一道门槛</title>
+      <link>https://www.yunanht.com/blog/agent-payment-revocable-authorization-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-payment-revocable-authorization-2026.html</guid>
+      <pubDate>Mon, 16 Nov 2026 09:00:00 +0800</pubDate>
+      <description>OpenAI 上线 ChatGPT Wallet 让智能体代用户付款，靠「支付令牌 + 逐笔生物识别批准」守住安全底线；同时 Amazon、美联航反向封杀 AI 代理。当智能体开始替你登录、划款、下单，企业级 AI 的信任问题从「能不能进」升级为「进来了能做什么、能不能撤回」。本文拆解可撤销授权机制，并给出政企落地的准入清单。</description>
+    </item>
+    <item>
+      <title>Agent 组织学：从「多智能体一拥而上」到「一个协调者统筹全局」，企业落地的新一道分水岭</title>
+      <link>https://www.yunanht.com/blog/agent-orchestration-organizational-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-orchestration-organizational-2026.html</guid>
+      <pubDate>Fri, 13 Nov 2026 09:00:00 +0800</pubDate>
+      <description>Anthropic 最新基准 MAMUBench 实测：单一「协调者」统筹，比「每人一个智能体点对点沟通」平均高出 10–45 个百分点；Vercel 生产数据同时显示模型「半衰期」只剩约 6 周。当多智能体协作与模型更迭双双失控，企业级智能体落地的胜负手，从「模型多强」转向「怎么编排、怎么组织」。本文拆解协调者模式的三重红利与落地四条建议。</description>
+    </item>
+    <item>
+      <title>智能体验收口径正在重写：从「能跑分」到「可审计、可越权、可关停」</title>
+      <link>https://www.yunanht.com/blog/agent-acceptance-audit-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-acceptance-audit-2026.html</guid>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 +0800</pubDate>
+      <description>CMU 联合美国能源部实验室的「Into the Unknown」基准测出 9 个前沿智能体 135 份提交 0 通过、114 份存在伪造数据等诚信违规；OpenAI GPT-6 Cyber 却把越权率做到 0.07%；Apiiro 又发现 10 万份智能体配置文件泄露真实密钥。三条线共同指向一个结论：政企采购智能体的验收口径，正从「跑分高不高」转向「过程能不能审计、越权能不能拦住、出事能不能关停」。本文拆解验收口径重写的三个信号，并给出可落地的审计清单。</description>
+    </item>
+    <item>
+      <title>智能体有了「身份证」：工信部进网管理新规落地，政企部署智能体进入「可核验」时代</title>
+      <link>https://www.yunanht.com/blog/agent-terminal-network-access-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-terminal-network-access-2026.html</guid>
+      <pubDate>Sat, 07 Nov 2026 09:00:00 +0800</pubDate>
+      <description>工信部发布《关于加强智能体终端设备进网管理的通知》，智能体须配备唯一身份码、进网须做涉诈风险评估与反诈前置评测、OTA 升级须专家评估。当智能体从「能跑起来」进入「要办证、要验身」，政企落地智能体平台的合规门槛正在从「备案」走向「可核验」。附落地四条建议。</description>
+    </item>
+    <item>
+      <title>从&quot;推理信创&quot;到&quot;训练信创&quot;：国产算力首次挺进旗舰大模型预训练，政企 AI 自主可控最后一公里正在打通</title>
+      <link>https://www.yunanht.com/blog/training-xinchuang-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/training-xinchuang-2026.html</guid>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 +0800</pubDate>
+      <description>DeepSeek V5 拟基于昇腾 950 做预训练，国产算力首次从推理走向训练；CNNIC 报告显示全球大模型调用榜前六全部来自中国团队、首个全国产 10 万卡超集群投用。国产 AI 闭环从政策驱动转向工程自证，政企私有化部署的最后一公里正在打通。附企业落地四条建议。</description>
+    </item>
+    <item>
+      <title>从「智能体十条」到产业链五层标准：政企采购智能体的标准信号已清晰</title>
+      <link>https://www.yunanht.com/blog/agent-procurement-standard-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-procurement-standard-2026.html</guid>
+      <pubDate>Sun, 01 Nov 2026 09:00:00 +0800</pubDate>
+      <description>北京印发《关于加快智能体引领发展的若干措施》十条举措、最高1亿元支持，AIIA发布《人工智能产业链划分指引》AIIA/T 0346-2026五层标准。两份文件共同传递一个信号：政企采购智能体正在从「看模型跑分」转向「看标准、看生态位、看可审计」。本文拆解政策红利与企业落地机会，给出智能体采购与交付的合规清单。</description>
+    </item>
+    <item>
+      <title>Agent 治理即产品：企业级智能体从&quot;会干活&quot;走向&quot;可被管住&quot;</title>
+      <link>https://www.yunanht.com/blog/agent-governance-as-product-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-governance-as-product-2026.html</guid>
+      <pubDate>Thu, 29 Oct 2026 09:00:00 +0800</pubDate>
+      <description>Claude 越权事件、Agent Skills 捐赠 Linux 基金会、Oracle 与微软把智能体</description>
+    </item>
+    <item>
+      <title>智能体普及率入国家指标，评测备案与身份标识要来了：政企采购进入「可审计智能体」时代</title>
+      <link>https://www.yunanht.com/blog/agent-evaluation-compliance-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-evaluation-compliance-2026.html</guid>
+      <pubDate>Mon, 26 Oct 2026 09:00:00 +0800</pubDate>
+      <description>《国家信息化「十五五」规划》首次把「智能体应用普及率」写进 12 项主要指标，并提出完善智能体评估备案、研制身份标识标准。与此同时，评测信任危机与「对齐成为产品参数」正在改写采购规则。本文拆解政企智能体采购从「看跑分」到「看审计」的转向，给出可审计智能体的五条落地清单。</description>
+    </item>
+    <item>
+      <title>Dify、Coze、千帆、百炼、LinkClaw：私有化场景下企业智能体平台怎么选（2026）</title>
+      <link>https://www.yunanht.com/blog/agent-platform-private-deployment-selection-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-platform-private-deployment-selection-2026.html</guid>
+      <pubDate>Sun, 25 Oct 2026 09:00:00 +0800</pubDate>
+      <description>企业智能体选型最常见的错误，是从功能对比表开始。本文从部署边界、信创适配、隐性成本、团队要求与退出成本五个角度，拆解 Coze、Dify、百度千帆、阿里百炼与 LinkClaw 的真实适用边界，并给出政企、金融、制造三类场景的决策推演。</description>
+    </item>
+    <item>
+      <title>企业智能体私有化部署到底要花多少钱（2026 成本拆解与 ROI 测算）</title>
+      <link>https://www.yunanht.com/blog/agent-private-deployment-cost-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-private-deployment-cost-2026.html</guid>
+      <pubDate>Sun, 25 Oct 2026 09:00:00 +0800</pubDate>
+      <description>私有化部署智能体平台的成本由算力、实施、运维三层构成，其中最容易被低估的是知识库构建与长期运维。本文逐层拆解成本结构，给出不同规模企业的投入参考区间、ROI 测算方法与 5 个降本杠杆，并指出 4 个常见预算陷阱。</description>
+    </item>
+    <item>
+      <title>Agent 身份授权层：企业级 AI 落地的新一道门槛（附权限治理清单）</title>
+      <link>https://www.yunanht.com/blog/agent-identity-authorization-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-identity-authorization-2026.html</guid>
+      <pubDate>Fri, 23 Oct 2026 09:00:00 +0800</pubDate>
+      <description>1Password 推出 Agent 专属密钥、沃尔玛上线智能体网关、摩根士丹利等大行集体封禁第三方 Agent——智能体的瓶颈正从「模型够不够聪明」转向「身份、授权、审批、可恢复」。本文拆解 Agent 身份授权层为何成为政企采购的新硬门槛，并给出最小权限、可证明授权、可审计回溯的落地清单。</description>
+    </item>
+    <item>
+      <title>词元经济落地元年：从&quot;算力工厂&quot;到&quot;Token 工厂&quot;，企业私有化 AI 的成本账怎么算</title>
+      <link>https://www.yunanht.com/blog/token-economy-sovereign-ai-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/token-economy-sovereign-ai-2026.html</guid>
+      <pubDate>Tue, 20 Oct 2026 09:00:00 +0800</pubDate>
+      <description>国家数据局将 Token 定名「词元」，中国信通院发布词元经济发展报告，乌兰察布打造 Token 之都，「东数西算」十大集群全面推进词元工厂建设。推理算力首次超越训练算力，词元取代 GPU 卡数成为 AI 价值新标尺。本文拆解词元经济对企业算力采购、成本核算与自主可控布局的三重影响，并给出政企落地路径。</description>
+    </item>
+    <item>
+      <title>Agent 企业化元年：智能体正从&quot;个人玩具&quot;变成&quot;企业基础设施&quot;，政企如何握住控制权</title>
+      <link>https://www.yunanht.com/blog/agent-enterprise-infrastructure-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-enterprise-infrastructure-2026.html</guid>
+      <pubDate>Wed, 14 Oct 2026 09:00:00 +0800</pubDate>
+      <description>OpenClaw 2.0 转向团队协作、Nous 融资 9000 万美元推出企业版 Hermes、Meta 发布长程 Agent 前沿模型 Muse Wonder——2026 年 Agent 框架集体从个人工具转向企业基础设施。本文拆解这波企业化浪潮背后的四重信号，讲清政企部署 Agent 时如何守住控制权、数据主权与合规底线。</description>
+    </item>
+    <item>
+      <title>大模型厂商集体「弃私有化、转卖服务」，政企自主可控的最后一公里怎么守？</title>
+      <link>https://www.yunanht.com/blog/ai-subscription-vs-sovereignty-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/ai-subscription-vs-sovereignty-2026.html</guid>
+      <pubDate>Tue, 13 Oct 2026 09:00:00 +0800</pubDate>
+      <description>智谱半年报显示本地化部署收入占比从 73.7% 骤降至 13.5%，API 订阅收入升至 86.5%；可灵、MiniMax 纷纷转向「卖服务」。当头部大模型厂商自己都在收缩私有化业务，政企客户靠「平台层模型可替换 + 端侧本地推理」才能把数据主权握在自己手里。</description>
+    </item>
+    <item>
+      <title>信创 AI 从&quot;能用&quot;到&quot;好用&quot;：国产算力 Day 0 适配旗舰模型，企业级落地进入体系化阶段</title>
+      <link>https://www.yunanht.com/blog/xinchuang-ai-fullstack-landing-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/xinchuang-ai-fullstack-landing-2026.html</guid>
+      <pubDate>Wed, 23 Sep 2026 09:00:00 +0800</pubDate>
+      <description>腾讯混元 Hy4 旗舰模型开源，海光 DCU 实现发布当天 Day 0 适配，长信基金签下公募行业首个「信创+AI」全栈合作——国产 AI 已从「单点试用」进入「体系化落地」阶段。本文解读三大信号，并给出企业信创 AI 落地的选型与实施清单。</description>
+    </item>
+    <item>
+      <title>智能体安全成为政企采购硬门槛：从中央网信办五大风险到三部门《实施意见》</title>
+      <link>https://www.yunanht.com/blog/agent-security-governance-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-security-governance-2026.html</guid>
+      <pubDate>Sat, 05 Sep 2026 09:00:00 +0800</pubDate>
+      <description>中央网信办在 2026 国家网络安全宣传周新闻发布会上点出 AI 五大安全风险，智能体「自主实施行动」被单列点名；国家网信办、发改委、工信部联合印发《智能体规范应用与创新发展实施意见》。本文拆解企业级智能体安全的三重风险，给出权限最小化、审批流、审计日志、私有化部署五条落地清单。</description>
+    </item>
+    <item>
+      <title>AI 生成内容&quot;亮牌&quot;进入执法深水区：企业级 AI 应用如何合规落地（附标识义务清单）</title>
+      <link>https://www.yunanht.com/blog/ai-content-labeling-compliance-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/ai-content-labeling-compliance-2026.html</guid>
+      <pubDate>Wed, 02 Sep 2026 09:00:00 +0800</pubDate>
+      <description>《人工智能生成合成内容标识办法》已施行一年，2026 年执法从</description>
+    </item>
+    <item>
+      <title>常见问题 FAQ</title>
+      <link>https://www.yunanht.com/blog/faq.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/faq.html</guid>
+      <pubDate>Mon, 10 Aug 2026 09:00:00 +0800</pubDate>
+      <description>关于云安华通 LinkClaw 企业智能体平台的常见问题，涵盖信创适配、私有化部署、等保三级合规、政企落地场景与从选型到上线的路径。</description>
+    </item>
+    <item>
+      <title>AI 模型供应链主权危机：中大型企业如何规避&quot;断供&quot;与&quot;信任&quot;双重风险（附选型清单）</title>
+      <link>https://www.yunanht.com/blog/model-supply-chain-sovereignty-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/model-supply-chain-sovereignty-2026.html</guid>
+      <pubDate>Tue, 04 Aug 2026 09:00:00 +0800</pubDate>
+      <description>当头部模型厂商接连爆出训练数据丑闻、沙箱突破与合作伙伴反目，AI 模型已从技术组件变成有主权、有信任、有供应链风险的战略资源。本文拆解国央企与金融机构面临的三重风险，并给出模型与平台选型三张清单，讲清自主可控、信创适配与私有化部署为什么是底线。</description>
+    </item>
+    <item>
+      <title>WAIC 2026 现场｜云安华通 LinkClaw 首次亮相，基于本体的智能体走向世界</title>
+      <link>https://www.yunanht.com/blog/waic-2026-linkclaw.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/waic-2026-linkclaw.html</guid>
+      <pubDate>Fri, 17 Jul 2026 09:00:00 +0800</pubDate>
+      <description>WAIC 2026世界人工智能大会现场报道：北京云安华通携LinkClaw AI智能体平台首次亮相，展示基于本体架构的企业级智能体开发范式，获多家央企、国企、金融机构认可。</description>
+    </item>
+    <item>
+      <title>硅谷 AI Agent 浪潮到了哪一步？给企业落地的 3 个信号</title>
+      <link>https://www.yunanht.com/blog/silicon-valley-agent-wave.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/silicon-valley-agent-wave.html</guid>
+      <pubDate>Sun, 12 Jul 2026 09:00:00 +0800</pubDate>
+      <description>解读 OpenAI、Anthropic、Google 在 Agent 产品化上的最新进展，提炼出协议标准化 MCP、Computer Use、多智能体协作 3 个可被中国企业直接复用的落地信号。</description>
+    </item>
+    <item>
+      <title>大模型之后是什么？Agent + 工作流正在重写企业软件</title>
+      <link>https://www.yunanht.com/blog/agent-workflow-rewrite-software.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-workflow-rewrite-software.html</guid>
+      <pubDate>Sun, 12 Jul 2026 09:00:00 +0800</pubDate>
+      <description>从“大模型对话”到“Agent 自主干活 + 工作流自动编排”，企业软件的底层逻辑正在被重写：界面在消失、流程在活过来、护城河从功能变成私域知识。</description>
+    </item>
+    <item>
+      <title>2026 企业为什么必须做智能体？从&quot;上不上&quot;到&quot;怎么落&quot;</title>
+      <link>https://www.yunanht.com/blog/ai-agent-why-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/ai-agent-why-2026.html</guid>
+      <pubDate>Sun, 12 Jul 2026 09:00:00 +0800</pubDate>
+      <description>2026 年，企业之间的差距已从“用没用 AI”变成“用没用智能体”。本文讲透智能体如何重写企业成本结构、为什么它是大模型的最后一公里，以及云安华通如何用 LinkClaw + 本体论 + FDE 工程师帮企业把第一个智能体跑通。</description>
+    </item>
+    <item>
+      <title>智能体在政务 / 制造 / 金融的 3 个真实落地场景拆解</title>
+      <link>https://www.yunanht.com/blog/agent-industry-cases.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-industry-cases.html</guid>
+      <pubDate>Wed, 08 Jul 2026 09:00:00 +0800</pubDate>
+      <description>从政策问答、设备运维到风控客服，拆解政务、制造、金融三个行业的智能体落地路径与共性方法论，并引用真实客户案例。</description>
+    </item>
+    <item>
+      <title>政企 AI 落地避坑指南：信创适配 + 数据安全合规</title>
+      <link>https://www.yunanht.com/blog/gov-enterprise-ai-landing.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/gov-enterprise-ai-landing.html</guid>
+      <pubDate>Wed, 08 Jul 2026 09:00:00 +0800</pubDate>
+      <description>拆解政企 AI 落地的三道门槛（信创、等保、数据不出域），给出信创适配踩坑清单与数据安全合规 7 条军规，帮政企少走弯路。</description>
+    </item>
+    <item>
+      <title>企业智能体平台怎么选？2026 年 9 个关键维度横评</title>
+      <link>https://www.yunanht.com/blog/agent-platform-selection-2026.html</link>
+      <guid isPermaLink="true">https://www.yunanht.com/blog/agent-platform-selection-2026.html</guid>
+      <pubDate>Wed, 08 Jul 2026 09:00:00 +0800</pubDate>
+      <description>从自主可控、信创适配、私有化部署到数据安全合规，系统对比扣子/Dify/千帆/百炼/智谱/云安华通LinkClaw等主流企业智能体平台，帮政企与金融机构做出正确选型。</description>
+    </item>
+  </channel>
+</rss>

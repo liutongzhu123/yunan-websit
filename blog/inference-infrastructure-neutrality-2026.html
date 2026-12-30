@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三家芯片巨头第一次坐到一张桌子上：推理基础设施正在「中立化」，企业 AI 的成本底盘要重算 | 云安华通</title>
+  <meta name="description" content="2026 年 11 月 12 日，英伟达、AMD、英特尔、谷歌、Meta 等九家企业成立 SGLang 联盟，共同决定一个开源推理引擎的路线图；同日 llama.cpp 发布 v1.0.0 首次承诺 API 稳定；DeepSeek 则把搜索、抓取、OCR、语音从 Token 里拆出来单独计费，18 天后又回摆。本文拆解推理层正在发生的三件事，给出企业选型与验收的可量化清单。">
+  <meta name="keywords" content="推理基础设施,推理引擎,SGLang联盟,工具调用计费,推理成本,信创私有化,模型可迁移性,企业AI选型,LinkClaw">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="baidu-site-verification" content="codeva-zMXwNLltok">
+  <link rel="canonical" href="https://www.yunanht.com/blog/inference-infrastructure-neutrality-2026.html">
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "北京云安华通科技有限公司",
+  "alternateName": "云安华通",
+  "url": "https://www.yunanht.com",
+  "logo": "https://www.yunanht.com/assets/images/logo.png",
+  "description": "企业级AI智能体开发平台云安华通 LinkClaw与AI安全落地服务提供商，深耕国央企市场",
+  "telephone": "400-038-0805",
+  "email": "sales@yunanht.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "北京市海淀区银谷大厦809",
+    "addressLocality": "北京",
+    "addressRegion": "北京市",
+    "addressCountry": "CN"
+  },
+  "foundingDate": "2020"
+}
+  </script>
+
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "三家芯片巨头第一次坐到一张桌子上：推理基础设施正在「中立化」，企业 AI 的成本底盘要重算",
+  "description": "2026 年 11 月 12 日，英伟达、AMD、英特尔、谷歌、Meta 等九家企业成立 SGLang 联盟；同日 llama.cpp 发布 v1.0.0；DeepSeek 把搜索、抓取、OCR、语音从 Token 里拆出来单独计费。推理层的三件事，正在改写企业采购 AI 的计价单位与选型标准。",
+  "author": {"@type": "Organization", "name": "云安华通"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "云安华通",
+    "logo": {"@type": "ImageObject", "url": "https://www.yunanht.com/assets/images/logo.png"}
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.yunanht.com/blog/inference-infrastructure-neutrality-2026.html"}
+}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.yunanht.com/"},
+    {"@type": "ListItem", "position": 2, "name": "行业洞察", "item": "https://www.yunanht.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "推理基础设施正在中立化", "item": "https://www.yunanht.com/blog/inference-infrastructure-neutrality-2026.html"}
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/index.css">
+  <style>
+    .page-hero {
+      padding: 140px 0 50px;
+      text-align: center;
+      position: relative;
+    }
+    .page-hero .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .article-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .article-meta .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .article-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .article-content h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 48px 0 18px;
+      line-height: 1.3;
+    }
+    .article-content h2 .gradient-text { display: inline; }
+    .article-content h3 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 32px 0 12px;
+    }
+    .article-content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .article-content strong { color: var(--text-primary); font-weight: 700; }
+    .article-content a { color: var(--color-primary); text-decoration: none; border-bottom: 1px solid rgba(0,212,255,0.3); }
+    .article-content a:hover { border-bottom-color: var(--color-primary); }
+    .article-content ul, .article-content ol { list-style: none; margin: 0 0 22px; padding: 0; }
+    .article-content ul li, .article-content ol li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .article-content ul li::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--color-primary);
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-card);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 22px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+    .article-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 24px;
+      font-size: 14.5px;
+    }
+    .article-content table th,
+    .article-content table td {
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: left;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    .article-content table th {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .answer-capsule {
+      border-left: 4px solid var(--color-primary);
+      background: var(--color-primary-dim);
+      padding: 18px 22px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+    .answer-capsule strong { color: var(--color-primary); }
+    .article-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .article-tag {
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--color-primary); background: var(--color-primary-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+    }
+    .related-section { padding: 70px 0; background: var(--bg-secondary); }
+    .related-section .section-header { margin-bottom: 40px; }
+    @media (max-width: 768px) {
+      .page-hero { padding: 100px 0 40px; }
+    }
+  </style>
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "推理引擎选型，对我们企业的成本到底有多大影响？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "影响比大多数人以为的大得多。据德勤估算，2026 年推理将占全部 AI 算力的约三分之二（2025 年约一半）。同一个模型、同一张卡，换一个推理引擎，吞吐、首字延迟、KV 缓存命中率都可能差出几倍。SGLang 在共享前缀场景（多轮智能体、固定系统提示、结构化工具调用循环）下的第三方实测显示，吞吐约高 29%、首字延迟快约 4.5 倍。采购时把推理引擎当做独立选项评估，比只比模型单价更省。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SGLang 联盟的成立，和我们买模型买算力有什么关系？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "关系在于「可迁移性」第一次有了组织化的保障。联盟由 LMSYS 发起，创始成员包括英伟达、AMD、英特尔、谷歌、Meta、Thinking Machines Lab、Cloudflare、Modal 和 RadixArk 九家，明确把「分布式推理」「硬件优化」列入路线图。对采购方意味着：以后同一套模型换卡、换厂商，硬件适配的推进速度更快、标准化程度更高，跨厂商迁移的成本会下降。但要注意，技术决策权和代码合入权仍在 SGLang 维护者手里，成员不能直接拍板——这是中立的前提，也是它短期效果有限的原因。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "工具调用单独计费，企业该怎么算清自己的 AI 账单？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "把「单位结果成本」拆成三列：模型 Token 成本、工具调用成本、编排开销。DeepSeek 2026 年 11 月 13 日起把搜索、抓取、OCR、语音单独定价，11 月 18 日又把「模型调用时触发的服务端搜索与抓取」重新并回 Token 计费，但独立的 Search/Fetch API 仍按每千次 5 元收费。口径来回变，说明工具层定价还没定型。企业应在上线前把调用路径画清楚（走模型触发还是直接调接口），并把失败重试、峰谷时段、缓存命中都做成敏感性分析，而不是只看一张单价表。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/images/logo.png" alt="云安华通" class="logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">首页</a>
+      <a href="../products/linkclaw.html" class="nav-link">产品</a>
+      <a href="../services.html" class="nav-link">服务</a>
+      <a href="../cases.html" class="nav-link">案例</a>
+      <a href="index.html" class="nav-link active">洞察</a>
+      <a href="../about.html" class="nav-link">关于我们</a>
+      <a href="../contact.html" class="nav-link">联系我们</a>
+    </div>
+    <div class="nav-actions">
+      <a href="../contact.html" class="btn btn-primary btn-sm">预约咨询</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-badge">AI 趋势 × 企业落地</span>
+    <h1>三家芯片巨头第一次坐到一张桌子上：推理基础设施正在「中立化」，企业 AI 的成本底盘要重算</h1>
+    <div class="article-meta">
+      <span>2026-12-17</span>
+      <span class="dot"></span>
+      <span>阅读约 10 分钟</span>
+      <span class="dot"></span>
+      <span>云安华通研究院</span>
+    </div>
+  </div>
+</section>
+
+<article class="article-content">
+
+  <div class="answer-capsule">
+    <strong>直接回答：</strong>2026 年 11 月 12 日，英伟达、AMD、英特尔等九家企业成立 SGLang 联盟，首次把三家互为对手的芯片厂商放进同一个开源推理引擎的路线图会议；同日 llama.cpp 发布 v1.0.0 承诺 API 稳定；DeepSeek 把搜索、抓取、OCR、语音从 Token 里拆出来单独计费——<strong>企业选 AI 的计价单位，正在从「模型单价」下沉到「推理引擎 + 工具调用」这一层</strong>。
+  </div>
+
+  <p>过去两年，企业谈大模型采购，几乎只讨论一个问题：<strong>「哪家的模型更强、单价多少？」</strong></p>
+
+  <p>但从 2026 年 11 月初开始，这个问法开始不够用了。原因很简单：当模型的推理（inference）不只发生在厂商云上，而是越来越多地发生在企业自己的机房、自己的卡上时，<strong>「模型跑得多快、跑得多便宜」就不再由模型厂商说了算，而由推理引擎说了算。</strong></p>
+
+  <p>而推理引擎这一层，在 11 月 12 日这一天发生了三件相互印证的事：</p>
+
+  <ul>
+    <li><strong>一家联盟成立。</strong>非营利组织 LMSYS 在旧金山首届 SGLang Summit 上宣布成立 SGLang 联盟，创始成员包括英伟达、AMD、英特尔、谷歌、Meta、Thinking Machines Lab、Cloudflare、Modal 和 RadixArk——<strong>三家在 AI 加速器市场上正面竞争的芯片厂商，第一次签在同一份联合公告上</strong><sup>注 1</sup>。</li>
+    <li><strong>一个「稳定承诺」落地。</strong>llama.cpp 与底层张量引擎 ggml 同日发布 v1.0.0，结束三年半的滚动编号，<strong>首次承诺以主版本号发出 API / ABI 不兼容信号</strong><sup>注 2</sup>。</li>
+    <li><strong>一张新账单出现。</strong>DeepSeek 把原先只属于 App 的联网搜索、文件解析、语音等能力拆成可单独计价的接口，<strong>工具调用第一次被从 Token 里单独拎出来标价</strong><sup>注 3</sup>。</li>
+  </ul>
+
+  <p>三件事指向同一个方向：<strong>竞争与规则，正在从「模型层」下沉到「推理层」。</strong> 这对企业的意义，不是又多了一个技术名词，而是采购清单、成本模型和验收标准都要重写一遍。</p>
+
+  <p>这篇文章分五步：先把三件事的事实摊平，再拆解推理层为什么成了必争之地，然后讲清它对企业的成本账意味着什么，接着给出一份可以直接进标书的选型与验收清单，最后说清在信创与私有化环境里，这件事为什么反而更容易做扎实。</p>
+
+  <h2>一、三件事放在一起看，才看得清</h2>
+
+  <h3>1.1 SGLang 联盟：芯片对手坐上了同一张桌子</h3>
+
+  <p>据 LMSYS Org 官方公告，SGLang 联盟于 2026 年 11 月 12 日在旧金山 Fort Mason 举办的首届 SGLang Summit 开幕主题演讲上宣布成立<sup>注 1</sup>。创始成员为 <strong>NVIDIA、AMD、Intel、Google、Meta、Thinking Machines Lab、Cloudflare、Modal、RadixArk 九家</strong>——其中 Thinking Machines Lab 是公告在 11 月 16 日的更新中补入的，此前对外口径为八家。</p>
+
+  <p>这个名单里最值得琢磨的是前三家：<strong>英伟达、AMD、英特尔在 AI 加速器市场上互为直接对手，却坐到了同一张桌前。</strong> 它们共同维护的，是一个叫 SGLang 的开源推理引擎。</p>
+
+  <p>机制设计比名单更关键。按官方口径：</p>
+
+  <ul>
+    <li>每家创始成员<strong>指派一名技术代表</strong>，<strong>每年参加两次路线图会议</strong>；</li>
+    <li>贡献方式包括工程能力、部署反馈、测试资源或联合开发；</li>
+    <li>工作重点有四项：前沿模型支持、推理与多模态负载、分布式推理、硬件优化；</li>
+    <li>但<strong>技术决策与代码合入权，仍然保留在 SGLang 维护者手中</strong>，项目对整个社区保持开放<sup>注 1</sup>。</li>
+  </ul>
+
+  <p>最后一条是这套设计的精髓：<strong>让所有人都有发言权，但不让任何一家独断。</strong> 对一家芯片厂商来说，如果自家的卡不能在生产环境里高效跑主流开源推理引擎，「卖卡」这件事本身就缺乏说服力；与其各自打补丁，不如把需求集中到同一个社区，换一个更快的「适配节奏」。</p>
+
+  <p>联盟援引德勤的估算：<strong>2026 年推理预计将占全部 AI 算力的约三分之二，高于 2025 年的约一半</strong><sup>注 1</sup>。这个比例的意思是——算力的钱，大头已经从「训练一次」的资本开支，转向了「天天都要跑」的运营开支。谁能让这批算力跑得更快、更省，谁就握住了企业 AI 的长期成本曲线。</p>
+
+  <h3>1.2 llama.cpp v1.0.0：本地推理的「接口承诺」</h3>
+
+  <p>同一天，llama.cpp 与其底层张量引擎 ggml 发布 v1.0.0<sup>注 2</sup>。这不是一次「性能翻倍」式的升级，而是一次<strong>治理方式的升级</strong>：连续三年半、累计上万次滚动构建编号之后，项目第一次采用语义化版本（SemVer），并明确<strong>只有主版本号（MAJOR）上升，才代表公开 C API 或二进制接口（ABI）发生破坏性变更</strong>。</p>
+
+  <p>为什么要在意这件事？因为 llama.cpp 是大量<strong>本地 / 私有化部署场景</strong>的底层运行时——跑在笔记本、工作站甚至企业服务器上。过去上游一改接口，下游应用就得跟着改。有了语义化版本承诺，下游集成方终于可以把依赖「钉」在某个版本上，而不用每隔几周追着主干改。<strong>对企业来说，这意味着「本地推理」这条路线第一次有了可承诺的兼容性基础。</strong></p>
+
+  <h3>1.3 DeepSeek 的工具计费：把「能力」从 Token 里拆出来</h3>
+
+  <p>11 月 13 日晚，DeepSeek 宣布开放「全家桶应用 API」：在原有 API 中开启对应参数，即可获得联网搜索、深度思考搜索、文件输入、阅读链接、安全校验等对话能力，同时把 Search / Fetch / OCR / ASR / TTS 开放为可独立调用的接口<sup>注 3</sup>。</p>
+
+  <p>比功能更值得注意的是定价：<strong>除 Token 费用外，相关工具调用单独计费</strong>——文字 / 图片搜索与网页抓取均为每千次 5 元，文字识别（OCR）每千页 1.5 元，语音识别 0.39 元 / 小时（限时五折）、语音合成 1.5 元 / 万字符（限时五折）<sup>注 3</sup>。</p>
+
+  <p>这意味着，一次联网调用可能产生「模型 Token 费 + 搜索次数费 + 抓取次数费」三重账单，如果只看模型单价，会漏掉工具层。</p>
+
+  <p>但这条线在短短 5 天后就出现了回摆：据 DeepSeek 官网与 IT 之家报道，<strong>自北京时间 2026 年 11 月 18 日 12:00 起，调用模型时触发的服务端搜索、网页抓取不再单独计费，仅按模型 Token 用量计费</strong>；而独立的 Search / Fetch API 仍按每千次 5 元收费<sup>注 4</sup>。</p>
+
+  <p>从上线到取消，这项针对「模型触发搜索」的按次收费只执行了约 18 天<sup>注 4</sup>。<strong>口径如此频繁地调整，恰恰说明：工具层的计价方式还没有定型，企业做预算时必须把「变价风险」当成一个正式变量，而不是当成意外。</strong></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>时间</th>
+        <th>事件</th>
+        <th>关键事实</th>
+        <th>企业视角的含义</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2026-11-12</td>
+        <td>SGLang 联盟成立</td>
+        <td>9 家创始成员；每成员 1 名技术代表、每年 2 次路线图会；技术决策与代码合入权归维护者</td>
+        <td>跨硬件适配的组织化推进，可迁移性有了「共同体」保障</td>
+      </tr>
+      <tr>
+        <td>2026-11-13</td>
+        <td>llama.cpp / ggml v1.0.0</td>
+        <td>结束三年半滚动编号，首次采用语义化版本，主版本号才代表破坏性变更</td>
+        <td>本地 / 私有化推理的接口有了稳定承诺</td>
+      </tr>
+      <tr>
+        <td>2026-11-13</td>
+        <td>DeepSeek 全家桶 API</td>
+        <td>Search / Fetch 5 元每千次、OCR 1.5 元每千页、ASR 0.39 元每小时、TTS 1.5 元每万字符</td>
+        <td>工具调用第一次被单独标价，TCO 变成多维账单</td>
+      </tr>
+      <tr>
+        <td>2026-11-18</td>
+        <td>DeepSeek 计费回摆</td>
+        <td>模型触发的服务端搜索 / 抓取不再单独计费，并入 Token 计费；独立 Search/Fetch API 仍收费</td>
+        <td>工具层定价未定型，必须把变价风险写进预算</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>二、为什么推理层成了必争之地</h2>
+
+  <p>把上面三件事连起来看，会发现一条清晰的产业逻辑：<strong>模型层的竞争已经足够激烈，真正的差异化开始向「谁能让模型跑得更快、更省」这一层转移。</strong></p>
+
+  <h3>2.1 算力的大头，从「训练」转向了「推理」</h3>
+
+  <p>德勤的估算是「2026 年推理占全部 AI 算力约三分之二」<sup>注 1</sup>。这个数字背后是一个简单的事实：训练是一次性投入，推理是持续性支出。模型上线之后，每多一个用户、多一次调用、多一轮多步推理，都在持续产生算力消耗。对企业来说，<strong>算力预算从「买卡」变成了「电费 + 调用费」。</strong></p>
+
+  <p>这也是为什么「推理引擎」会成为焦点：同一张卡、同一个模型，换一个引擎，吞吐量、首字延迟、缓存命中率都可能差出几倍。SGLang 的一项核心机制叫 <strong>RadixAttention</strong>——把 KV 缓存当作一棵基数树，自动复用共享的提示前缀。它对<strong>多轮智能体对话、共享长系统提示、结构化工具调用循环</strong>这类「前缀密集型」流量的收益尤其明显<sup>注 5</sup>。而这类流量，恰恰是企业 AI 落地之后最常见的形态。</p>
+
+  <h3>2.2 「中立」是一种产品力，也是一种治理结构</h3>
+
+  <p>SGLang 联盟被媒体称为「开源推理栈」的共同体<sup>注 1</sup>。它的「中立」体现在两个层面：</p>
+
+  <ul>
+    <li><strong>成员层面中立</strong>：三家互为对手的芯片厂商同时加入，谁都无法单独决定路线图；</li>
+    <li><strong>技术层面中立</strong>：维护者保留技术决策与代码合入权，联盟成员可以提需求、出资源，但不能绕过社区直接合并代码。</li>
+  </ul>
+
+  <p>对采购方来说，这有两面。好的一面是：<strong>「跨硬件可迁移」第一次有了组织化的推进力量</strong>，企业不必永远押注某一家卡。需要清醒的一面是：<strong>联盟成立当天并没有公布新的性能基准，也没有承诺统一的功能覆盖</strong>——「加入联盟」不等于「各家卡都能跑得一样好」。不同硬件在内存带宽、显存容量、支持的数据格式上仍有差异，<strong>「能跑」和「跑得好」是两回事</strong><sup>注 6</sup>。</p>
+
+  <h3>2.3 真正的分界线：标准化 vs 厂商锁定</h3>
+
+  <p>把 2.1 和 2.2 合起来，就能看出这次变化最本质的一点：<strong>推理层正在成为「标准化」与「厂商锁定」的分界线。</strong></p>
+
+  <p>如果推理引擎、硬件适配、工具接口都由单一厂商私有化定义，企业换厂商的迁移成本极高，「可迁移性」只是一句口号；而现在，开源推理引擎 + 多厂商联盟 + 稳定接口承诺的组合，正在把这条线往「标准化」的方向推。<strong>这对企业真正的好处，是「选择权」回来了。</strong></p>
+
+  <h2>三、对企业成本账意味着什么</h2>
+
+  <p>这一层变化，最直接地体现在企业的 AI 成本模型上。过去一张「模型单价表」就能说清的事，现在变成了一张多维账单。</p>
+
+  <h3>3.1 计价单位正在从「模型单价」变成「单位结果成本」</h3>
+
+  <p>过去企业采购大模型，习惯看「每百万 Token 多少钱」。但当工具调用、搜索、抓取、OCR、语音都被单独计价之后，一次完整的「智能体完成任务」的账单，至少包含三部分：</p>
+
+  <ul>
+    <li><strong>模型 Token 费用</strong>（输入 + 输出，且可能分峰谷时段）；</li>
+    <li><strong>工具调用费用</strong>（搜索次数、抓取次数、解析页数、音频时长）；</li>
+    <li><strong>编排开销</strong>（多步推理、失败重试、上下文拼接）。</li>
+  </ul>
+
+  <p>这也解释了为什么 DeepSeek 的「全家桶 API」把工具调用单独标价<sup>注 3</sup>：<strong>当「能力」被拆成可单独计量的条目，企业才有可能做真正的成本对照。</strong></p>
+
+  <h3>3.2 预算必须包含「变价风险」</h3>
+
+  <p>DeepSeek 的计费规则在 18 天内公布、执行、取消<sup>注 4</sup>，给出了一个很直接的提醒：<strong>把任何一个单一模型的限时价格写进长期 ROI 测算，都是危险的。</strong></p>
+
+  <p>更稳妥的做法，是把预算拆成「基准 + 敏感性」两栏：基准按当前公开价目表测算，敏感性则明确列出「若工具调用改为单独收费」「若峰谷价差调整」「若缓存命中率下降」三种情形下的成本波动区间。这样即使价格再次调整，预算表仍然成立。</p>
+
+  <h3>3.3 推理引擎成为可单独评估的「选项」</h3>
+
+  <p>过去企业在私有化部署中，往往只比较「用哪家模型、配什么卡」，而把推理引擎当作默认配置。现在，推理引擎本身应该被当作一个<strong>独立的评估维度</strong>——因为它直接决定了同一批卡的产出效率。</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>成本项</th>
+        <th>传统口径</th>
+        <th>2026 年 11 月后的新口径</th>
+        <th>关键提问</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>模型成本</td>
+        <td>每百万 Token 单价</td>
+        <td>分峰谷、分输入输出、分缓存命中的 Token 费</td>
+        <td>峰谷时段如何覆盖业务高峰？</td>
+      </tr>
+      <tr>
+        <td>工具成本</td>
+        <td>通常忽略或打包</td>
+        <td>搜索 / 抓取 / OCR / 语音按次或按量单独计费</td>
+        <td>调用路径是模型触发还是直接调接口？</td>
+      </tr>
+      <tr>
+        <td>推理引擎</td>
+        <td>默认配置</td>
+        <td>独立选项，影响吞吐、首字延迟、缓存命中</td>
+        <td>有没有按自己的流量形态压测过？</td>
+      </tr>
+      <tr>
+        <td>变价风险</td>
+        <td>不考虑</td>
+        <td>显式列入敏感性分析</td>
+        <td>价格调整时预算是否仍成立？</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>四、可直接进标书的六条选型与验收清单</h2>
+
+  <p>把上面的分析落成企业能执行的动作，就是六条可以直接写进标书或方案附件的条款。它们都可以被逐条核对，而不是停留在「建议考虑」。</p>
+
+  <h3>第一条：把「推理引擎」列为独立评估项</h3>
+
+  <p>要求供应商明确列出所用的推理引擎及其版本，并说明在同型号硬件上的实测吞吐、首字延迟、KV 缓存命中率。<strong>不要接受「行业领先」这类表述，要接受可复现的测试条件。</strong></p>
+
+  <h3>第二条：把「跨硬件可迁移性」写成可验证条款</h3>
+
+  <p>要求逐条写清：同一模型在 <strong>CUDA / ROCm / oneAPI / 自研 NPU 等不同硬件后端</strong>上的可跑性与支持时间点，以及<strong>切换硬件后的迁移成本（是否需要重写算子、重做适配）。</strong> 注意「支持某硬件」和「在该硬件上性能等价」是两件事，条款里要写清区分。</p>
+
+  <h3>第三条：把「接口稳定性承诺」写进合同</h3>
+
+  <p>llama.cpp v1.0.0 的做法值得直接借鉴：<strong>要求供应商明确承诺公开 API 的版本策略，说明何种变更会触发不兼容升级。</strong> 对私有化部署而言，这决定了未来三年的升级成本。</p>
+
+  <h3>第四条：把「工具调用计价口径」提前固定</h3>
+
+  <p>在合同里写清：哪些调用计入 Token、哪些计入工具费用；调用路径（模型触发 vs 直接调接口）如何计费；峰谷时段、失败重试、缓存命中如何计价。<strong>有了这份口径，即使供应商日后调价，也有据可依。</strong></p>
+
+  <h3>第五条：把「联盟/社区参与度」当作供应商健康度信号</h3>
+
+  <p>供应商是否参与了主流开源推理引擎的社区、是否在路线图会议上有实际投入，可以作为一个软性但有用的健康度信号。<strong>一个在推理层持续投入的供应商，长远看更可能跟上「中立化」的节奏。</strong></p>
+
+  <h3>第六条：把「验收指标」从跑分换成「单位结果成本」</h3>
+
+  <p>验收时，用企业自己的真实任务做一轮对照：同一任务在不同模型档位、不同推理引擎、不同工具组合下的<strong>总成本与成功率</strong>，而不是只看单一模型的跑分。<strong>跑分不等于可采购，单位成功任务成本才是。</strong></p>
+
+  <blockquote>
+    <strong>一句话小结：</strong>把「买模型」升级为「买能力交付」——用可验证的兼容性、可迁移性、可计量的成本三把尺子，重新丈量每一位供应商。
+  </blockquote>
+
+  <h2>五、信创与私有化环境，为什么反而更容易做扎实</h2>
+
+  <p>很多企业会问：这些讨论都是围绕海外开源生态的，和我们做信创、做私有化有什么关系？</p>
+
+  <p>恰恰相反。推理层的中立化，对信创和私有化部署的客户来说，<strong>意义比对云上客户更直接</strong>。</p>
+
+  <h3>5.1 国产化路线原本最大的焦虑，就是「引擎适配」</h3>
+
+  <p>信创私有化的核心诉求是<strong>自主可控</strong>：从 CPU 到操作系统到数据库到应用，尽量用国产路线。但此前最大的卡点之一是：<strong>主流开源模型能不能在国产算力上跑得动、跑得好。</strong> 推理引擎的跨硬件适配，正是解开这个结的钥匙——当英伟达、AMD、英特尔的对手们被拉进同一个路线图会议，国产算力与开源推理引擎的对接，也就有了更清晰的路径和更快的节奏<sup>注 1</sup>。</p>
+
+  <h3>5.2 私有化环境反而更容易把「可计量」做彻底</h3>
+
+  <p>云上多层计费、工具单独定价、价格随时调整的复杂性，在私有化环境中反而大幅简化：<strong>算力是自己的，调用量是自己的，日志在自己的内网数据库里。</strong> 企业可以按自己的真实流量，准确回答「单位结果成本是多少」「每万次调用耗了多少 Token」这类问题——<strong>这是云上租户很难拿到的确定性。</strong></p>
+
+  <h3>5.3 稳定接口 + 本地部署 = 可承诺的长期方案</h3>
+
+  <p>llama.cpp v1.0.0 的语义化版本承诺<sup>注 2</sup>，对私有化场景是直接利好：企业可以把依赖锁定在某个版本上，不必担心上游频繁变动导致的升级成本。再加上 SGLang 联盟推动的分布式推理与硬件优化，<strong>私有化部署从「能用」走向「可维护、可承诺」的基础，正在被一块块铺好。</strong></p>
+
+  <p>云安华通 LinkClaw 在信创场景的部署方案，正是围绕这一条链：<strong>本地模型 + 适配推理引擎 + 可迁移的硬件后端 + 可计量的工具调用</strong>，把企业在推理层能拿到的确定性，转化为可验收、可审计的私有化交付。</p>
+
+  <h2>六、结尾：推理层的标准之争，才刚刚开始</h2>
+
+  <p>回到最初的问题：为什么三家芯片巨头愿意坐到同一张桌子上？</p>
+
+  <p>答案不是善意，而是<strong>「可迁移性」正在从厂商的营销话术，变成需要组织化保障的产业基础设施。</strong> 当推理占了算力的大头、当企业开始认真核算单位结果成本、当多厂商联盟与稳定接口承诺同时出现，<strong>推理层的标准之争，才刚刚开始。</strong></p>
+
+  <p>对企业而言，这轮变化最实在的红利是：<strong>选择权回来了。</strong> 从今天起，把「模型单价」这一把尺子，换成「可迁移、可计量、可验收」这三把——你的 AI 采购，才算真正跟上 2026 年 11 月的这一步。</p>
+
+  <div class="article-tags">
+    <span class="article-tag">推理基础设施</span>
+    <span class="article-tag">SGLang 联盟</span>
+    <span class="article-tag">工具调用计费</span>
+    <span class="article-tag">信创私有化</span>
+    <span class="article-tag">LinkClaw</span>
+  </div>
+
+  <h2 style="font-size:20px;margin-top:44px;">注释</h2>
+
+  <p style="font-size:14px;color:var(--text-muted);line-height:1.8;">
+    <strong>注 1</strong>：LMSYS Org 于 2026 年 11 月 12 日在旧金山首届 SGLang Summit 开幕主题演讲上宣布成立 SGLang 联盟，创始成员为 NVIDIA、AMD、Intel、Google、Meta、Thinking Machines Lab、Cloudflare、Modal 与 RadixArk 九家（Thinking Machines Lab 为 11 月 16 日公告更新的补充）。联盟援引德勤估算：2026 年推理约占全部 AI 算力的三分之二，2025 年约一半。每家成员指派一名技术代表、每年参加两次路线图会议；技术决策与代码合入权保留在 SGLang 维护者手中。来源：lmsys.org 公告（2026-11-12）与 SGLang Summit 2026 回顾（2026-11-17）。<br>
+    <strong>注 2</strong>：2026 年 11 月 13 日，llama.cpp 与 ggml 发布 v1.0.0，结束三年半的滚动构建编号，首次引入语义化版本（SemVer），明确仅主版本号（MAJOR）上升才代表公开 C API 与二进制接口（ABI）的破坏性变更；并带来 OCP FP8 KV 缓存、主机内存 MoE 专家缓存等优化。<br>
+    <strong>注 3</strong>：2026 年 11 月 13 日晚，DeepSeek 宣布开放「全家桶应用 API」，将联网搜索、深度思考搜索、文件输入、阅读链接、安全校验等能力整合进原有 API，并将 Search / Fetch / OCR / ASR / TTS 开放为独立接口；定价为搜索与网页抓取每千次 5 元、文字识别每千页 1.5 元、语音识别 0.39 元 / 小时（限时五折）、语音合成 1.5 元 / 万字符（限时五折）。来源：澎湃新闻、经济观察网。<br>
+    <strong>注 4</strong>：据 DeepSeek 官网与 IT 之家报道，自北京时间 2026 年 11 月 18 日 12:00 起，调用模型时触发的服务端搜索、网页抓取不再单独计费，仅按模型 Token 用量计费；独立的 Search 与 Fetch API 仍按每千次 5 元成功请求计费。该针对「模型触发搜索」的按次收费机制从上线到取消约 18 天。<br>
+    <strong>注 5</strong>：SGLang 的 RadixAttention 以基数树（radix tree）管理 KV 缓存，自动跨请求复用共享的提示前缀，在多轮对话、共享系统提示、结构化工具调用循环等前缀密集型负载下收益明显；收益高度依赖真实流量的前缀重合率。<br>
+    <strong>注 6</strong>：联盟成立公告未公布新的性能基准或统一的功能覆盖承诺。不同硬件平台在内存带宽、显存容量、支持的数据格式上仍存在差异，「支持某硬件」不等于「在该硬件上性能等价」。来源：LMSYS 公告及多家技术媒体解读。
+  </p>
+
+</article>
+
+
+<!-- ========== FAQ 常见问题 ========== -->
+<div class="faq-section" style="max-width:820px;margin:0 auto;padding:40px 24px 20px;">
+  <h2 style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:24px;text-align:center;">常见<span style="color:var(--color-primary);">问题</span></h2>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">推理引擎选型，对我们企业的成本到底有多大影响？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">影响比大多数人以为的大得多。据德勤估算，2026 年推理将占全部 AI 算力的约三分之二（2025 年约一半）。同一个模型、同一张卡，换一个推理引擎，吞吐、首字延迟、KV 缓存命中率都可能差出几倍。SGLang 在共享前缀场景（多轮智能体、固定系统提示、结构化工具调用循环）下的第三方实测显示，吞吐约高 29%、首字延迟快约 4.5 倍。采购时把推理引擎当做独立选项评估，比只比模型单价更省。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">SGLang 联盟的成立，和我们买模型买算力有什么关系？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">关系在于「可迁移性」第一次有了组织化的保障。联盟由 LMSYS 发起，创始成员包括英伟达、AMD、英特尔、谷歌、Meta、Thinking Machines Lab、Cloudflare、Modal 和 RadixArk 九家，明确把「分布式推理」「硬件优化」列入路线图。对采购方意味着：以后同一套模型换卡、换厂商，硬件适配的推进速度更快、标准化程度更高，跨厂商迁移的成本会下降。但要注意，技术决策权和代码合入权仍在 SGLang 维护者手里，成员不能直接拍板——这是中立的前提，也是它短期效果有限的原因。</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">工具调用单独计费，企业该怎么算清自己的 AI 账单？</h3>
+    <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">把「单位结果成本」拆成三列：模型 Token 成本、工具调用成本、编排开销。DeepSeek 2026 年 11 月 13 日起把搜索、抓取、OCR、语音单独定价，11 月 18 日又把「模型调用时触发的服务端搜索与抓取」重新并回 Token 计费，但独立的 Search/Fetch API 仍按每千次 5 元收费。口径来回变，说明工具层定价还没定型。企业应在上线前把调用路径画清楚（走模型触发还是直接调接口），并把失败重试、峰谷时段、缓存命中都做成敏感性分析，而不是只看一张单价表。</p>
+  </div>
+
+</div>
+
+
+<!-- ========== Related ========== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">继续阅读</span>
+      <h2 class="section-title">相关<span class="gradient-text">洞察</span></h2>
+    </div>
+    <div class="blog-grid">
+      <a href="compute-supply-certainty-2026.html" class="blog-card" data-animate="fade-up">
+        <div class="blog-date">2026-11-29</div>
+        <div class="blog-body">
+          <h4>从「买得到卡」到「供得上货」：国产算力纵向整合，正在改写企业 AI 的选型标准</h4>
+          <p>算力供给的确定性，正成为比模型跑分更底层的一条选型线。</p>
+        </div>
+      </a>
+      <a href="token-economy-sovereign-ai-2026.html" class="blog-card" data-animate="fade-up" data-delay="100">
+        <div class="blog-date">2026-10-20</div>
+        <div class="blog-body">
+          <h4>词元经济落地元年：从「算力工厂」到「Token 工厂」，企业私有化 AI 的成本账怎么算</h4>
+          <p>把 Token 定名「词元」，从算力到计价单位的观念迁移。</p>
+        </div>
+      </a>
+      <a href="training-xinchuang-2026.html" class="blog-card" data-animate="fade-up" data-delay="200">
+        <div class="blog-date">2026-11-04</div>
+        <div class="blog-body">
+          <h4>从「推理信创」到「训练信创」：国产算力首次挺进旗舰大模型预训练</h4>
+          <p>自主可控的最后一公里，正在从推理侧向训练侧打通。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/images/logo.png" alt="云安华通">
+        </div>
+        <p class="footer-desc" data-bind="common.company.description">北京云安华通科技有限公司，专注于企业智能体开发服务、落地咨询与人工智能安全应用培训。</p>
+      </div>
+      <div class="footer-links">
+        <h4>产品与服务</h4>
+        <a href="../products/linkclaw.html">云安华通 LinkClaw 平台</a>
+        <a href="../services.html#dev">智能体开发</a>
+        <a href="../services.html#consulting">落地咨询</a>
+        <a href="../services.html#training">安全培训</a>
+      </div>
+      <div class="footer-links">
+        <h4>关于我们</h4>
+        <a href="../about.html">公司介绍</a>
+        <a href="../about.html#history">发展历程</a>
+        <a href="../about.html#honors">资质荣誉</a>
+        <a href="../about.html#join">加入我们</a>
+      </div>
+      <div class="footer-contact">
+        <h4>联系我们</h4>
+        <p>&#x1F4CD;&nbsp; <span data-bind="common.company.address">北京市海淀区</span></p>
+        <p>&#x1F4DE;&nbsp; <strong>电话：</strong><span class="contact-phone" data-bind="common.company.phone">400-038-0805</span></p>
+        <p>&#x2709;&nbsp; <strong>邮箱：</strong><span class="contact-email" data-bind="common.company.email">sales@yunanht.com</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-bind="common.company.copyright">&copy; 2026 北京云安华通科技有限公司 版权所有</span>
+      <a data-bind-html="common.company.icp" data-bind-href="common.company.icpHref" style="color:var(--text-muted);font-size:13px;text-decoration:none;">京ICP备XXXXXXXX号</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../data/site-content.js"></script>
+<script src="../assets/js/site-render.js"></script>
+  <!-- Baidu Analytics -->
+  <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?0e2e4e09d3133b44a06f9ebc0e0f4b31";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
+</body>
+</html>

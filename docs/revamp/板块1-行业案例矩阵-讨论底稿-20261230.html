@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>板块① 6 行业案例矩阵 · 单独讨论底稿 · 2026-12-30</title>
+<style>
+:root{
+  --navy-1:#0a2547; --navy-2:#123c78; --navy-3:#1d63b8;
+  --ink:#1b2733; --ink-2:#4a5a6a; --ink-3:#79889a;
+  --line:#e2e8f0; --bg:#f4f7fb; --card:#ffffff;
+  --good:#0f8a5f; --good-bg:#e8f7f0;
+  --bad:#d13b3b; --bad-bg:#fdecec;
+  --flat:#6b7a8d; --flat-bg:#eef2f7;
+  --amber:#b8730a; --amber-bg:#fff4e0;
+  --violet:#6b46a8; --violet-bg:#f2ecfb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 60px}
+header{background:linear-gradient(125deg,var(--navy-1) 0%,var(--navy-2) 48%,var(--navy-3) 100%);
+  color:#fff;padding:42px 0 38px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-90px;top:-120px;width:420px;height:420px;
+  background:radial-gradient(circle,rgba(255,255,255,.13),transparent 68%);border-radius:50%}
+header .wrap{position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#a9cdf5;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+h1{font-size:30px;font-weight:700;letter-spacing:.5px;margin-bottom:10px;line-height:1.35}
+.sub{font-size:14px;color:#c8dcf3}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  padding:5px 13px;border-radius:20px;font-size:12.5px;color:#eaf3ff}
+.verdict{background:var(--card);border-radius:14px;box-shadow:0 4px 22px rgba(10,37,71,.09);
+  margin-top:-22px;position:relative;z-index:2;padding:26px 28px;border:1px solid var(--line)}
+.verdict h2{font-size:17px;margin-bottom:16px;color:var(--navy-1)}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.v-item{border-left:4px solid var(--flat);background:var(--flat-bg);border-radius:0 8px 8px 0;padding:14px 16px}
+.v-item.bad{border-color:var(--bad);background:var(--bad-bg)}
+.v-item.good{border-color:var(--good);background:var(--good-bg)}
+.v-item .q{font-size:12px;color:var(--ink-3);margin-bottom:5px;font-weight:600}
+.v-item .a{font-size:16px;font-weight:700;color:var(--navy-1);line-height:1.4}
+.v-item .d{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 14px;text-align:center}
+.kpi .n{font-size:24px;font-weight:750;color:var(--navy-2);letter-spacing:-.5px;line-height:1.2}
+.kpi .n.bad{color:var(--bad)} .kpi .n.good{color:var(--good)}
+.kpi .l{font-size:11.5px;color:var(--ink-2);margin-top:7px;line-height:1.45}
+.kpi .b{font-size:10.5px;color:var(--ink-3);margin-top:4px}
+section{margin-top:34px}
+h2.sec{font-size:19px;color:var(--navy-1);margin-bottom:6px;display:flex;align-items:center;gap:9px}
+h2.sec::before{content:"";width:4px;height:19px;background:var(--navy-3);border-radius:2px}
+.sec-note{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+  box-shadow:0 2px 10px rgba(10,37,71,.04);margin-bottom:14px}
+.card h3{font-size:15px;color:var(--navy-1);margin-bottom:11px;line-height:1.5}
+.card p{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.lead{background:linear-gradient(100deg,#eef5ff,#f7fbff);border:1px solid #cfe0f5;border-left:4px solid var(--navy-3);
+  border-radius:0 10px 10px 0;padding:16px 20px;font-size:13.5px;color:var(--ink);margin-bottom:16px}
+.lead strong{color:var(--navy-1)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  font-size:13px;color:var(--ink);background:#fff;outline:none;font-family:inherit}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(29,99,184,.1)}
+.toolbar input{flex:1;min-width:190px}
+.chip{font-size:12px;color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f0f4fa;color:var(--navy-1);font-weight:650;text-align:left;padding:11px 12px;
+  border-bottom:2px solid #d9e3f0;white-space:nowrap;font-size:12.5px}
+td{padding:10px 12px;border-bottom:1px solid #eef2f7;vertical-align:top;color:var(--ink-2)}
+tbody tr:hover{background:#f8fbff}
+td:first-child{color:var(--ink);font-weight:550}
+td strong{color:var(--navy-1)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:650;white-space:nowrap}
+.tag.good{background:var(--good-bg);color:var(--good)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.flat{background:var(--flat-bg);color:var(--flat)}
+.tag.amber{background:var(--amber-bg);color:var(--amber)}
+.tag.violet{background:var(--violet-bg);color:var(--violet)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cause{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.cause::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--bad)}
+.cause.c2::before{background:var(--amber)} .cause.c3::before{background:var(--navy-3)}
+.cause .w{font-size:11px;color:var(--ink-3);letter-spacing:1px;font-weight:700;margin-bottom:7px}
+.cause h3{font-size:14.5px;color:var(--navy-1);margin-bottom:9px;line-height:1.45}
+.cause p{font-size:12.5px;color:var(--ink-2);line-height:1.75}
+.cause .ev{margin-top:11px;background:#f6f9fd;border-radius:7px;padding:10px 11px;font-size:12px;color:var(--ink-2)}
+.numlist{counter-reset:n;list-style:none;margin:0}
+.numlist li{counter-increment:n;position:relative;padding-left:32px;margin-bottom:11px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.numlist li::before{content:counter(n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:6px;
+  background:var(--navy-3);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.numlist li strong{color:var(--navy-1)}
+.dec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);
+  border-radius:0 10px 10px 0;padding:15px 18px;margin-bottom:11px}
+.dec .t{font-size:14px;font-weight:700;color:var(--navy-1);margin-bottom:6px}
+.dec .r{font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.dec .s{font-size:12px;color:var(--good);font-weight:600}
+.warn{background:var(--bad-bg);border:1px solid #f3cccc;border-left:4px solid var(--bad);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:13px;color:#8a2b2b;margin-bottom:14px}
+.ok{background:var(--good-bg);border:1px solid #c9ead9;border-left:4px solid var(--good);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:13px;color:#0b6b49;margin-bottom:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12px;color:var(--ink-3);line-height:1.9}
+code{background:#eef2f7;border-radius:4px;padding:1px 6px;font-size:12px;color:var(--navy-1);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.verdict-grid,.grid2,.grid3{grid-template-columns:1fr}}
+@media print{body{background:#fff}header{background:var(--navy-1)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.kpi,.verdict{box-shadow:none;break-inside:avoid}.toolbar{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">PLAN · 板块① 单独讨论底稿 / 最高杠杆动作</div>
+  <h1>6 行业 × 2–3 真实案例矩阵</h1>
+  <div class="sub">素材盘点、18 槽位对齐、9 要素标准模板、口径红线与待确认输入 · 2026-12-30</div>
+  <div class="meta">
+    <span>18 个槽位</span><span>官网现有 9 个案例</span><span>内部档案 11 份</span>
+    <span>实施方案 4 份</span><span>状态：待你逐格确认</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+<div class="warn" style="margin-top:22px">
+  <b>【2026-12-30 结论修订 · 请以本文为准】</b> 本页第二节 18 槽位表中「公安 3 格完全无素材」「能源 3 / 人才 3 暂无素材」等判断，已由用户提供四目录素材后修订：Fusion 场景包（4 场景 / 145 文件 / 61.5 MB / 59 份成果原件）补齐公安，18 个项目目录补齐能源与人才，13 政务场景与 4 份实施方案补齐政务。<b>18 格现全部有素材，但须按 A 级（CaseStudy）9 格 / B 级（方案页）6 格 / C 级（能力验证页）3 格分级处理</b>，公安演示数据不得写成客户案例。逐格补位与口径红线见 <a href="素材核查与案例矩阵补位-20261230.html" style="color:#8a2b2b;font-weight:700">《素材核查与案例矩阵补位-20261230》</a>，本页其余章节（9 要素模板、词层矩阵）继续有效。
+</div>
+<div class="verdict">
+  <h2>讨论前先修正一个判断：素材比原方案预估的厚，但形态不对</h2>
+  <div class="verdict-grid">
+    <div class="v-item good"><div class="q">好消息</div><div class="a">不是从零写</div>
+      <div class="d">cases.html 实有 <b>9 个案例</b>（4 产品 + 5 服务），每个都含痛点、方案架构、分步建设与量化成效，并非只有匿名一句话。另有 11 份内部项目档案、4 份本体实施方案、20 个客户 logo。</div></div>
+    <div class="v-item bad"><div class="q">真问题</div><div class="a">形态不是"事实单元"</div>
+      <div class="d">成效数字散在段落里（无基线/周期/口径）、无 <code>CaseStudy</code> schema、无本体对象与关系、客户全匿名且无授权分级、叙事仍是旧 LinkClaw 平台——AI 摘不到可引用的结构化答案。</div></div>
+    <div class="v-item"><div class="q">因此本轮动作</div><div class="a">改写 + 对齐槽位</div>
+      <div class="d">把已有素材按六行业重组、按 9 要素模板结构化；只在你确认有真实项目且可公开的槽位上补写。<b>缺口行业宁可留空，不编。</b></div></div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="n">6</div><div class="l">目标行业</div><div class="b">政务/公安/制造/能源/人才/零售</div></div>
+  <div class="kpi"><div class="n">18</div><div class="l">案例事实单元槽位</div><div class="b">每行业 2–3 个</div></div>
+  <div class="kpi"><div class="n good">9</div><div class="l">官网已有可改写案例</div><div class="b">含量化成效</div></div>
+  <div class="kpi"><div class="n good">4</div><div class="l">本体实施方案</div><div class="b">可直接支撑"本体对象与关系"</div></div>
+  <div class="kpi"><div class="n bad">0</div><div class="l">CaseStudy schema</div><div class="b">全站 118 Organization / 43 FAQPage</div></div>
+  <div class="kpi"><div class="n bad">3</div><div class="l">素材明显缺口行业</div><div class="b">公安 / 能源 / 人才（需确认）</div></div>
+</div>
+
+<section>
+  <h2 class="sec">一、为什么这是整站最高杠杆（一句话回顾总方案）</h2>
+  <div class="lead"><strong>18 个案例事实单元 = 18 个 GEO 入口 + 18 组长尾词 + 18 个内链枢纽。</strong>与泛行业洞察不同，搜"某行业智能体有哪些真实落地案例""某场景怎么落"的人处在决策阶段，且案例是唯一能同时提供「实体（行业/场景/本体对象）+ 证据（量化成效）+ 出处（客户/项目性质）」的内容类型——这正是 AI 引擎判断"能不能引用"的三要素。板块① 因此是权威度与证据层，慢但商业价值最高。</div>
+  <div class="grid3">
+    <div class="cause c3"><div class="w">差异化王牌</div><h3>「本体对象与关系」字段</h3><p>竞品案例页只写"用了什么模型、提效多少"。我们能把场景里的本体对象、关系、证据链写清楚（4 份实施方案已给出范式），这是别人写不出来的可信细节。</p><div class="ev">例：校园零星采购穿透式监管、进口药品报检证据链、统计报表智能申报审核、招商引资与企业服务。</div></div>
+    <div class="cause c2"><div class="w">与政策入口联动</div><h3>政策问句落到案例</h3><p>OPC 政策库里"场景机会清单怎么做""社区运营绩效怎么证明"，答案落点正是行业案例与本体方法论，形成政策流量 → 证据层 → 平台能力的闭环。</p><div class="ev">见《板块② 补充 · OPC 城市政策流量入口》。</div></div>
+    <div class="cause"><div class="w">最大约束</div><h3>真实性与授权</h3><p>匿名脱敏可以，但必须带量化成效与口径；具名客户须先确认授权。虚构客户名或数字会让 AI 判为营销内容，直接摧毁全案根基。</p><div class="ev">本稿所有槽位均标注「待确认」，未虚构任何客户名与成效。</div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">二、18 槽位对齐表（本轮核心，需你逐格确认）</h2>
+  <div class="sec-note">可筛选。「可复用素材」列中标注 <span class="tag flat">内部</span> 的仅用于你内部对齐槽位，不上网、不进正文；标注 <span class="tag good">官网已公开</span> 的可直接改写。</div>
+  <div class="card">
+    <div class="toolbar"><input id="q1" placeholder="搜索行业 / 素材 / 状态…"><select id="f1"><option value="">全部行业</option><option>政务服务</option><option>公安</option><option>制造</option><option>能源</option><option>人才</option><option>零售</option></select><select id="f2"><option value="">全部状态</option><option>可改写</option><option>待补项目</option><option>需确认授权</option></select><span class="chip" id="c1"></span></div>
+    <div class="scroll"><table id="t1">
+      <thead><tr><th style="width:90px">行业</th><th style="width:60px">槽位</th><th style="width:270px">可复用素材</th><th>官网已公开的可用事实</th><th style="width:130px">状态 / 待你确认</th></tr></thead>
+      <tbody>
+        <tr><td>政务服务</td><td>1</td><td><b>某省级公共资源交易平台</b>（招标文件智能生成）<span class="tag good"> 官网已公开</span><br><span class="tag flat">内部</span> A8-市场监管线、A6-乡镇政府</td><td>7 大核心功能（模板库/自动匹配/条款抽取/智能生成/对话修订/专项知识库/大模型底座）；撰写效率 50%+、合规风险降低 50%+；采购单位/供应商/监管多角色</td><td><span class="tag good">可改写</span><br>确认能否具名到"某省级"以外的层级</td></tr>
+        <tr><td>政务服务</td><td>2</td><td><b>基于统计业务本体与 DeepTalk 的企业统计报表智能申报审核场景实施方案</b><span class="tag flat"> 内部</span></td><td>本体对象、证据链、审核规则的完整范式，可支撑"本体对象与关系"字段；但方案 ≠ 已落地案例</td><td><span class="tag amber">待补项目</span><br>需确认是否有真实落地、可否公开脱敏</td></tr>
+        <tr><td>政务服务</td><td>3</td><td><b>基于监管本体与多智能体的校园零星采购穿透式智能监管实施方案</b>；揭阳市市场监管 AI 智能体建设方案<span class="tag flat"> 内部</span></td><td>监管本体 + 多智能体协同的完整场景结构；可作为方法论定义页素材</td><td><span class="tag amber">待补项目</span><br>是否有已验收项目</td></tr>
+        <tr><td>公安</td><td>1</td><td><b>现有材料中未定位到公安行业可公开案例</b></td><td>无</td><td><span class="tag bad">缺口最大</span><br>请确认是否真实做过；若无，建议本行业暂只做"场景方法论页"不伪造案例</td></tr>
+        <tr><td>公安</td><td>2</td><td>同上</td><td>无</td><td><span class="tag bad">待补项目</span></td></tr>
+        <tr><td>公安</td><td>3</td><td>同上</td><td>无</td><td><span class="tag bad">待补项目</span></td></tr>
+        <tr><td>制造</td><td>1</td><td><b>某大型建材集团</b>（AI 智算管理平台）<span class="tag good"> 官网已公开</span></td><td>20 余家工厂；统筹统建+分步实施；制度合规智能问答/智能车辆调度/熟料质量预测与能耗优化三场景；制度查询效率 80%+、合规审查时间缩短 60%+</td><td><span class="tag good">可改写</span></td></tr>
+        <tr><td>制造</td><td>2</td><td><b>某大型装备制造集团</b>（平台与安全方案）<span class="tag good"> 官网已公开</span><br><b>某大型装备制造央企</b>（合同后评价）<span class="tag good"> 官网已公开</span></td><td>20+ 预置 Agent、六大安全引擎、提示词攻击拦截 98%+、模型吞吐 2–4 倍；后评价周期 3–5 天 → 数小时、12+ 智能体、4 类合同、信创适配</td><td><span class="tag good">可改写</span><br>建议拆为 2 个独立事实单元</td></tr>
+        <tr><td>制造</td><td>3</td><td><b>某高端装备制造企业</b>（14 场景规划）<span class="tag good"> 官网已公开</span><br><b>某汽车零部件检测集团</b>（智能报价）<span class="tag good"> 官网已公开</span><br><span class="tag flat">内部</span> A4-汽车零部件集团、B1-装备制造集团</td><td>14 个 AI 场景 A/B/C 三批落地、质量问题闭环周期缩短 60%；报价效率 70%、3–5 工作日 → 分钟级、3min 平均响应、企查查风控集成</td><td><span class="tag good">可改写</span><br>素材充足，可择优拆 2–3 个</td></tr>
+        <tr><td>能源</td><td>1</td><td><b>A2-能源集团</b><span class="tag flat"> 内部</span>；可公开客户 logo 含深圳能源、中国华能、中国大唐、中国石油、中国中化等</td><td>官网案例页未给能源专属量化成效；logo 清单可佐证客户关系但<b>不等于案例授权</b></td><td><span class="tag amber">需确认授权</span><br>哪些客户可具名、哪些只能脱敏</td></tr>
+        <tr><td>能源</td><td>2</td><td><b>某大型国有投资控股集团</b>（全场景智能体操作系统）<span class="tag good"> 官网已公开</span></td><td>覆盖总部及十余家二级公司；四大应用场景（基础办公/专业知识/业务赋能/多模态物联网）；流程审批提效 85%、年释放 25 万小时、差旅审批半小时→三分钟、信创全栈</td><td><span class="tag good">可改写</span><br>可归入能源/城市运营双标签</td></tr>
+        <tr><td>能源</td><td>3</td><td>暂无明确第三槽位素材</td><td>无</td><td><span class="tag bad">待补项目</span></td></tr>
+        <tr><td>人才</td><td>1</td><td><b>北京市通用人工智能产业创新伙伴计划应用案例申报表 · 云安华通-雄安人才三智能体</b><span class="tag flat"> 内部</span><br><span class="tag flat">内部</span> A1-人才集团、A5-数城科技、A7-产业社区</td><td>申报表属可对外材料，含三智能体场景描述；是人才行业最接近"可核验具名案例"的资产</td><td><span class="tag amber">需确认授权</span><br>申报表能否引用、客户名能否公开</td></tr>
+        <tr><td>人才</td><td>2</td><td><b>基于产业本体与多智能体的招商引资与企业服务数智化场景实施方案</b><span class="tag flat"> 内部</span>；北京通发展人才科技组织架构调研<span class="tag flat"> 内部</span></td><td>产业本体 + 招商场景方法论，与 OPC 园区「三判据 × 四类本体」同构</td><td><span class="tag amber">待补项目</span><br>可否作为人才/园区交叉案例</td></tr>
+        <tr><td>人才</td><td>3</td><td>暂无明确第三槽位素材</td><td>无</td><td><span class="tag bad">待补项目</span></td></tr>
+        <tr><td>零售</td><td>1</td><td><b>某大型跨国零售集团</b>（企业级 Agent 开发平台）<span class="tag good"> 官网已公开</span></td><td>6 个核心部门（物流/综合管理/商品规划/人力/销售/财务）、11 个业务 Agent、99.9% 系统可用性、10+ 格式知识导入、四级权限、等保三级、纯私有化</td><td><span class="tag good">可改写</span></td></tr>
+        <tr><td>零售</td><td>2</td><td>同上案例可拆：<b>智能财务与 RPA 填单子场景</b><span class="tag good"> 官网已公开</span></td><td>财务发票处理、RPA 填单等重复性工作占比高；知识库召回效果追踪、批量线上回溯与人工微调</td><td><span class="tag good">可改写</span><br>"一案例拆多单元"是凑满槽位的正当做法</td></tr>
+        <tr><td>零售</td><td>3</td><td><b>某生物医药产业集团</b>（办公辅助智能体集群）<span class="tag good"> 官网已公开</span></td><td>7 部门、21+4 部门智能体、3 个月交付、制度查询时间缩短 50%+、投资资讯每日 9:00 自动推送</td><td><span class="tag amber">需确认归类</span><br>严格属医药，是否并入零售/消费行业页</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="warn"><b>诚实结论：</b>18 个槽位中，<b>约 10 个可由官网已有素材直接改写</b>（制造 3、零售 3、政务 1、能源 1、人才 1 可转化、其余拆分补充）；<b>公安 3 个完全无素材，能源/人才各有 1–2 个需你确认</b>。所以本轮真正卡住的不是写作，而是你逐格给出「真实项目 + 可公开范围 + 成效口径」。缺口行业我建议先做场景方法论页占位（不写"案例"二字），等有真实项目再补。</div>
+</section>
+
+<section>
+  <h2 class="sec">三、案例页 9 要素标准模板（每页即一个事实单元）</h2>
+  <div class="sec-note">沿用总方案口径，此处展开为可执行的字段清单，供后续正文逐页套用。</div>
+  <div class="card"><div class="scroll"><table>
+    <thead><tr><th style="width:50px">#</th><th style="width:170px">要素</th><th>写法要求</th><th style="width:170px">GEO 作用</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Answer Capsule</b></td><td>首段 80–150 字：行业 + 场景 + 本体对象 + 做了什么 + 量化成效 + 交付性质，直接可摘</td><td>AI 引用首选片段</td></tr>
+      <tr><td>2</td><td><b>受控标签</b></td><td>行业 / 场景 / 技术栈 / 部署形态 / 客户性质，取值来自固定词表，禁止自由发挥</td><td>实体对齐、内链聚合</td></tr>
+      <tr><td>3</td><td><b>原始问题与约束</b></td><td>写清业务痛点 + 合规约束（等保、信创、数据不出域、权限层级），不写营销形容词</td><td>匹配"某行业有什么难点"问句</td></tr>
+      <tr><td>4</td><td><b>本体对象与关系</b></td><td>列出场景核心对象、关键关系、证据链/规则来源；这是别家写不出的差异化字段</td><td>给 ontology 核心实体加权</td></tr>
+      <tr><td>5</td><td><b>方案与交付形态</b></td><td>平台/定制/咨询的区分、分期建设、与 DeepTalk / 本体的关系（旧 LinkClaw 叙事需替换）</td><td>产品实体、方法论实体</td></tr>
+      <tr><td>6</td><td><b>量化成效表</b></td><td>表格化：指标 / 基线 / 优化后 / 统计周期 / 口径与验证方式。<b>无基线的数字不写</b></td><td>可核验证据，决定引用与否</td></tr>
+      <tr><td>7</td><td><b>合规与边界</b></td><td>私有化、等保三级、信创全栈、权限与审计；以及"本案例未覆盖什么"</td><td>政企决策层信任信号</td></tr>
+      <tr><td>8</td><td><b>CaseStudy schema</b></td><td><code>CaseStudy</code> / <code>Article</code> + <code>about</code>、<code>mentions</code>、<code>citation</code>、<code>datePublished</code>、<code>dateModified</code>、BreadcrumbList</td><td>结构化可摘取、破 0 记录</td></tr>
+      <tr><td>9</td><td><b>三向内链</b></td><td>回行业页 / 横向到方法论与技术能力页 / 纵向到资源与留资页；每个案例至少 3 条</td><td>内链枢纽、权重灌注</td></tr>
+    </tbody>
+  </table></div></div>
+</section>
+
+<section>
+  <h2 class="sec">四、资产盘点：本轮可用的底料</h2>
+  <div class="grid2">
+    <div class="card"><h3>官网已有（可直接改写，权重不动 URL）</h3>
+      <p><code>cases.html</code> — 9 个案例、约 8921 字，含痛点/架构/分步建设/量化成效/FAQ；<code>services.html</code>、<code>products/linkclaw.html</code> 提供能力描述；40 篇洞察提供内链来源。</p>
+      <p><b>需处理：</b>旧 LinkClaw 品牌叙事、成效数字无口径、匿名客户无分级、0 个 CaseStudy schema。</p></div>
+    <div class="card"><h3>内部档案（仅用于对齐槽位，不上网）</h3>
+      <p><code>云安华通创业日志/工作台/10-客户与项目/项目/</code> 共 11 份：A1 人才集团、A2 能源集团、A3 综合集团、A4 汽车零部件、A5 数城科技、A6 乡镇政府、A7 产业社区、A8 市场监管线、A9 路桥工程、A10 两重项目、B1 装备制造集团。</p>
+      <p><b>红线：</b>含金额、阶段、客户关系与执行红线，一律不进官网正文、不进对外交付物细节。</p></div>
+    <div class="card"><h3>本体实施方案 4 份（方法论层最强素材）</h3>
+      <p>校园零星采购穿透式智能监管（监管本体+多智能体）、进口药品报检智能预审核（本体证据链）、企业统计报表智能申报审核（统计业务本体+DeepTalk）、招商引资与企业服务数智化（产业本体+多智能体）。</p>
+      <p><b>用法：</b>优先做"本体对象与关系"字段与 3 个方法论定义页，而非伪装成已落地案例。</p></div>
+    <div class="card"><h3>客户 logo 与申报材料</h3>
+      <p>20 个 finals logo（中国中化、中国中车、中国华能、国药集团、深圳能源、通州区政府、人民银行清算总中心等）；北京市通用人工智能产业创新伙伴计划应用案例申报表（雄安人才三智能体）。</p>
+      <p><b>红线：</b>logo 出现在公司介绍 ≠ 案例具名授权，须逐客户确认。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">五、GEO 词表与问句集（案例层增量）</h2>
+  <div class="card"><div class="scroll"><table>
+    <thead><tr><th style="width:150px">词层</th><th style="width:290px">代表词 / 问句</th><th>承接页面</th><th style="width:100px">当前覆盖</th></tr></thead>
+    <tbody>
+      <tr><td>行业 + 案例</td><td>政务服务智能体案例 / 制造业 AI 智能体落地案例 / 能源行业智能体应用 / 零售集团知识库问答案例 / 人才集团智能体</td><td>6 个行业页 + 18 个案例事实单元</td><td><span class="tag bad">0 个目标页</span></td></tr>
+      <tr><td>场景长尾</td><td>招标采购文件智能生成 / 合同后评价自动化 / 制度合规智能问答 / 熟料质量预测 / 智能报价系统 / 统计报表智能审核</td><td>案例单元（一场景一页）</td><td><span class="tag amber">散在段落中</span></td></tr>
+      <tr><td>方法论定义</td><td>本体在智能体里解决什么问题 / 监管本体是什么 / 本体证据链 / 产业本体与招商引资</td><td>3 个方法论定义页</td><td><span class="tag bad">0</span></td></tr>
+      <tr><td>对比决策</td><td>本体驱动智能体 vs 传统 RAG / 平台部署 vs 定制开发 / 智能体 vs RPA</td><td>对比型洞察 + 能力页</td><td><span class="tag amber">少量旧文</span></td></tr>
+      <tr><td>成效核验</td><td>智能体落地 ROI 怎么算 / 提效 80% 是什么口径 / 等保三级私有化部署要求</td><td>量化成效表 + 合规与边界</td><td><span class="tag bad">0</span></td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px;font-size:13px;color:var(--ink-2)">建议把 10–12 条案例类问句并入全局月度抽查基线（原 30 条，加上政策库 12–15 条后约 55 条），按板块分组记录被引用情况。</p></div>
+</section>
+
+<section>
+  <h2 class="sec">六、口径红线与一个改写样例骨架</h2>
+  <div class="warn"><b>四条硬规则：</b>①成效数字必须有基线、周期、口径与验证方式，无法核实则降级为定性描述；②客户名分级：可具名 / 行业脱敏 / 完全匿名，逐格确认后锁定；③"实施方案/规划/申报表"不得写成"已落地案例"，方法论页与案例页严格分开；④旧 LinkClaw 平台叙事统一改为"以本体为核心的企业智能体解决方案（ontology + DeepTalk）"，但不动既有 blog URL。</div>
+  <div class="card">
+    <h3>样例骨架（仅结构示意，不新增任何数字）：零售 · 槽位 1</h3>
+    <ol class="numlist">
+      <li><strong>Answer Capsule</strong>：某大型跨国零售集团，6 个核心部门知识管理制度分散 → 基于本体组织部门/制度/文档/权限对象，部署 11 个业务 Agent，纯私有化、等保三级，系统可用性 99.9%。<span class="tag flat">数字均来自官网现有页面</span></li>
+      <li><strong>受控标签</strong>：零售 / 知识管理+智能财务 / 私有化部署+等保三级 / 跨国集团。</li>
+      <li><strong>原始问题与约束</strong>：跨部门查询效率低、新员工培训周期长、财务发票与 RPA 填单占用人力；约束为数据不出内网、四级权限管控。</li>
+      <li><strong>本体对象与关系</strong>：待你确认是否公开"部门—制度—文档—角色—权限"这套对象模型（这是本案例最值钱的字段，需技术侧给一句话口径）。</li>
+      <li><strong>方案与交付形态</strong>：平台部署 + 知识库导入 + 可视化编排 + 效果运营体系（意图识别准确率、未解决问题分布、召回效果、批量回溯）。</li>
+      <li><strong>量化成效表</strong>：11 业务 Agent / 6 部门 / 99.9% 可用性 / 10+ 格式导入 —— <b>这四项是规模与能力指标，不是成效提升</b>，必须分栏，不能混写成"提效 XX%"。缺失的提效数字需你确认口径后补。</li>
+      <li><strong>合规与边界</strong>：私有化、等保三级、四级权限；明确"未覆盖"的部分。</li>
+      <li><strong>CaseStudy schema</strong>：about 指向行业实体、mentions 指向本体与 DeepTalk 实体、citation 指向案例来源页。</li>
+      <li><strong>三向内链</strong>：零售行业页 / 本体方法论定义页 / 资源与留资页。</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">七、需要你给我的输入（收齐即可一次性铺开正文）</h2>
+  <div class="dec"><div class="t">A. 18 槽位逐格确认</div>
+    <div class="r">对每个槽位给出：①对应哪个真实项目 ②可公开范围（具名 / 行业脱敏 / 匿名）③成效数字的口径与是否可用。重点补公安 3 格、能源 2 格、人才 2 格。</div>
+    <div class="s">建议：直接在第二节表格上标"保留 / 替换 / 留空"，我按标记改写即可。</div></div>
+  <div class="dec"><div class="t">B. 客户具名授权清单</div>
+    <div class="r">20 个 logo 对应客户里，哪些允许在案例页具名、哪些只能用行业脱敏、哪些完全不能出现。</div>
+    <div class="s">我的建议：默认全部行业脱敏，仅对已有公开申报材料的项目（如雄安人才三智能体）考虑具名。</div></div>
+  <div class="dec"><div class="t">C. 「本体对象与关系」的公开边界</div>
+    <div class="r">4 份实施方案里的对象模型、关系、证据链规则，能公开到哪一层（对象名 / 关系类型 / 规则逻辑 / 仅概念）。</div>
+    <div class="s">我的建议：公开对象名与关系类型，不公开具体规则逻辑与数据字段；既形成差异化，又不泄方法论资产。</div></div>
+  <div class="dec"><div class="t">D. 行业页命名与 URL 是否沿用总方案</div>
+    <div class="r">6 个行业页 + 3 个方法论定义页的 URL 规划（总方案已给骨架），是否确认按 <code>/solutions/{industry}/</code> 体系落地。</div>
+    <div class="s">我的建议：确认沿用，避免与板块② 的 <code>/opc/</code> 体系交叉；blog 40 篇 URL 一字不动。</div></div>
+</section>
+
+<footer>
+  本文件为板块① <b>单独讨论底稿</b>，与《官网 GEO 引流整改方案（2026-12-30）》《板块② OPC 园区讨论底稿》《板块② 补充 · OPC 城市政策流量入口》配套；沿用 11-09 策划案继承项（原地演进、blog URL 不动、tokens/字体自托管、内容与推送链路）与 12-30 总方案三板块定位。<br>
+  文中"可复用素材"均来自本地实际文件与官网现有页面；<b>未虚构任何客户名、成效数字或项目结论</b>；标注 <span class="tag flat">内部</span> 的档案仅用于内部槽位对齐，含敏感商务信息，不进官网正文与对外交付物。<br>
+  本稿只做盘点、模板与口径讨论，未写任何页面正文、未修改官网文件。
+</footer>
+</div>
+<script>
+(function(){
+  function bind(qid,fids,tid,cid){
+    var q=document.getElementById(qid),t=document.getElementById(tid),c=document.getElementById(cid);
+    var fs=fids.map(function(i){return document.getElementById(i)});
+    if(!q||!t)return;
+    var rows=[].slice.call(t.tBodies[0].rows);
+    function run(){
+      var kw=(q.value||'').trim().toLowerCase(),n=0;
+      var fv=fs.map(function(f){return f?f.value:''});
+      rows.forEach(function(r){
+        var txt=(r.innerText||r.textContent).toLowerCase();
+        var ok=(!kw||txt.indexOf(kw)>=0)&&(!fv[0]||r.cells[0].innerText.trim()===fv[0])
+          &&(!fv[1]||txt.indexOf(fv[1].toLowerCase())>=0);
+        r.style.display=ok?'':'none'; if(ok)n++;
+      });
+      if(c)c.textContent='显示 '+n+' / '+rows.length+' 条';
+    }
+    q.addEventListener('input',run); fs.forEach(function(f){if(f)f.addEventListener('change',run)}); run();
+  }
+  bind('q1',['f1','f2'],'t1','c1');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四目录素材核查 · 案例矩阵补位与政策资产打通 · 2026-12-30</title>
+<style>
+:root{
+  --navy-1:#0a2547; --navy-2:#123c78; --navy-3:#1d63b8;
+  --ink:#1b2733; --ink-2:#4a5a6a; --ink-3:#79889a;
+  --line:#e2e8f0; --bg:#f4f7fb; --card:#ffffff;
+  --good:#0f8a5f; --good-bg:#e8f7f0;
+  --bad:#d13b3b; --bad-bg:#fdecec;
+  --flat:#6b7a8d; --flat-bg:#eef2f7;
+  --amber:#b8730a; --amber-bg:#fff4e0;
+  --violet:#6b46a8; --violet-bg:#f2ecfb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 60px}
+header{background:linear-gradient(125deg,var(--navy-1) 0%,var(--navy-2) 48%,var(--navy-3) 100%);
+  color:#fff;padding:42px 0 38px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-90px;top:-120px;width:420px;height:420px;
+  background:radial-gradient(circle,rgba(255,255,255,.13),transparent 68%);border-radius:50%}
+header .wrap{position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#a9cdf5;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+h1{font-size:30px;font-weight:700;letter-spacing:.5px;margin-bottom:10px;line-height:1.35}
+.sub{font-size:14px;color:#c8dcf3}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  padding:5px 13px;border-radius:20px;font-size:12.5px;color:#eaf3ff}
+.verdict{background:var(--card);border-radius:14px;box-shadow:0 4px 22px rgba(10,37,71,.09);
+  margin-top:-22px;position:relative;z-index:2;padding:26px 28px;border:1px solid var(--line)}
+.verdict h2{font-size:17px;margin-bottom:16px;color:var(--navy-1)}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.v-item{border-left:4px solid var(--flat);background:var(--flat-bg);border-radius:0 8px 8px 0;padding:14px 16px}
+.v-item.bad{border-color:var(--bad);background:var(--bad-bg)}
+.v-item.good{border-color:var(--good);background:var(--good-bg)}
+.v-item .q{font-size:12px;color:var(--ink-3);margin-bottom:5px;font-weight:600}
+.v-item .a{font-size:16px;font-weight:700;color:var(--navy-1);line-height:1.4}
+.v-item .d{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 14px;text-align:center}
+.kpi .n{font-size:24px;font-weight:750;color:var(--navy-2);letter-spacing:-.5px;line-height:1.2}
+.kpi .n.bad{color:var(--bad)} .kpi .n.good{color:var(--good)}
+.kpi .l{font-size:11.5px;color:var(--ink-2);margin-top:7px;line-height:1.45}
+.kpi .b{font-size:10.5px;color:var(--ink-3);margin-top:4px}
+section{margin-top:34px}
+h2.sec{font-size:19px;color:var(--navy-1);margin-bottom:6px;display:flex;align-items:center;gap:9px}
+h2.sec::before{content:"";width:4px;height:19px;background:var(--navy-3);border-radius:2px}
+.sec-note{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+  box-shadow:0 2px 10px rgba(10,37,71,.04);margin-bottom:14px}
+.card h3{font-size:15px;color:var(--navy-1);margin-bottom:11px;line-height:1.5}
+.card p{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.lead{background:linear-gradient(100deg,#eef5ff,#f7fbff);border:1px solid #cfe0f5;border-left:4px solid var(--navy-3);
+  border-radius:0 10px 10px 0;padding:16px 20px;font-size:13.5px;color:var(--ink);margin-bottom:16px}
+.lead strong{color:var(--navy-1)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  font-size:13px;color:var(--ink);background:#fff;outline:none;font-family:inherit}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(29,99,184,.1)}
+.toolbar input{flex:1;min-width:190px}
+.chip{font-size:12px;color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f0f4fa;color:var(--navy-1);font-weight:650;text-align:left;padding:11px 12px;
+  border-bottom:2px solid #d9e3f0;white-space:nowrap;font-size:12.5px}
+td{padding:10px 12px;border-bottom:1px solid #eef2f7;vertical-align:top;color:var(--ink-2)}
+tbody tr:hover{background:#f8fbff}
+td:first-child{color:var(--ink);font-weight:550}
+td strong{color:var(--navy-1)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:650;white-space:nowrap}
+.tag.good{background:var(--good-bg);color:var(--good)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.flat{background:var(--flat-bg);color:var(--flat)}
+.tag.amber{background:var(--amber-bg);color:var(--amber)}
+.tag.violet{background:var(--violet-bg);color:var(--violet)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cause{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.cause::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--bad)}
+.cause.c2::before{background:var(--amber)} .cause.c3::before{background:var(--navy-3)}
+.cause .w{font-size:11px;color:var(--ink-3);letter-spacing:1px;font-weight:700;margin-bottom:7px}
+.cause h3{font-size:14.5px;color:var(--navy-1);margin-bottom:9px;line-height:1.45}
+.cause p{font-size:12.5px;color:var(--ink-2);line-height:1.75}
+.cause .ev{margin-top:11px;background:#f6f9fd;border-radius:7px;padding:10px 11px;font-size:12px;color:var(--ink-2)}
+.numlist{counter-reset:n;list-style:none;margin:0}
+.numlist li{counter-increment:n;position:relative;padding-left:32px;margin-bottom:11px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.numlist li::before{content:counter(n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:6px;
+  background:var(--navy-3);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.numlist li strong{color:var(--navy-1)}
+.dec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);
+  border-radius:0 10px 10px 0;padding:15px 18px;margin-bottom:11px}
+.dec .t{font-size:14px;font-weight:700;color:var(--navy-1);margin-bottom:6px}
+.dec .r{font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.dec .s{font-size:12px;color:var(--good);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.flow .n{background:#eef5ff;border:1px solid #cfe0f5;border-radius:8px;padding:8px 12px;font-size:12.5px;color:var(--navy-1);font-weight:600}
+.flow .ar{color:var(--navy-3);font-size:15px;font-weight:700}
+.warn{background:var(--bad-bg);border:1px solid #f3cccc;border-left:4px solid var(--bad);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:13px;color:#8a2b2b;margin-bottom:14px}
+.ok{background:var(--good-bg);border:1px solid #c9ead9;border-left:4px solid var(--good);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:13px;color:#0b6b49;margin-bottom:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12px;color:var(--ink-3);line-height:1.9}
+code{background:#eef2f7;border-radius:4px;padding:1px 6px;font-size:12px;color:var(--navy-1);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.verdict-grid,.grid2,.grid3{grid-template-columns:1fr}}
+@media print{body{background:#fff}header{background:var(--navy-1)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.kpi,.verdict{box-shadow:none;break-inside:avoid}.toolbar{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">AUDIT · GEO Evidence Layer / 素材核查与判断修正</div>
+  <h1>四个目录翻完：18 个槽位全有素材，政策库不必新建</h1>
+  <div class="sub">四目录资产盘点 · 三处判断修正 · 18 槽位证据分级补位 · 政策资产打通方案 · 基于 2026-12-30 本地实测</div>
+  <div class="meta">
+    <span>核查日期 2026-12-30</span><span>4 个目录 / 300+ 文件</span><span>18 槽位逐格对齐</span>
+    <span>定位：板块① 补位 + 板块② 政策修正</span><span>状态：输入基本收齐，卡在授权分级</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+<div class="verdict">
+  <h2>先给结论：这次素材把两个"缺口"变成了两个"分级问题"</h2>
+  <div class="verdict-grid">
+    <div class="v-item good"><div class="q">公安 3 格</div><div class="a">不是没素材，是性质不同</div>
+      <div class="d">Fusion 场景包 <b>145 个文件 / 61.5 MB / 59 份成果原件 / 全量 SHA-256 校验</b>，四个场景都有精确核准口径。但全部是<b>脱敏测试、人工合成、内置 mock、来源待核验</b>，只能写「能力验证 / 场景方法论」，绝不叫「客户案例」。</div></div>
+    <div class="v-item bad"><div class="q">政策库</div><div class="a">不是待建，是没打通</div>
+      <div class="d"><code>opc.yunanht.com/calc/</code> 已上线 <b>56 URL / 50+ 地区页</b>，背后 233 个脚本与数据文件、250 条规则、58 属地定义、682 份快照、6 期周报。上一版「解释层空白、P0 新建 7 页」的判断<b>作废</b>。</div></div>
+    <div class="v-item"><div class="q">政务 13 场景</div><div class="a">是发榜需求，不是案例</div>
+      <div class="d">第七批揭榜清单 13 个场景由政府发榜，我方 Top5 评分、4 场景<b>已正式提交申报</b>并各配实施方案。属「能力方案 / 申报成果」，不是已验收交付。证据分级必须写进文案，否则 AI 会把方案摘成案例。</div></div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="n">4</div><div class="l">核查目录</div><div class="b">公安 / 政务 / 行业 / 政策</div></div>
+  <div class="kpi"><div class="n">18 / 18</div><div class="l">案例槽位有可用素材</div><div class="b">原判断约 10 格</div></div>
+  <div class="kpi"><div class="n good">9</div><div class="l">A 级：可写 CaseStudy</div><div class="b">官网已公开事实</div></div>
+  <div class="kpi"><div class="n amber">6 / 3</div><div class="l">B 级方案 / C 级验证</div><div class="b">须用不同措辞与 schema</div></div>
+  <div class="kpi"><div class="n">250</div><div class="l">已建政策可计算规则</div><div class="b">48 地区 · 6 期周报</div></div>
+  <div class="kpi"><div class="n bad">5 周</div><div class="l">线上政策页新鲜度差</div><div class="b">核验至 11-23，台账到 12-28</div></div>
+</div>
+
+<section>
+  <h2 class="sec">一、四目录资产盘点</h2>
+  <div class="sec-note">全部为本地实测结果，路径、文件数与性质可回查；不含任何虚构客户名与成效数字。</div>
+  <div class="toolbar">
+    <input id="q1" type="search" placeholder="搜索目录、资产或用途…">
+    <select id="f1"><option value="">全部目录</option><option>① 公安</option><option>② 政务</option><option>③ 其他行业</option><option>④ OPC 政策</option></select>
+    <span class="chip" id="c1"></span>
+  </div>
+  <div class="card scroll"><table id="t1">
+    <thead><tr><th>目录</th><th>体量</th><th>核心资产</th><th>性质判定</th><th>GEO 可用度</th></tr></thead>
+    <tbody>
+      <tr><td>① 公安<br><code>Fusion场景案例整合/01团伙挖掘</code></td><td class="num">4 场景 / 145 文件<br>61.5 MB / 59 份成果原件</td><td>团伙挖掘、社情民意分析、案件研判、资金流水分析；每场景含 00案例说明、成果原件、会话记录、效果截图、数据说明与 SHA-256 清单；总说明 docx 给出核准口径与适用边界</td><td><span class="tag bad">演示 / 脱敏 / mock</span><br>脱敏测试、人工合成、内置 mock、上游来源待核验；说明明确写「不证明犯罪团伙」「不构成犯罪认定」</td><td><span class="tag amber">C 级</span> 极高质量的可核验<b>能力证据</b>，适合 TechArticle / HowTo，不适合 CaseStudy</td></tr>
+      <tr><td>② 政务<br><code>2026-12-28-14-21-45/output</code></td><td class="num">13 场景 / 4 实施方案<br>4 场景已提交申报</td><td>第七批 13 场景原始数据 JSON、Top5 推荐分析、4 场景揭榜填报全表（42 字段×4）、4 份实施方案 docx+html、分页核对全量 76 条；另有 manifest 与申报快照</td><td><span class="tag amber">发榜需求 / 申报 / 方案</span><br>政府发榜、我方申报成功（12-29），截止 2027-01-15，非已验收交付</td><td><span class="tag amber">B 级</span> 本体对象与关系、证据链、规则范式齐全，是「方法论定义页」最优素材</td></tr>
+      <tr><td>③ 其他行业<br><code>桌面/01云安公司资料/01项目资料</code></td><td class="num">18 个项目目录<br>含 84 文件的通用机床、68 文件雄安智能体需求</td><td>制造（通用机床/中汽零部件/中车）、能源（国家能源/国能财务/中石油/光伏）、人才（雄安智能体需求/辽宁省数据集团）、政务（太阳宫乡可研+街乡数字员工视频）、公安（玉林公安方案 V3.0）、金融交通（泰康/中邮/包头机场/中交路桥）等</td><td><span class="tag flat">混合</span><br>招标文件、方案建议书、PRD、报价、Demo 说明书、投标文件、录音原文；<b>含金额与客户关系，属内部档案</b></td><td><span class="tag good">B 级为主</span> 能源/人才/制造的空白槽位由此补齐；须逐项确认公开边界</td></tr>
+      <tr><td>④ OPC 政策<br><code>2026-11-15-17-26-37/output</code></td><td class="num">233 脚本与数据 / 56 URL 上线<br>6 期周报 / 682 份快照</td><td><code>opc.yunanht.com/calc/</code> 补贴测算器 + 政策查询 + 50+ 地区页；规则库 250 条 / 48 地区、定义表 58 属地、条款拆解 267 条、跨区对照矩阵 50+ 地区、认定口径对照表、外省原件逐份核验、申报推演器、更新推送通道方案</td><td><span class="tag good">已建成量产级资产</span><br>有受益对象钱包模型、未生效单列禁用、证据等级、快照 hash、层级纪律不跨级相加、10 项交付校验</td><td><span class="tag good">直接可用</span> 地区页 2254 字静态文本 + 3 个 JSON-LD，AI 可引用性已达标</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ok"><b>一个意外的正向发现：</b>辽宁省数据集团的《数据要素驱动的园区智能化运营平台建设方案》与板块② OPC 园区叙事直接同构，是三板块之间天然的内链枢纽；太阳宫乡「街乡数字员工工作台」视频又可回填 11-09 数字员工叙事。素材之间本来就有连接，GEO 整改只需把连接显性化。</div>
+</section>
+
+<section>
+  <h2 class="sec">二、三处判断修正（与 12-30 前两版文档的口径差异）</h2>
+  <div class="sec-note">以下修正已同步标注到对应文档，避免两套口径打架。</div>
+  <div class="card scroll"><table>
+    <thead><tr><th>议题</th><th>原判断（12-30 上午）</th><th>核查后的事实</th><th>对方案的连锁影响</th></tr></thead>
+    <tbody>
+      <tr><td><b>公安案例</b><br>板块① 底稿</td><td>「3 格完全无素材，建议先做场景方法论页占位，不伪造案例」</td><td>有 4 个场景、59 份成果原件、大量精确量化口径与逐项核准说明；<b>但性质是演示数据</b></td><td>结论方向（不写案例）正确，<b>理由要改</b>：不是没素材，是素材不能承担「客户案例」的语义。占位页升级为「能力验证 / 场景方法论」正式内容类型，且素材足以写得非常扎实</td></tr>
+      <tr><td><b>政策流量入口</b><br>板块② 补充文档</td><td>「政策版图分散、解释层是空的，没有一家做横向可比 + 口径校准；P0 新建 7 页、0.5 人日/月维护」</td><td>我方自己已有 56 URL 上线站、250 条规则、58 属地定义、682 份快照、6 期周报与 233 个构建/校验脚本；口径校准正是这套系统最核心的能力</td><td><b>P0 从「新建」改为「打通」</b>，工作量大幅下降，可立刻开工。真实缺口不是内容，是①主站与子域无实体关联 ②线上数据滞后 5 周 ③推演器首页是 JS 空壳</td></tr>
+      <tr><td><b>政务素材</b><br>板块① 底稿</td><td>政务 2/3 标为「内部实施方案，待确认是否有真实落地」</td><td>4 场景揭榜申报已于 12-29 全部正式提交成功，各配实施方案；13 场景为政府发榜需求，联系人与发榜单位均在原始 JSON 中</td><td>可写「揭榜申报成果 / 场景方案」，但必须在 Answer Capsule 写明「申报中、未验收」；<b>联系人、电话、邮箱等字段一律不上网</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn"><b>口径红线补充：</b>政务原始 JSON 含 <code>contact_user</code>、<code>phone</code>、<code>email</code> 等个人信息，内部项目档案含报价与金额。这两类字段在任何对外交付物、案例页、llms.txt 与 schema 中<b>一律不得出现</b>。GEO 追求可核验，不等于可以公开内部数据。</div>
+</section>
+
+<section>
+  <h2 class="sec">三、18 槽位逐格补位（核心交付）</h2>
+  <div class="sec-note">沿用板块① 底稿的 6 行业 × 3 槽位编号。A 级＝官网已公开事实可改写为 CaseStudy；B 级＝方案/申报/招标材料，只写「方案页」并需授权确认；C 级＝演示验证，只写「方法论页」。</div>
+  <div class="toolbar">
+    <input id="q2" type="search" placeholder="搜索行业、槽位、素材或结论…">
+    <select id="f2"><option value="">全部行业</option><option>政务服务</option><option>公安</option><option>制造</option><option>能源</option><option>人才</option><option>零售</option></select>
+    <select id="f3"><option value="">全部等级</option><option>A</option><option>B</option><option>C</option></select>
+    <span class="chip" id="c2"></span>
+  </div>
+  <div class="card scroll"><table id="t2">
+    <thead><tr><th>行业</th><th>槽</th><th>等级</th><th>本次新增可复用素材</th><th>补位结论 / 写法要求</th></tr></thead>
+    <tbody>
+      <tr><td>政务服务</td><td>1</td><td><span class="tag good">A</span></td><td>无新增；官网「某省级公共资源交易平台」仍是唯一 A 级事实</td><td>维持可改写。7 大功能、撰写效率 50%+、合规风险降低 50%+ 已具备量化成效表要素</td></tr>
+      <tr><td>政务服务</td><td>2</td><td><span class="tag amber">B</span></td><td>《企业统计报表智能申报审核实施方案》+ 1633 场景申报（评分 4.45）+ 太阳宫乡 AI+政务服务可研（立项版）+ 街乡数字员工工作台视频</td><td>由「待补」升为 <b>B 级可写</b>。写「统计业务本体 + 三大数字基座 + 12 专业」的方法论定义页，标注「揭榜申报中 / 立项研究」，不写已交付</td></tr>
+      <tr><td>政务服务</td><td>3</td><td><span class="tag amber">B</span></td><td>1631 校园零星采购监管（Top5 评分最高 4.60，4 个已提交场景之一）+ 监管本体实施方案；13 场景中另有「一件事」智选办 1627、进口药品报检 1624、目录区块链 1626 等可作场景集群</td><td>由「待确认是否有验收项目」升为 <b>B 级可写</b>。做「监管本体 × 多智能体」方法论文，4 份实施方案正好提供「本体对象与关系」字段的完整范式</td></tr>
+      <tr><td>公安</td><td>1</td><td><span class="tag violet">C</span></td><td>团伙挖掘：5 万条参与记录 / 33,784 人 / 10,851 起事件；派生范围 776 个连通群体、廖凤 56 名间接成员（21 名 2 层 + 35 名 3 层）、48/58/22 人名单；6 份成果</td><td><b>能力验证页</b>。Answer Capsule 首句必须写「邢台脱敏测试数据演示」，并明确「共同事件不等于组织关系或犯罪性质」；量化数字可作口径示范，但不得作为客户成效</td></tr>
+      <tr><td>公安</td><td>2</td><td><span class="tag violet">C</span></td><td>案件研判：28 对象 / 78 关系 / 8 张线索卡 / 3 个竞争解释 / 9 项补证动作、13 份原件；资金流水分析：343 笔→筛除 1 笔后 342 笔 / 1,183,403.30 元、25 份成果</td><td><b>能力验证页</b>（可合并两场景为「证据链核查」方法论）。写「把关联较强与关键证据已闭合分开」这一差异化方法，标注内置 mock 与来源待核验；<b>禁止</b>出现「破案」「定罪」「追赃」等暗示</td></tr>
+      <tr><td>公安</td><td>3</td><td><span class="tag violet">C</span></td><td>社情民意分析：1,656 条事件 / 46 主题 / 160 条明确供暖主题（70/53/37）占 9.66%、15 份成果；另有《玉林市公安局 AI 安全防控智能体应用平台建设项目整体解决方案 V3.0》</td><td><b>能力验证页 + 方案页分离</b>。热线部分标「人工合成演示数据，不是现实民意判断」；玉林方案属 B 级方案材料，单独成页且需客户授权确认，不与演示数据混写</td></tr>
+      <tr><td>制造</td><td>1</td><td><span class="tag good">A</span></td><td>新增：通用机床 84 文件（8D 报告 / DFMEA / 供应商比价 / 生产日报 / 库存 ABC / 月度盘点差异 / 服务月报等 12+ 成品洞察文档 + 投标材料 + 技术解决方案）</td><td>原已可改写，<b>素材升级为富余</b>。成品洞察文档可直接支撑「本体对象与关系」与「场景长尾词」两栏，不必再从段落里抠数字</td></tr>
+      <tr><td>制造</td><td>2</td><td><span class="tag good">A</span></td><td>新增：中车采购合同后评价系统建设方案 V2.0 + 4 份立项/同行评审汇报 PPT；中汽零部件 AI 智能标准解析 PRD V1.2 正式版、智能客服 V4、AI 报告审核功能要求</td><td>维持可改写并<b>建议拆为 2 个独立事实单元</b>（合同后评价 / 标准解析），官网已有事实与内部方案互为佐证</td></tr>
+      <tr><td>制造</td><td>3</td><td><span class="tag good">A</span></td><td>新增：中汽零部件 prototype.html 与报价明细书、通用机床演示目录与竞品舆情监控看板</td><td>维持可改写。这是全矩阵里素材最厚的一格，优先做样例页给创始人审口径</td></tr>
+      <tr><td>能源</td><td>1</td><td><span class="tag amber">B</span></td><td>国家能源 13 文件：智链智能体招标文件、方案建议书_本体增强_v3、满分校准版、评分标准、可研报告；国能财务公司「财务数字员工优化提升及智能填报助手」招标 PDF + 案例材料包</td><td>由「需确认授权」升为 <b>B 级可写</b>。「财务数字员工」与 11-09 数字员工叙事同词，是天然关键词承接点；客户具名需授权</td></tr>
+      <tr><td>能源</td><td>2</td><td><span class="tag good">A</span></td><td>无新增；官网「某大型国有投资控股集团」仍是 A 级事实</td><td>维持可改写，可归能源 / 城市运营双标签；流程审批提效 85%、年释放 25 万小时等已有基线口径</td></tr>
+      <tr><td>能源</td><td>3</td><td><span class="tag amber">B</span></td><td>中石油-数智研究院样例测试包、光伏公司项目 deeptalk 平台报价 + Test Data、国家能源集团交流方案 v5.0</td><td>由「暂无素材」升为 <b>B 级可写</b>。做「能源行业智能体方案要素」能力页，不虚构交付成效</td></tr>
+      <tr><td>人才</td><td>1</td><td><span class="tag good">A</span></td><td>新增：雄安智能体需求 68 文件（高质量数据集建设标准 V2.0、技能图谱数据库表结构、智能题库智能体功能清单、三智能体联合应用 Demo 测试说明书、评分与画像双流程图）</td><td>原已是最接近具名案例的资产，<b>证据链进一步加厚</b>；仍需确认申报表能否引用与客户名能否公开</td></tr>
+      <tr><td>人才</td><td>2</td><td><span class="tag amber">B</span></td><td>雄安技能图谱与能力画像材料；辽宁省数据集团《数据要素驱动的园区智能化运营平台建设方案》</td><td>由「待补」升为 <b>B 级可写</b>。辽宁方案同时服务板块②，做「产业本体 × 园区运营」交叉页，一条内链串起两个板块</td></tr>
+      <tr><td>人才</td><td>3</td><td><span class="tag amber">B</span></td><td>北京通发展人才科技组织架构调研（板块① 底稿已列）、雄安高质量数据集标准 V1.4 / 三智能体应用场景版、Agent 代理商协议</td><td>由「暂无素材」升为 <b>B 级可写</b>。做「人才数据集与能力画像」方法论文；协议类文件不上网</td></tr>
+      <tr><td>零售</td><td>1</td><td><span class="tag good">A</span></td><td>18 个目录中<b>无零售专属项目</b>，官网「某大型跨国零售集团」仍是唯一来源</td><td>维持可改写，如实标注「本轮无新增素材」</td></tr>
+      <tr><td>零售</td><td>2</td><td><span class="tag good">A</span></td><td>同上；沿用「一案例拆多单元」做法</td><td>维持可改写（智能财务与 RPA 填单子场景）</td></tr>
+      <tr><td>零售</td><td>3</td><td><span class="tag good">A</span></td><td>同上；官网「某生物医药产业集团」</td><td>维持可改写，归类存疑问题仍在：<b>需你确认是否并入零售/消费行业页</b>，不改会造成行业标签失真</td></tr>
+    </tbody>
+  </table></div>
+  <div class="lead"><strong>补位后的净变化：</strong>原「约 10 格可改写 + 3 格完全空白 + 5 格待确认」→ 现「<strong>18 格全部有素材</strong>」，但分成 A 9 格 / B 6 格 / C 3 格。<b>整站骨架因此要多一种页面类型</b>：CaseStudy（A）、TechArticle 方案页（B）、HowTo / 方法论验证页（C），三类的 Answer Capsule 首句、schema 类型与 CTA 都不相同。这是好事——证据分级本身就是 GEO 最看重的可信度信号，比硬凑 18 个「案例」强得多。</div>
+</section>
+
+<section>
+  <h2 class="sec">四、GEO 口径红线：四类事实不可混淆</h2>
+  <div class="sec-note">这节是文案阶段的硬约束，违反任意一条都会让「可核验」这个全案根基失效。</div>
+  <div class="grid2">
+    <div class="cause"><div class="w">红线 01 · 演示 ≠ 交付</div><h3>脱敏 / 合成 / mock 数据不得写成客户案例</h3><p>Fusion 四个场景的案例说明与总说明 docx 已自行写明「脱敏测试案例」「人工合成演示数据」「Fusion 内置 mock 演示案」「上游取数来源待核验」。</p><div class="ev">写法：Answer Capsule 首句标明数据性质，页面用 <code>TechArticle</code> 或 <code>HowTo</code>，成效数字标「演示范围内统计」，CTA 用「了解方法论」而非「获取同款方案」。</div></div>
+    <div class="cause c2"><div class="w">红线 02 · 发榜 ≠ 中标，方案 ≠ 验收</div><h3>13 个政务场景是政府需求，4 个是我方申报</h3><p>12-29 四场景收到「方案确认申报成功」，官网申报截止 2027-01-15、攻关周期不超过 1 年，尚未揭榜结果、更未验收。实施方案是能力陈述，不是成效证明。</p><div class="ev">写法：统一用「揭榜申报中 / 立项研究 / 方案建议」措辞；禁止「已落地」「已上线」「客户验收」「为某局实现 X%」。</div></div>
+    <div class="cause c3"><div class="w">红线 03 · 内部档案不上网</div><h3>金额、报价、联系人、客户关系一律排除</h3><p>18 个项目目录含报价单、投资报价、投标材料、居间协议、录音原文；政务原始 JSON 含 contact_user / phone / email。这些是内部档案与个人信息。</p><div class="ev">写法：只抽「业务问题、本体对象与关系、方案结构、合规约束」四类事实；可公开客户 logo 清单≠具名授权，须单独确认。</div></div>
+    <div class="cause"><div class="w">红线 04 · 政策数字必须可回溯</div><h3>文号 + 官方 URL + 生效状态 + 受益对象</h3><p>已有政策体系最核心的价值就是口径校准：受益对象钱包模型（OPC 企业 / 社区 / 供给方 / 信贷 / 非现金）、未生效单列禁用、征求意见稿禁用、层级纪律不跨级相加、从优不重复。</p><div class="ev">写法：沿用现成 <code>declaration_rules.json</code> 与 <code>beneficiary_matrix.json</code> 作为唯一真源，禁止在官网正文手写政策金额；每条数字带文号与来源 URL。</div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">五、政策资产打通方案（不重写系统，只接三根线）</h2>
+  <div class="sec-note">线上实测：<code>/calc/</code> 首页仅 641 字静态文本、0 个 JSON-LD（JS 壳）；<code>/calc/regions/beijing/</code> 有 2254 字静态文本、3 个 JSON-LD、明确「页面数据核验至 2026-11-23」与官方依据。基础比预想好，缺口很集中。</div>
+  <div class="grid3">
+    <div class="card"><h3>① 实体关联：主站 ↔ 子域</h3><p>当前 <code>llms.txt</code> 首行仍是「云安华通 LinkClaw」，主站与 <code>opc.yunanht.com</code> 之间无内链、无 schema 关联，AI 引擎会把两者当成无关站点。</p><p><b>动作</b>：llms.txt 增子域条目与「OPC 园区 / 政策库」板块段；主站 <code>/opc/</code> 入口与子域互链；Organization schema 补 sameAs；地区页回链主站三板块中的板块②。</p><p><span class="tag good">零新建页</span> <span class="tag flat">半天量级</span></p></div>
+    <div class="card"><h3>② 新鲜度补差：追平 5 周</h3><p>内部台账已到 12-28（新增 5 条记录、8 条可计算规则、R-WH01 退休、规则库 250 条 / 48 地区、定义表 58 属地），线上地区页仍标「核验至 2026-11-23」。AI 引用过期数字会直接反噬可信度。</p><p><b>动作</b>：跑现成的 <code>build_region_pages.py</code> / <code>build_weekly_report.py</code> 重生成对外页；6 期周报的「内部使用」标注改为公开的「政策更新日志」页并带 <code>dateModified</code>。</p><p><span class="tag amber">需先确认</span> 百度站长是否已验证 opc 子域、推送 token 的 site 绑定范围</p></div>
+    <div class="card"><h3>③ 可引用性补洞：只补静态事实层</h3><p>地区页已达标（3 个 JSON-LD、2254 字、官方依据与核验日）；推演器首页与政策查询页是 JS 壳，AI 爬虫读不到结构化事实。</p><p><b>动作</b>：给这两个壳页补静态 Answer Capsule + <code>Dataset</code> / <code>FAQPage</code> schema + 口径说明，<b>不改任何 JS 逻辑与测算规则</b>；56 URL 的 sitemap 已存在，无需重建。</p><p><span class="tag good">复用 233 脚本</span> <span class="tag flat">不重训不重构</span></p></div>
+  </div>
+  <div class="flow"><span class="n">250 条规则 + 58 属地定义</span><span class="ar">→</span><span class="n">现成构建脚本重生成</span><span class="ar">→</span><span class="n">56 URL 静态页 + 更新日志</span><span class="ar">→</span><span class="n">主站 llms.txt / 内链挂接</span><span class="ar">→</span><span class="n">AI 引用率抽查</span></div>
+  <div class="ok"><b>与上一版的排期差异：</b>原「政策库 P0 最小集 7 页、需新建内容」现改为「三根线打通、复用已上线 56 URL」，<b>素材全公开、不卡客户授权、不依赖 M1 首页改版</b>——仍然是当下最早能给出「AI 引用率」信号的一块，且启动成本更低。</div>
+</section>
+
+<section>
+  <h2 class="sec">六、修正后的排期与需要你拍板的三件事</h2>
+  <div class="card"><h3>建议顺序（按「不卡你 → 卡你」排）</h3>
+  <ol class="numlist">
+    <li><strong>先做政策三根线</strong>：实体关联、新鲜度补差、壳页补静态事实层。素材全公开、无需客户授权、复用现成脚本，可立刻开工。</li>
+    <li><strong>同时出 1 篇 A 级案例样例</strong>：建议取「制造 3」或「政务 1」，按 9 要素模板改写，含 Answer Capsule / 本体对象与关系 / 量化成效表 / CaseStudy schema / 三向内链，给你审文案口径。</li>
+    <li><strong>再做 C 级公安方法论样例</strong>：取「案件研判 + 资金流水」合并页，验证「演示数据怎么写才既扎实又不越界」。</li>
+    <li><strong>授权确认后批量铺开</strong>：18 个事实单元按 A/B/C 三类模板分工，B 级需你逐项确认公开边界。</li>
+  </ol></div>
+  <div class="dec"><div class="t">1 · 公安 3 格采用「能力验证 / 方法论页」而非案例页，是否接受？</div><div class="r">这是文案口径底线，也是这批素材唯一合规的用法。若你希望公安行业出现「案例」字样的页面，只能等真实项目授权。</div><div class="s">我的建议：接受，并把「演示数据的核准口径」本身写成可信度卖点</div></div>
+  <div class="dec"><div class="t">2 · 内部项目档案的公开边界：哪些客户可具名？</div><div class="r">18 个目录里「国家能源 / 中车 / 玉林公安 / 中汽零部件 / 通用机床」等主体可识别，另有 20 个客户 logo 清单。logo 可用于客户关系佐证，但不等于案例具名授权。</div><div class="s">我的建议：给一份三级清单（可具名 / 仅脱敏 / 不出现），B 级页面照清单执行</div></div>
+  <div class="dec"><div class="t">3 · 政策页新鲜度补差，现在就跑现成脚本重生成并上线吗？</div><div class="r">涉及 <code>opc.yunanht.com</code> 已上线站点，改动前会先备份；需确认百度站长是否验证过该子域与推送 token 的 site 绑定范围，避免推送报错。</div><div class="s">我的建议：先做备份与推送范围核查，再重生成，一次上线</div></div>
+  <div class="card" style="border-color:#D4A94E"><h3 style="color:#D4A94E">2026-12-30 已定案（本节三问全部关闭）</h3>
+  <ol class="numlist" style="margin-bottom:0">
+    <li><strong>公安 3 格</strong>：接受「能力验证 / 方法论页」口径，不出现「案例」字样。</li>
+    <li><strong>客户名单全部不出现，只写行业</strong>：不再需要三级具名清单，全部改用职能域/行业表述；18 槽位与新增政务案例一律执行此口径。</li>
+    <li><strong>政策页追平</strong>：确认执行。本地已备份、重生成 54 地区页与周报、注入静态事实层（Dataset + FAQPage + Answer Capsule）、日期校准至 2026-12-28，并打出部署包；<b>线上部署因 SSH 密钥读取被权限规则拒绝，待授权后执行</b>。</li>
+    <li><strong>新增要求</strong>：政务侧不看第七批 13 场景，改看揭榜全部场景。已补齐 63 项清单 + 13 场景 = 76 条全量，筛选后定稿 12 篇本体应用案例，详见 <a href="板块1-政务本体应用案例集-20261230.html">板块1-政务本体应用案例集</a>。</li>
+  </ol></div>
+</section>
+
+<footer>
+  核查依据：① <code>桌面/01云安公司资料/演示材料/Fusion场景案例整合</code>（含 00从这里开始.txt、Fusion场景案例与数据支撑说明.docx、文件校验清单.json、4 份 00案例说明.txt）；② <code>WorkBuddy/2026-12-28-14-21-45/output</code>（13 场景 JSON、Top5 分析、4 份实施方案、申报填报全表）；③ <code>桌面/01云安公司资料/01项目资料</code>（18 个项目目录）；④ <code>WorkBuddy/2026-11-15-17-26-37/output</code>（233 个 validation 文件、opc_calc 站、6 期周报、口径对照表存档）。<br>
+  本文只做素材核查、判断修正与内容设计，未写任何官网正文、未改动线上站点、未虚构客户名与成效数字；所有「申报 / 规划 / 演示」类事实均标注性质与来源。内部档案金额、联系人与个人信息未进入本交付物。<br>
+  关联文档：<code>官网GEO引流整改方案-20261230.html</code> · <code>板块1-行业案例矩阵-讨论底稿-20261230.html</code> · <code>板块2-补充-OPC城市政策流量入口-20261230.html</code>（后两份已加结论修订标注）。
+</footer>
+</div>
+<script>
+(function(){
+  function bind(qid,fids,cols,tid,cid){
+    var q=document.getElementById(qid),t=document.getElementById(tid),c=document.getElementById(cid);
+    if(!q||!t)return;
+    var fs=fids.map(function(id){return document.getElementById(id)});
+    var rows=[].slice.call(t.tBodies[0].rows);
+    function run(){
+      var kw=(q.value||'').trim().toLowerCase(),n=0;
+      var fv=fs.map(function(f){return f?(f.value||''):''});
+      rows.forEach(function(r){
+        var txt=(r.innerText||r.textContent).toLowerCase();
+        var ok=(!kw||txt.indexOf(kw)>=0);
+        for(var i=0;i<fv.length;i++){if(fv[i] && r.cells[cols[i]].innerText.trim().indexOf(fv[i])<0){ok=false;break}}
+        r.style.display=ok?'':'none'; if(ok)n++;
+      });
+      if(c)c.textContent='显示 '+n+' / '+rows.length+' 条';
+    }
+    q.addEventListener('input',run);
+    fs.forEach(function(f){if(f)f.addEventListener('change',run)});
+    run();
+  }
+  bind('q1',['f1'],[0],'t1','c1');
+  bind('q2',['f2','f3'],[0,2],'t2','c2');
+})();
+</script>
+</body>
+</html>

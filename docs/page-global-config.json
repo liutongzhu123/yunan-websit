@@ -1,0 +1,14 @@
+{
+  "slideStyle": "business",
+  "colorScheme": "浅色商务 · 深蓝主色 + 玉青强调",
+  "primaryColor": "#1B4E79",
+  "accentColor1": "#2E9E8F",
+  "accentColor2": "#6B7C8D",
+  "neutralColor": "#5A6774",
+  "background": {
+    "type": "gradient",
+    "value": "linear-gradient(180deg, #F7F9FB 0%, #FFFFFF 100%)"
+  },
+  "fontTitle": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+  "fontBody": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+}
