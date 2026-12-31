@@ -126,3 +126,22 @@ DeepTalk 是云安华通旗下以本体（Ontology）为核心的上层品牌，
 该库与「数据要素」「政务监管」域方法论同源：把非结构化政策条款结构为可计算规则，智能体在可追溯前提下给出结论。仅作口径校准与匹配参考，不代办申报、不承诺可申领金额。
 
 Last Updated: 2026-12-30（DeepTalk 品牌层级定案版）
+
+## 板块① 解决方案库（2026-12-31 补充）
+
+- [本体智能体解决方案](https://www.yunanht.com/solutions/): 板块①落地页，6 个通用行业域。
+- [政务行业本体应用场景方案总览](https://www.yunanht.com/solutions/government/): 12 篇方案按 6 域分组，十一要素模板。
+- [进口药品报检智能预审核](https://www.yunanht.com/solutions/government/drug-import-precheck/)（政务监管）
+- [校园零星采购穿透式监管](https://www.yunanht.com/solutions/government/campus-procurement-supervision/)（政务监管）
+- [企业统计报表智能申报审核](https://www.yunanht.com/solutions/government/statistics-filing-review/)（经济运行）
+- [「一件事」智选办](https://www.yunanht.com/solutions/government/one-thing-service/)（民生服务）
+- [招商引资与企业服务数智化](https://www.yunanht.com/solutions/government/investment-promotion/)（经济运行）
+- [弱有所扶智能救助](https://www.yunanht.com/solutions/government/social-assistance/)（民生服务）
+- [政务及企业数仓自然语言转 SQL](https://www.yunanht.com/solutions/government/text-to-sql-semantics/)（数据要素）
+- [统计领域大模型一体化](https://www.yunanht.com/solutions/government/statistics-knowledge-base/)（数据要素）
+- [渣土车全链条治理智能体](https://www.yunanht.com/solutions/government/muck-truck-governance/)（城市治理）
+- [房建市政招标备案与合同监管](https://www.yunanht.com/solutions/government/bidding-document-review/)（工程建设）
+- [医疗器械规范命名与审评辅助](https://www.yunanht.com/solutions/government/medical-device-naming/)（政务监管）
+- [行政执法案卷智能评查](https://www.yunanht.com/solutions/government/case-file-review/)（政务监管）
+
+口径：方案级内容，不作已验收案例表述；指标标注申报方案建设目标值 / 本方案建议目标值（待申报确认）/ 公开揭榜场景口径；与 [OPC 政策口径库](https://opc.yunanht.com/calc/) 在「数据要素」「政务监管」域方法论同源。
